@@ -1,0 +1,10 @@
+/* Hand-written adjustments of the main site and 404 page (not generated). */
+
+/* Phones: the header wraps on three rows, so it scrolls away instead of staying on top. */
+@media (max-width: 640px) {
+  .o-nav { position: relative; }
+  .o-nav > .o-wrap { padding: 8px 0 10px; }
+  /* the three pills of the portrait stay inside the screen */
+  .o-pills { left: 12px; top: auto; bottom: 16px; }
+  .o-pill { font-size: 13.5px; }
+}

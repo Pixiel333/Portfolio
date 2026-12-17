@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>10 · Kali Linux (easter egg « kalilinux »)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&amp;family=Fira+Code:wght@400;600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E2A47}
+a{color:#7AB7FF}
+.d-ib{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit;text-decoration:none;padding:0}
+.d-ib:focus-visible,.k-di:focus-visible,.k-mi:focus-visible{outline:2px solid #6FA3FF;outline-offset:2px}
+.d-tin:focus-visible,.k-search:focus-visible{outline:none}
+.d-root{position:relative;height:max(860px,100vh);display:flex;flex-direction:column;overflow:hidden;color:#E3E5E8;font-family:'Cantarell','Noto Sans JP',system-ui,sans-serif;background:#1B5E9E url(/_blob/d0cae6c9813fded11c5817563febfb71) center/cover no-repeat}
+.k-panel{position:relative;z-index:1000;flex:none;display:flex;align-items:center;gap:2px;height:34px;padding:0 6px;background:rgba(21,22,26,.95);border-bottom:1px solid #08090B;font-size:13px;color:#E3E5E8;box-shadow:0 1px 8px rgba(0,0,0,.35)}
+.k-pb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;min-width:32px;padding:0 6px;border-radius:4px;white-space:nowrap}
+.k-pb:hover,.k-pb[aria-expanded="true"]{background:rgba(255,255,255,.13)}
+.k-quit:hover{background:#8E2A27 !important;color:#fff}
+.k-sep{flex:none;width:1px;height:18px;margin:0 6px;background:rgba(255,255,255,.16)}
+.k-ws{display:flex;gap:3px;margin:0 4px}
+.k-ws i{display:grid;place-items:center;width:22px;height:20px;border-radius:3px;border:1px solid rgba(255,255,255,.14);font-style:normal;font-size:11px;color:#9DA3AD}
+.k-ws i.on{background:#367BF0;border-color:#367BF0;color:#fff}
+.k-tasks{flex:1;min-width:0;display:flex;gap:2px;overflow:hidden}
+.k-task{display:inline-block;max-width:210px;height:28px;padding:0 12px;border-radius:4px;font-size:12.5px;line-height:28px;color:#C9CDD3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-task:hover{background:rgba(255,255,255,.1)}
+.k-task.on{background:rgba(255,255,255,.14);color:#FFFFFF;box-shadow:inset 0 -2px 0 #367BF0}
+.k-task.min{color:#8E949D;font-style:italic}
+.k-lang{min-width:36px;height:26px;padding:0 7px;border-radius:4px;font-size:12px;font-weight:700}
+.k-desk{position:relative;flex:1;min-height:0;overflow:hidden}
+.k-icons{position:absolute;left:8px;top:8px;bottom:8px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:2px;z-index:1}
+.k-di{display:flex;flex-direction:column;align-items:center;gap:4px;width:86px;padding:6px 2px;border-radius:4px;color:#FFFFFF;font-size:12px;line-height:1.3;text-align:center;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.k-di:hover{background:rgba(54,123,240,.22)}
+.k-di span{padding:1px 5px;border-radius:3px}
+.k-di:hover span{background:#367BF0;text-shadow:none}
+.k-win{position:absolute;display:flex;flex-direction:column;background:#202126;border:1px solid #0A0B0D;border-radius:7px 7px 4px 4px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden;color:#E3E5E8}
+.d-bar{cursor:grab;user-select:none;touch-action:none}.d-bar:active{cursor:grabbing}
+.k-bar{flex:none;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;height:32px;padding:0 4px 0 8px;background:#2B2C31;font-size:13px;font-weight:700;color:#E8EAED}
+.k-bar .k-ttl{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-ctls{display:flex;justify-content:flex-end;gap:2px}
+.d-ctl{display:grid;place-items:center;width:30px;height:26px;border-radius:4px;color:#C4C8CE}
+.d-ctl:hover{background:rgba(255,255,255,.13);color:#FFFFFF}.d-ctl.x:hover{background:#E0443E;color:#FFFFFF}
+.k-mb{flex:none;display:flex;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;gap:2px;padding:2px 6px;background:#25262B;border-bottom:1px solid #141518;font-size:12.5px;font-weight:400;color:#C9CDD3}
+.k-mb span{padding:3px 6px;border-radius:3px}
+.d-term{position:absolute;display:flex;flex-direction:column;border:1px solid #0A0B0D;border-radius:7px 7px 4px 4px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}
+.d-term.d-anim{transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease,border-radius .22s}
+.d-term.d-max{left:0 !important;top:0 !important;width:100% !important;height:100% !important;border-radius:0;border-width:0}
+.d-term.d-hide{display:none}
+.d-out{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 12px;background:rgba(15,16,20,.93);font-family:'Fira Code','Noto Sans JP',ui-monospace,monospace;font-size:12.5px;line-height:1.4;color:#E6E7E9;scrollbar-width:thin;scrollbar-color:#4A4D55 transparent;cursor:text}
+.d-ln{white-space:pre-wrap;word-break:break-word;min-height:1.4em}
+.k-live.gap{margin-top:1.4em}
+.k-pl{white-space:pre}
+.k-pin{display:flex;align-items:center}
+.d-tin{flex:1;min-width:0;height:1.4em;margin:0;padding:0;background:transparent;border:0;color:#E6E7E9;font:inherit;caret-color:#E6E7E9}
+.c-cmd,.c-out{color:#E6E7E9}.c-dim{color:#8D939C}.c-ok{color:#3FD26A}.c-warn{color:#F5D547}.c-err{color:#FF6159}
+.c-dir,.c-usr{color:#5C8EFF;font-weight:700}.c-exe{color:#3FD26A;font-weight:700}.c-path{color:#FFFFFF;font-weight:700}
+.c-box{color:#3FD26A}.c-hl{color:#FF6159;font-weight:700}
+.c-logo{color:#5C8EFF}.c-logo2{color:#8D939C}.c-key{color:#FFFFFF;font-weight:700}.c-flag{color:#F2CC60;font-weight:600}
+.c-mbox{color:#5C8EFF}.c-mt{color:#5C8EFF;font-weight:700}
+.c-b0{background:#1F2023}.c-b1{background:#E0443E}.c-b2{background:#3FD26A}.c-b3{background:#F5D547}.c-b4{background:#367BF0}.c-b5{background:#B867E6}.c-b6{background:#2EC6D3}.c-b7{background:#D0D3D8}
+.c-b8{background:#5D6067}.c-b9{background:#FF6E67}.c-b10{background:#5FF283}.c-b11{background:#FFF06E}.c-b12{background:#5C8EFF}.c-b13{background:#D08BFF}.c-b14{background:#5FE0EC}.c-b15{background:#FFFFFF}
+.k-menu{position:absolute;left:4px;top:36px;z-index:1100;display:flex;flex-direction:column;width:560px;height:440px;background:#202126;border:1px solid #0A0B0D;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+.k-mhead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #15161A}
+.k-search{flex:none;margin:10px 12px 6px;height:34px;padding:0 12px;border:1px solid #3A3C43;border-radius:5px;background:#17181C;color:#E8EAED;font:inherit;font-size:13px}
+.k-search:focus{border-color:#367BF0;box-shadow:0 0 0 1px #367BF0}
+.k-mbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0}
+.k-mlist{min-height:0;overflow-y:auto;padding:4px 6px 8px 10px;display:flex;flex-direction:column;gap:1px}
+.k-mi{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:46px;padding:4px 8px;border-radius:5px;color:#E3E5E8;text-align:left;text-decoration:none}
+.k-mi:hover{background:#367BF0;color:#FFFFFF}
+.k-mi:hover .k-mit span{color:#E8F0FF}
+.k-mic{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;color:#101114;font-family:'Fira Code',monospace;font-size:14px;font-weight:600}
+.k-mit{display:flex;flex-direction:column;gap:1px;min-width:0}
+.k-mit b{font-size:13.5px;font-weight:700}
+.k-mit span{font-size:12px;color:#A3A9B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-mcats{min-height:0;overflow-y:auto;padding:4px 10px 8px 6px;border-left:1px solid #15161A;display:flex;flex-direction:column;gap:1px}
+.k-mc{min-height:32px;padding:0 10px;border-radius:5px;font-size:12.5px;text-align:left;color:#C9CDD3}
+.k-mc:hover{background:rgba(255,255,255,.09)}
+.k-mc[aria-pressed="true"]{background:rgba(54,123,240,.28);color:#FFFFFF}
+.k-pj:hover{background:rgba(255,255,255,.07) !important}
+.k-note{position:absolute;right:16px;top:14px;width:360px;z-index:950;display:flex;gap:12px;padding:12px 8px 14px 14px;background:rgba(30,31,36,.97);border:1px solid #0A0B0D;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:k-in .45s 1s both}
+@keyframes k-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.k-root:focus{outline:none}
+@media (max-width:760px){.d-root{height:auto;min-height:100vh}.k-win,.d-term{position:relative !important;left:auto !important;top:auto !important;width:auto !important;margin:12px}.d-term{height:460px !important}.k-icons,.k-note,.k-tasks,.k-ws,.k-menu{display:none !important}}
+@media (prefers-reduced-motion:reduce){.k-note,.d-term.d-anim{animation:none;transition:none}}
+</style>
+</helmet>
+<div class="d-root" lang="{{ lang }}">
+  <header class="k-panel" onPointerDown="{{ panelDown }}">
+    <button class="d-ib k-pb k-mbtn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ t.menuLbl }}" title="{{ t.menuLbl }}" style="padding: 0 8px"><img src="/_blob/e250c40f16aa46211ce00301693bd373" alt="" style="width: 20px; height: 20px"></button>
+    <span class="k-sep" aria-hidden="true"></span>
+    <nav aria-label="{{ t.launchLbl }}" style="display: flex; gap: 1px">
+      <button class="d-ib k-pb" onClick="{{ open.term }}" aria-label="Terminal" title="Terminal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="#15161A" stroke="#9AA0A8" stroke-width="1.4"></rect><path d="M6.5 9.5l3 2.5-3 2.5M11.5 15h5" stroke="#3FD26A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button class="d-ib k-pb" onClick="{{ open.proj }}" aria-label="{{ lbl.proj }}" title="{{ lbl.proj }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2.2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#2F6FD6"></path><path d="M2.5 9.5h19V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#4A8BF0"></path></svg></button>
+      <a class="d-ib k-pb" href="AttackPath.dc.html" aria-label="BloodHound" title="BloodHound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9F1C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M7.3 11l8.4-4.8M7.3 13l8.4 4.8"></path></svg></a>
+      <a class="d-ib k-pb" href="Capture.dc.html" aria-label="Wireshark" title="Wireshark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#4F9BFF" aria-hidden="true"><path d="M3 18c4-1 7-5 8-13 2 5 5 9 10 11-6 0-12 1-18 2z"></path></svg></a>
+      <a class="d-ib k-pb" href="Report.dc.html" aria-label="{{ lbl.rep }}" title="{{ lbl.rep }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="#F2F3F5"></path><path d="M14.5 2.5V7H19" fill="#C9CDD3"></path><rect x="7.5" y="13" width="10" height="5.5" rx="1" fill="#E0443E"></rect></svg></a>
+    </nav>
+    <span class="k-sep" aria-hidden="true"></span>
+    <span class="k-ws" aria-hidden="true"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span>
+    <span class="k-sep" aria-hidden="true"></span>
+    <nav class="k-tasks" aria-label="{{ t.tasksLbl }}">
+      <sc-for list="{{ tasks }}" as="k" hint-placeholder-count="2"><button class="{{ k.cls }}" onClick="{{ k.go }}">{{ k.label }}</button></sc-for>
+    </nav>
+    <div role="group" aria-label="Langue / Language / 言語" style="display: flex; align-items: center; gap: 2px; margin-right: 6px">
+      <sc-for list="{{ langs }}" as="g" hint-placeholder-count="3"><button class="d-ib k-lang" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="background: {{ g.bg }}; color: {{ g.fg }}">{{ g.label }}</button></sc-for>
+    </div>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D5D8DD" stroke-width="2" stroke-linecap="round" style="margin: 0 6px"><path d="M4 18h2M9 18v-3M14 18v-7M19 18V6"></path></svg>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D5D8DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 6px"><path d="M4 10v4h4l5 4V6L8 10z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path></svg>
+    <span style="margin: 0 10px 0 6px; white-space: nowrap">{{ clock }}</span>
+    <a class="d-ib k-pb k-quit" href="OldSitePro.dc.html" style="padding: 0 10px; color: #FFB4B4"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0"></path></svg>{{ t.quit }}</a>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="k-menu" role="dialog" aria-label="{{ t.menuLbl }}" onKeyDown="{{ onMenuKey }}">
+      <div class="k-mhead">
+        <img src="/_blob/ef7d69bc7172313960f05fe30ae13c7a" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center 18%">
+        <b style="flex: 1; font-size: 14px">Allan Chapuis</b>
+        <a class="d-ib k-pb" href="OldSitePro.dc.html" aria-label="{{ t.quit }}" title="{{ t.quit }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB4B4" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0"></path></svg></a>
+      </div>
+      <input class="k-search" ref="{{ setSearch }}" value="{{ mq }}" onChange="{{ onMq }}" placeholder="{{ t.search }}" aria-label="{{ t.searchLbl }}" autoComplete="off" spellCheck="false">
+      <div class="k-mbody">
+        <div class="k-mlist">
+          <sc-for list="{{ mitems }}" as="m" hint-placeholder-count="5">
+            <sc-if value="{{ m.isLink }}" hint-placeholder-val="{{ false }}"><a class="k-mi" href="{{ m.href }}"><span class="k-mic" style="background: {{ m.bg }}">{{ m.ic }}</span><span class="k-mit"><b>{{ m.name }}</b><span>{{ m.desc }}</span></span></a></sc-if>
+            <sc-if value="{{ m.isBtn }}" hint-placeholder-val="{{ true }}"><button class="d-ib k-mi" onClick="{{ m.go }}"><span class="k-mic" style="background: {{ m.bg }}">{{ m.ic }}</span><span class="k-mit"><b>{{ m.name }}</b><span>{{ m.desc }}</span></span></button></sc-if>
+          </sc-for>
+          <sc-if value="{{ mEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 8px; font-size: 13px; color: #A3A9B2">{{ t.noRes }}</p></sc-if>
+        </div>
+        <div class="k-mcats">
+          <sc-for list="{{ mcats }}" as="c" hint-placeholder-count="5"><button class="d-ib k-mc" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}">{{ c.label }}</button></sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div class="k-desk" ref="{{ setDesk }}" onPointerDown="{{ deskDown }}">
+    <nav class="k-icons" aria-label="{{ t.deskLbl }}">
+      <button class="d-ib k-di" onClick="{{ open.term }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2.5" fill="#15161A" stroke="#B9BEC6" stroke-width="1.1"></rect><rect x="2" y="3.5" width="20" height="3.2" rx="1.5" fill="#3A3C43"></rect><path d="M6 10.5l3 2.3-3 2.3M11 16h6" stroke="#3FD26A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Terminal</span></button>
+      <a class="d-ib k-di" href="AttackPath.dc.html"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2A1A0A"></rect><g stroke="#FF9F1C" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="12" r="2.2"></circle><circle cx="17" cy="6.5" r="2.2"></circle><circle cx="17" cy="17.5" r="2.2"></circle><path d="M9 11l6-3.4M9 13l6 3.4"></path></g></svg><span>BloodHound</span></a>
+      <a class="d-ib k-di" href="Capture.dc.html"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0F2A4F"></rect><path d="M5 17c3.2-.8 5.6-4 6.4-10.4 1.6 4 4 7.2 7.6 8.8-4.8 0-9.6.8-14 1.6z" fill="#4F9BFF"></path></svg><span>Wireshark</span></a>
+      <a class="d-ib k-di" href="Report.dc.html"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h9L19 6.5V22H5.5z" fill="#F2F3F5"></path><path d="M14.5 2v4.5H19" fill="#C9CDD3"></path><rect x="7" y="12.5" width="10.5" height="6" rx="1" fill="#E0443E"></rect><text x="12.25" y="17.1" text-anchor="middle" font-family="Cantarell, sans-serif" font-size="4.2" font-weight="700" fill="#FFFFFF">PDF</text></svg><span>{{ lbl.rep }}</span></a>
+      <button class="d-ib k-di" onClick="{{ open.proj }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5.2l2.1 2.3H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#2F6FD6"></path><path d="M2 9.2h20V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#4A8BF0"></path></svg><span>projets</span></button>
+      <button class="d-ib k-di" onClick="{{ open.about }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h9L19 6.5V22H5.5z" fill="#F2F3F5"></path><path d="M14.5 2v4.5H19" fill="#C9CDD3"></path><path d="M8 10h8M8 13h8M8 16h8M8 19h5" stroke="#7D838C" stroke-width="1.1" stroke-linecap="round"></path></svg><span>about.txt</span></button>
+      <button class="d-ib k-di" onClick="{{ open.capy }}"><img src="/_blob/f6079d4ee747ec17270bcbe771624255" alt="" style="width: 40px; height: 40px"><span>capybara.jpg</span></button>
+      <button class="d-ib k-di" onClick="{{ open.flag }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2B2410"></rect><path d="M8 19V6M8 6h8.5l-1.6 3 1.6 3H8" fill="none" stroke="#F2CC60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>flag.exe</span></button>
+      <a class="d-ib k-di" href="#cv"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h9L19 6.5V22H5.5z" fill="#F2F3F5"></path><path d="M14.5 2v4.5H19" fill="#C9CDD3"></path><rect x="7" y="12.5" width="10.5" height="6" rx="1" fill="#E0443E"></rect><text x="12.25" y="17.1" text-anchor="middle" font-family="Cantarell, sans-serif" font-size="4.2" font-weight="700" fill="#FFFFFF">PDF</text></svg><span>cv.pdf</span></a>
+    </nav>
+
+    <section class="{{ termCls }}" aria-label="Terminal" onPointerDown="{{ front.term }}" style="left: {{ w.term.x }}px; top: {{ w.term.y }}px; z-index: {{ w.term.z }}; width: {{ w.term.w }}px; height: {{ w.term.h }}px">
+      <div class="d-bar k-bar" onPointerDown="{{ grab.term }}" onPointerMove="{{ move.term }}" onPointerUp="{{ drop }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="#15161A" stroke="#9AA0A8" stroke-width="1.4"></rect><path d="M6.5 9.5l3 2.5-3 2.5M11.5 15h5" stroke="#3FD26A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="k-ttl">{{ termTitle }}</span>
+        <span class="k-ctls">
+          <button class="d-ib d-ctl" onClick="{{ minTerm }}" aria-label="{{ t.min }}" title="{{ t.min }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"></path></svg></button>
+          <button class="d-ib d-ctl" onClick="{{ maxTerm }}" aria-label="{{ maxLabel }}" title="{{ maxLabel }}">
+            <sc-if value="{{ w.term.max }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="12" height="12" rx="1"></rect><path d="M8 8V4h12v12h-4"></path></svg></sc-if>
+            <sc-if value="{{ notMax }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="1"></rect></svg></sc-if>
+          </button>
+          <button class="d-ib d-ctl x" onClick="{{ close.term }}" aria-label="{{ t.close }}" title="{{ t.close }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </span>
+      </div>
+      <div class="k-mb" aria-hidden="true"><sc-for list="{{ t.tMenu }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for></div>
+      <div class="d-out" ref="{{ setOut }}" onClick="{{ focusTerm }}">
+        <div aria-live="polite">
+          <sc-for list="{{ lines }}" as="l" hint-placeholder-count="6">
+            <div class="d-ln"><sc-for list="{{ l.segs }}" as="g" hint-placeholder-count="1"><span class="{{ g.c }}">{{ g.s }}</span></sc-for></div>
+          </sc-for>
+        </div>
+        <div class="{{ liveCls }}">
+          <div class="k-pl" aria-hidden="true"><span class="c-box">┌──(</span><span class="c-usr">allan㉿kali</span><span class="c-box">)-[</span><span class="c-path">{{ cwdLabel }}</span><span class="c-box">]</span></div>
+          <div class="k-pin"><span class="k-pl" aria-hidden="true"><span class="c-box">└─</span><span class="c-usr">$ </span></span><input id="d-tin" class="d-tin" ref="{{ setInput }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" aria-label="{{ t.cmdLbl }}" autoComplete="off" spellCheck="false" autoCapitalize="off"></div>
+        </div>
+      </div>
+    </section>
+
+    <sc-if value="{{ w.about.open }}" hint-placeholder-val="{{ true }}">
+      <section class="k-win" aria-label="about.txt" onPointerDown="{{ front.about }}" style="left: {{ w.about.x }}px; top: {{ w.about.y }}px; z-index: {{ w.about.z }}; width: 394px">
+        <div class="d-bar k-bar" onPointerDown="{{ grab.about }}" onPointerMove="{{ move.about }}" onPointerUp="{{ drop }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h9L19 6.5V22H5.5z" fill="#F2F3F5"></path><path d="M8 10h8M8 13h8M8 16h6" stroke="#7D838C" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          <span class="k-ttl">about.txt - Mousepad</span>
+          <span class="k-ctls"><button class="d-ib d-ctl x" onClick="{{ close.about }}" aria-label="{{ t.close }}" title="{{ t.close }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span>
+        </div>
+        <div class="k-mb" aria-hidden="true"><sc-for list="{{ t.eMenu }}" as="x" hint-placeholder-count="6"><span>{{ x }}</span></sc-for></div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; background: #1B1C20">
+          <img src="/_blob/ef7d69bc7172313960f05fe30ae13c7a" alt="{{ t.photoAlt }}" style="width: 84px; height: 84px; border-radius: 6px; object-fit: cover; object-position: center 18%; background: #2B2C31; flex: none">
+          <p style="margin: 0; white-space: pre-line; font-family: 'Fira Code', 'Noto Sans JP', monospace; font-size: 12.5px; line-height: 1.7; color: #DADDE2">{{ t.about }}</p>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{ w.proj.open }}" hint-placeholder-val="{{ false }}">
+      <section class="k-win" aria-label="projets" onPointerDown="{{ front.proj }}" style="left: {{ w.proj.x }}px; top: {{ w.proj.y }}px; z-index: {{ w.proj.z }}; width: 600px">
+        <div class="d-bar k-bar" onPointerDown="{{ grab.proj }}" onPointerMove="{{ move.proj }}" onPointerUp="{{ drop }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5.2l2.1 2.3H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#2F6FD6"></path><path d="M2 9.2h20V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#4A8BF0"></path></svg>
+          <span class="k-ttl">projets - Thunar</span>
+          <span class="k-ctls"><button class="d-ib d-ctl x" onClick="{{ close.proj }}" aria-label="{{ t.close }}" title="{{ t.close }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span>
+        </div>
+        <div class="k-mb" aria-hidden="true"><sc-for list="{{ t.fmMenu }}" as="x" hint-placeholder-count="6"><span>{{ x }}</span></sc-for></div>
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #25262B; border-bottom: 1px solid #141518">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8D939C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A5F67" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8D939C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+          <span style="flex: 1; height: 26px; padding: 0 10px; border: 1px solid #3A3C43; border-radius: 4px; background: #17181C; font-size: 12.5px; line-height: 26px; color: #DADDE2">/home/allan/projets</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; min-height: 260px; background: #1B1C20">
+          <div style="flex: 1 1 190px; display: flex; flex-direction: column; gap: 1px; padding: 8px; border-right: 1px solid #141518">
+            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+              <button class="d-ib k-pj" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 5px; text-align: left; font-size: 13px; background: {{ p.bg }}; color: {{ p.fg }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5.2l2.1 2.3H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#2F6FD6"></path><path d="M2 9.2h20V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#4A8BF0"></path></svg>{{ p.name }}</button>
+            </sc-for>
+          </div>
+          <div style="flex: 1.4 1 260px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #6FA3FF">{{ sel.kind }}</span>
+            <h2 style="margin: 0; font-family: 'Fira Code', monospace; font-size: 18px; color: #FFFFFF">{{ sel.name }}</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #DADDE2">{{ sel.text }}</p>
+          </div>
+        </div>
+        <div style="padding: 4px 10px; background: #25262B; border-top: 1px solid #141518; font-size: 12px; color: #A3A9B2">{{ t.nFolders }}</div>
+      </section>
+    </sc-if>
+    <sc-if value="{{ w.capy.open }}" hint-placeholder-val="{{ false }}">
+      <section class="k-win" aria-label="capybara.jpg" onPointerDown="{{ front.capy }}" style="left: {{ w.capy.x }}px; top: {{ w.capy.y }}px; z-index: {{ w.capy.z }}; width: 340px">
+        <div class="d-bar k-bar" onPointerDown="{{ grab.capy }}" onPointerMove="{{ move.capy }}" onPointerUp="{{ drop }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="#2EC6D3"></rect><path d="M3 17l5-5 4 4 3-3 6 6v1H3z" fill="#0F5C64"></path><circle cx="16" cy="8.5" r="2" fill="#FFF06E"></circle></svg>
+          <span class="k-ttl">capybara.jpg - Ristretto</span>
+          <span class="k-ctls"><button class="d-ib d-ctl x" onClick="{{ close.capy }}" aria-label="{{ t.close }}" title="{{ t.close }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span>
+        </div>
+        <div style="display: grid; place-items: center; padding: 18px; background: #2A2B30">
+          <img src="/_blob/f6079d4ee747ec17270bcbe771624255" alt="{{ t.capyAlt }}" style="width: 210px; height: 210px">
+        </div>
+        <div style="padding: 4px 10px; background: #25262B; border-top: 1px solid #141518; font-size: 12px; color: #A3A9B2">{{ t.capyMeta }}</div>
+      </section>
+    </sc-if>
+    <sc-if value="{{ w.flag.open }}" hint-placeholder-val="{{ false }}">
+      <section class="k-win" aria-label="flag.exe" onPointerDown="{{ front.flag }}" style="left: {{ w.flag.x }}px; top: {{ w.flag.y }}px; z-index: {{ w.flag.z }}; width: 430px">
+        <div class="d-bar k-bar" onPointerDown="{{ grab.flag }}" onPointerMove="{{ move.flag }}" onPointerUp="{{ drop }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2CC60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"></path></svg>
+          <span class="k-ttl">flag.exe · {{ found }} / {{ total }}</span>
+          <span class="k-ctls"><button class="d-ib d-ctl x" onClick="{{ close.flag }}" aria-label="{{ t.close }}" title="{{ t.close }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; background: #1B1C20; font-family: 'Fira Code', monospace; font-size: 13px">
+          <label for="d-flag" style="color: #DADDE2">{{ t.flagLbl }}</label>
+          <div style="display: flex; gap: 8px">
+            <input id="d-flag" value="{{ flagVal }}" onChange="{{ onFlag }}" onKeyDown="{{ onFlagKey }}" placeholder="FLAG{...}" autoComplete="off" spellCheck="false" style="flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid #3A3C43; border-radius: 5px; background: #17181C; color: #F2CC60; font: inherit">
+            <button class="d-ib" onClick="{{ submitFlag }}" style="min-height: 40px; padding: 0 14px; border-radius: 5px; background: #367BF0; color: #FFFFFF; font-weight: 600">{{ t.flagBtn }}</button>
+          </div>
+          <span role="status" style="min-height: 18px; color: {{ flagColor }}">{{ flagMsg }}</span>
+          <div style="display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #2B2C31; color: #A3A9B2"><span>{{ t.cnt }}</span><b style="color: #F2CC60">{{ found }} / {{ total }}</b><span aria-hidden="true" style="display: inline-flex; gap: 3px; margin-left: auto"><sc-for list="{{ pips }}" as="p" hint-placeholder-count="12"><i style="display: block; width: 7px; height: 13px; border-radius: 2px; background: {{ p }}"></i></sc-for></span></div>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ true }}">
+      <aside class="k-note" aria-label="Notification">
+        <img src="/_blob/6bdb1201e5e336b070bb21502aa2894c" alt="" style="width: 46px; height: 46px; flex: none">
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0">
+          <strong style="font-size: 14px; color: #FFFFFF">{{ t.toastTitle }}</strong>
+          <span style="font-size: 13px; line-height: 1.5; color: #D5D8DD">{{ t.toast }}</span>
+          <button class="d-ib" onClick="{{ toastOpen }}" style="align-self: flex-start; min-height: 34px; margin-top: 2px; padding: 0 12px; border-radius: 5px; background: #367BF0; color: #FFFFFF; font-size: 13px; font-weight: 700">{{ t.toastBtn }}</button>
+        </div>
+        <button class="d-ib d-ctl" onClick="{{ hideToast }}" aria-label="{{ t.close }}" style="flex: none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </aside>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+const T = {"fr": {"quit": "Quitter Kali", "host": "Hôte", "uptime": "3+ ans d’expérience", "langsLbl": "Langues", "flagLbl": "Valider un flag", "flagBtn": "Valider", "good": "Bravo, flag trouvé !", "bad": "Flag invalide.", "already": "Flag déjà validé.", "rabbit": "Eh non, ce flag n’est pas valide : tu es tombé dans un rabbit hole.", "noCrypto": "Validation indisponible dans ce navigateur.", "toastBtn": "Ouvrir le terminal", "about": "Salut, moi c’est Allan.\nAprès dix ans au Sénégal et un BTS SIO, j’ai été administrateur systèmes et réseaux à Vienne Condrieu Agglomération, puis je suis passé à la cybersécurité (certifié OSCP), en indépendant puis chez Consort Group pour EDF.\n\nJe cherche un poste en cybersécurité, d’administrateur systèmes et réseaux ou de technicien informatique.", "capyMeta": "1024 × 1024 · 96 ko", "min": "Réduire", "max": "Agrandir", "restore": "Restaurer", "close": "Fermer", "cnt": "Flags trouvés", "fm": ["robots.txt, le grand classique de la reconnaissance.", "Un dossier « secret » listé dans robots.txt, ce n’est jamais une bonne idée.", "Le FTP en clair n’a plus de secret pour toi.", "Changer de User-Agent pour entrer chez les capybaras, bien vu.", "La stégano, c’est vraiment ton truc.", "Tu lis même les petites lignes en bas de page.", "Capy t’en veut un peu de l’avoir réveillé.", "L’inspecteur d’éléments, meilleur ami des curieux.", "Les vieux codes de triche marchent encore.", "Les métadonnées d’une photo en disent long.", "Les fichiers cachés ne le restent jamais longtemps.", "Scanner un code-barres pour lire un flag, bien joué."], "allDone": "Les 12 flags sont trouvés. Chapeau !", "sep": " ", "hostVal": "France · mobilité internationale", "langsVal": "FR · EN (B1) · JA (N4)", "menuLbl": "Menu des applications", "launchLbl": "Lanceurs", "tasksLbl": "Fenêtres ouvertes", "deskLbl": "Bureau", "search": "Rechercher…", "searchLbl": "Rechercher une application", "noRes": "Aucune application trouvée.", "cmdLbl": "Commande", "cats": {"fav": "Favoris", "all": "Toutes les applications", "usual": "Applications habituelles", "k09": "09 - Découverte", "k16": "16 - Services et Autres Outils"}, "items": {"term": ["Terminal", "Mon profil en ligne de commande."], "proj": ["Projets", "Mes projets dans le gestionnaire de fichiers."], "bh": ["BloodHound", "Mon parcours en graphe d’attaque."], "ws": ["Wireshark", "Mon parcours en paquets réseau."], "rep": ["rapport.pdf", "Mon profil rédigé comme un rapport d’audit."], "about": ["about.txt", "Qui je suis, en quelques lignes."], "capy": ["capybara.jpg", "Capy, la mascotte du site."], "flag": ["flag.exe", "Valider un flag."]}, "tMenu": ["Fichier", "Actions", "Édition", "Affichage", "Aide"], "eMenu": ["Fichier", "Édition", "Rechercher", "Affichage", "Document", "Aide"], "fmMenu": ["Fichier", "Édition", "Affichage", "Aller à", "Signets", "Aide"], "nFolders": "5 dossiers", "photoAlt": "Portrait d’Allan Chapuis", "capyAlt": "Capybara avec une mandarine sur la tête", "toastTitle": "Easter egg trouvé !", "toast": "Voici le mode ordi version Kali Linux. Le terminal, BloodHound, Wireshark et le rapport sont dans le menu en haut à gauche."}, "en": {"quit": "Exit Kali", "host": "Host", "uptime": "3+ years of experience", "langsLbl": "Languages", "flagLbl": "Submit a flag", "flagBtn": "Submit", "good": "Nice, flag found!", "bad": "Invalid flag.", "already": "Already validated.", "rabbit": "Nope, that flag is not valid: you fell down a rabbit hole.", "noCrypto": "Validation is not available in this browser.", "toastBtn": "Open the terminal", "about": "Hi, I’m Allan.\nAfter ten years in Senegal and a two-year IT degree, I worked as a systems and network administrator at Vienne Condrieu Agglomération, then moved into cybersecurity (OSCP certified), first as a freelancer, then at Consort Group for EDF.\n\nI am looking for a role in cybersecurity, systems and network administration or IT support, in France, in Japan or anywhere else in the world.", "capyMeta": "1024 × 1024 · 96 KB", "min": "Minimise", "max": "Maximise", "restore": "Restore", "close": "Close", "cnt": "Flags found", "fm": ["robots.txt, the recon classic.", "Listing a “secret” folder in robots.txt is never a good idea.", "Cleartext FTP holds no secrets for you.", "Switching your User-Agent to get into capybara land: well spotted.", "Steganography is definitely your thing.", "You even read the fine print.", "Capy is a bit grumpy about being woken up.", "The element inspector, a curious mind’s best friend.", "Old cheat codes still work.", "Photo metadata says a lot.", "Hidden files never stay hidden for long.", "Scanning a barcode to read a flag: well played."], "allDone": "All 12 flags found. Hats off!", "sep": " ", "hostVal": "France · Japan · worldwide", "langsVal": "FR · EN (intermediate) · JA (N4)", "menuLbl": "Applications menu", "launchLbl": "Launchers", "tasksLbl": "Open windows", "deskLbl": "Desktop", "search": "Search…", "searchLbl": "Search applications", "noRes": "No applications found.", "cmdLbl": "Command", "cats": {"fav": "Favorites", "all": "All Applications", "usual": "Usual Applications", "k09": "09 - Discovery", "k16": "16 - Services and Other Tools"}, "items": {"term": ["Terminal", "My profile on the command line."], "proj": ["Projects", "My projects in the file manager."], "bh": ["BloodHound", "My career as an attack graph."], "ws": ["Wireshark", "My career as network packets."], "rep": ["report.pdf", "My profile written as an audit report."], "about": ["about.txt", "Who I am, in a few lines."], "capy": ["capybara.jpg", "Capy, the site’s mascot."], "flag": ["flag.exe", "Submit a flag."]}, "tMenu": ["File", "Actions", "Edit", "View", "Help"], "eMenu": ["File", "Edit", "Search", "View", "Document", "Help"], "fmMenu": ["File", "Edit", "View", "Go", "Bookmarks", "Help"], "nFolders": "5 folders", "photoAlt": "Portrait of Allan Chapuis", "capyAlt": "Capybara with a mandarin on its head", "toastTitle": "Easter egg found!", "toast": "This is computer mode, Kali Linux edition. The terminal, BloodHound, Wireshark and the report are in the menu at the top left."}, "ja": {"quit": "Kaliを終了", "host": "ホスト", "uptime": "経験3年以上", "langsLbl": "言語", "flagLbl": "フラグを送信", "flagBtn": "送信", "good": "おめでとう、フラグ発見！", "bad": "無効なフラグです。", "already": "確認済みのフラグです。", "rabbit": "残念、そのフラグは無効です。ラビットホールにはまったね。", "noCrypto": "このブラウザでは確認できません。", "toastBtn": "ターミナルを開く", "about": "こんにちは、アランです。\nセネガルで10年過ごし、BTS SIOを取得したあと、ヴィエンヌ・コンドリュー都市圏共同体でシステム・ネットワーク管理者として働きました。その後サイバーセキュリティに進んでOSCPを取得し、フリーランスを経て、Consort GroupでEDFの案件を担当しました。\n\n日本で、サイバーセキュリティ、システム・ネットワーク管理、またはITサポートの仕事を探しています。", "capyMeta": "1024 × 1024 · 96 KB", "min": "最小化", "max": "最大化", "restore": "元に戻す", "close": "閉じる", "cnt": "発見したフラグ", "fm": ["robots.txtは偵察の定番。", "「秘密」のフォルダをrobots.txtに書くのは、やめたほうがいいね。", "平文のFTPはもうお見通し。", "User-Agentを変えてカピバラの世界へ。よく気づいたね。", "ステガノグラフィーはお手のもの。", "ページの隅の小さな文字まで読むんだね。", "起こされたカピはちょっと不機嫌。", "検証ツールは好奇心の味方。", "昔の裏技はまだ使える。", "写真のメタデータは多くを語る。", "隠しファイルはいつまでも隠れていられない。", "バーコードを読み取ってフラグをゲット。お見事！"], "allDone": "12個のフラグをすべて発見。脱帽です！", "sep": "", "hostVal": "フランス · 日本での勤務を希望", "langsVal": "フランス語 · 英語（日常会話）· 日本語（N4）", "menuLbl": "アプリケーションメニュー", "launchLbl": "ランチャー", "tasksLbl": "開いているウィンドウ", "deskLbl": "デスクトップ", "search": "検索…", "searchLbl": "アプリケーションを検索", "noRes": "アプリケーションが見つかりません。", "cmdLbl": "コマンド", "cats": {"fav": "お気に入り", "all": "すべてのアプリケーション", "usual": "Usual Applications", "k09": "09 - Discovery", "k16": "16 - Services and Other Tools"}, "items": {"term": ["ターミナル", "コマンドラインで見るプロフィール。"], "proj": ["プロジェクト", "ファイルマネージャーで見るプロジェクト。"], "bh": ["BloodHound", "攻撃グラフで見る経歴。"], "ws": ["Wireshark", "パケットで見る経歴。"], "rep": ["report.pdf", "監査報告書の形で書いたプロフィール。"], "about": ["about.txt", "数行でわかる自己紹介。"], "capy": ["capybara.jpg", "サイトのマスコット、カピ。"], "flag": ["flag.exe", "フラグを送信。"]}, "tMenu": ["ファイル", "アクション", "編集", "表示", "ヘルプ"], "eMenu": ["ファイル", "編集", "検索", "表示", "文書", "ヘルプ"], "fmMenu": ["ファイル", "編集", "表示", "移動", "ブックマーク", "ヘルプ"], "nFolders": "フォルダー 5 個", "photoAlt": "アラン・シャピュイの写真", "capyAlt": "頭にみかんをのせたカピバラ", "toastTitle": "イースターエッグ発見！", "toast": "Kali Linux版のパソコンモードです。ターミナル、BloodHound、Wireshark、レポートは左上のメニューから開けます。"}};
+const HREF = [null, "AttackPath.dc.html", "Capture.dc.html", "Report.dc.html"];
+const P = {"fr": [["sast", "analyse-statique", "Outil · Python", "Outil Python créé chez Consort pour EDF : il ouvre les MSI et les ZIP, analyse chaque exécutable (entropie, imports, chaînes, règles YARA) et produit un rapport prêt à lire."], ["capy", "capyweb", "Room CTF · TryHackMe", "Une machine vulnérable conçue de A à Z et publiée sur TryHackMe. Sept flags."], ["wifi", "wifi-lab", "Lab · Wi-Fi", "Un Raspberry Pi sous Kali Linux pour pratiquer l’audit Wi-Fi en lab, sur mon propre matériel : hcxdumptool, aircrack-ng."], ["mob", "mobile-lab", "Veille · en cours", "Sécurité Android : décompilation (JADX, apktool) et instrumentation dynamique (Frida)."], ["site", "ce-site", "Site perso", "Le site que tu es en train de visiter. Les curieux qui fouillent y trouveront peut-être plus qu’un CV."]], "en": [["sast", "analyse-statique", "Tool · Python", "Python tool built at Consort for EDF: it opens MSI and ZIP packages, analyses every executable (entropy, imports, strings, YARA rules) and writes a ready-to-read report."], ["capy", "capyweb", "CTF room · TryHackMe", "A vulnerable machine built from scratch and published on TryHackMe. Seven flags."], ["wifi", "wifi-lab", "Lab · Wi-Fi", "A Raspberry Pi running Kali Linux to practise Wi-Fi auditing in a lab, on my own hardware: hcxdumptool, aircrack-ng."], ["mob", "mobile-lab", "Research · ongoing", "Android security: decompiling (JADX, apktool) and dynamic instrumentation (Frida)."], ["site", "this-site", "Personal site", "The site you are visiting right now. Curious visitors who dig around may find more than a CV."]], "ja": [["sast", "analyse-statique", "ツール · Python", "ConsortでEDF向けに作ったPythonツール。MSIやZIPを展開し、各実行ファイル（エントロピー、インポート、文字列、YARAルール）を解析してレポートを出力します。"], ["capy", "capyweb", "CTFルーム · TryHackMe", "ゼロから作ってTryHackMeで公開した脆弱なマシン。フラグは7つ。"], ["wifi", "wifi-lab", "ラボ · Wi-Fi", "Kali Linuxを入れたRaspberry Piで、自分の機材を使ってWi-Fi監査を練習する検証環境です。ツールはhcxdumptoolとaircrack-ng。"], ["mob", "mobile-lab", "研究 · 進行中", "Androidセキュリティ：逆コンパイル（JADX、apktool）と動的計装（Frida）。"], ["site", "this-site", "個人サイト", "今ご覧になっているサイトです。じっくり探すと、履歴書以上のものが見つかるかもしれません。"]]};
+const SH = {"fr": {"motd": ["┏━(Message de Capy)", "┃", "┃ Bienvenue sur la version Kali du mode ordi.", "┃ Tape help pour voir les commandes, ou ouvre le menu en haut à gauche.", "┃", "┗━(Moi, je retourne faire la sieste.)"], "capy": "(°ᴥ°)  le capybara t’observe.", "files": {"about": ["Allan Chapuis", "Admin systèmes et réseaux, puis cybersécurité. Certifié OSCP (2023).", "Offensif : pentest web, réseau interne, Active Directory.", "Défensif : analyse statique et dynamique, ISO 27005, rapports.", "Parcours : Vienne Condrieu Agglomération, consultant indépendant, puis Consort Group pour EDF.", "Recherche : un poste en cybersécurité, d’administrateur systèmes et réseaux ou de technicien informatique.", "", "Loisirs : cuisine, musique, randonnée, jeux vidéo, voyages."], "skills": ["[système]   Windows Server · Active Directory · GPO · Linux · DNS/DHCP · Samba", "[infra]     VMware · Proxmox · sauvegardes · GLPI", "[réseau]    pfSense · Stormshield · Cisco · téléphonie IP (3CX)", "[offensif]  pentest web (Burp) · Active Directory · pivoting · Wi-Fi · AWS (labs)", "[défensif]  analyse statique (PE, MSI, YARA) · Burp · ISO 27005 · rapports", "[dev]       Python · PowerShell · Bash · PHP · C# · Java · SQL", "[en cours]  sécurité mobile Android · forensic (Autopsy)"], "parcours": ["2019-2021  BTS SIO, option SLAM", "2020       stage DevOps · Com & Company, Lyon", "2021-2022  admin systèmes et réseaux · Vienne Condrieu Agglomération", "2022       certification CSNA (Stormshield)", "2023       280 h de formation, puis certification OSCP", "2024-2025  consultant cybersécurité indépendant (pentest)", "2025-2026  expert cybersécurité · Consort Group, centre de services EDF"], "contact": ["mail      allanchapuis.pro@gmail.com", "github    github.com/Pixiel333", "linkedin  linkedin.com/in/allan-chapuis-05031b1b7"], "note": ["TODO : supprimer unlock.sh avant la mise en ligne."], "zshrc": ["export PATH=\"/usr/local/bin:/usr/bin:/bin\"", "export EDITOR=vim", "alias ll='ls -l'", "alias la='ls -A'", "alias capy='echo \"(°ᴥ°)  le capybara t’observe.\"'", "neofetch"], "readme": {"sast": "AnalyseStatique · outil Python d’analyse de binaires (PE, MSI, ZIP) · github.com/Pixiel333/AnalyseStatique", "capy": "Capyweb · room CTF publiée sur TryHackMe · 7 flags", "wifi": "wifi-lab · Raspberry Pi sous Kali · audit Wi-Fi en lab (hcxdumptool, aircrack-ng)", "mob": "mobile-lab · Android : JADX, apktool, Frida (en cours)", "site": "ce-site · le site que tu es en train de visiter"}, "stash": ["#!/bin/bash", "echo \"[capy] ouverture du coffre…\"", "echo \"RkxBR3tEb3RfRmlsZXNfQXJlX05ldmVyX1JlYWxseV9IaWRkZW59\" | base64 -d"], "hist": ["ls", "cat skills.txt", "cd projets", "cd ..", "mkdir .capy_stash", "mv ~/Téléchargements/unlock.sh .capy_stash/", "chmod +x .capy_stash/unlock.sh", "history -c"]}}, "en": {"motd": ["┏━(Message from Capy)", "┃", "┃ Welcome to the Kali edition of computer mode.", "┃ Type help to see the commands, or open the menu at the top left.", "┃", "┗━(I’m going back to my nap.)"], "capy": "(°ᴥ°)  the capybara is watching you.", "files": {"about": ["Allan Chapuis", "Systems and network administrator, then cybersecurity. OSCP certified (2023).", "Offensive: web, internal network and Active Directory pentesting.", "Defensive: static and dynamic analysis, ISO 27005, reporting.", "Career: Vienne Condrieu Agglomération, freelance consultant, then Consort Group for EDF.", "Looking for: a role in cybersecurity, systems and network administration or IT support, in France, Japan or worldwide.", "", "Hobbies: cooking, music, hiking, video games, travel."], "skills": ["[systems]   Windows Server · Active Directory · GPO · Linux · DNS/DHCP · Samba", "[infra]     VMware · Proxmox · backups · GLPI", "[network]   pfSense · Stormshield · Cisco · VoIP (3CX)", "[offense]   web pentest (Burp) · Active Directory · pivoting · Wi-Fi · AWS (labs)", "[defense]   static analysis (PE, MSI, YARA) · Burp · ISO 27005 · reports", "[dev]       Python · PowerShell · Bash · PHP · C# · Java · SQL", "[learning]  Android mobile security · forensics (Autopsy)"], "parcours": ["2019-2021  BTS SIO (two-year IT degree)", "2020       DevOps internship · Com & Company, Lyon", "2021-2022  systems & network admin · Vienne Condrieu Agglomération", "2022       CSNA certification (Stormshield)", "2023       280 h of training, then the OSCP", "2024-2025  freelance security consultant (pentest)", "2025-2026  security expert · Consort Group, EDF service centre"], "contact": ["mail      allanchapuis.pro@gmail.com", "github    github.com/Pixiel333", "linkedin  linkedin.com/in/allan-chapuis-05031b1b7"], "note": ["TODO: remove unlock.sh before going live."], "zshrc": ["export PATH=\"/usr/local/bin:/usr/bin:/bin\"", "export EDITOR=vim", "alias ll='ls -l'", "alias la='ls -A'", "alias capy='echo \"(°ᴥ°)  the capybara is watching you.\"'", "neofetch"], "readme": {"sast": "AnalyseStatique · Python tool for binary analysis (PE, MSI, ZIP) · github.com/Pixiel333/AnalyseStatique", "capy": "Capyweb · CTF room published on TryHackMe · 7 flags", "wifi": "wifi-lab · Raspberry Pi running Kali · Wi-Fi auditing in a lab (hcxdumptool, aircrack-ng)", "mob": "mobile-lab · Android: JADX, apktool, Frida (ongoing)", "site": "this-site · the site you are visiting right now"}, "stash": ["#!/bin/bash", "echo \"[capy] opening the safe…\"", "echo \"RkxBR3tEb3RfRmlsZXNfQXJlX05ldmVyX1JlYWxseV9IaWRkZW59\" | base64 -d"], "hist": ["ls", "cat skills.txt", "cd projets", "cd ..", "mkdir .capy_stash", "mv ~/Downloads/unlock.sh .capy_stash/", "chmod +x .capy_stash/unlock.sh", "history -c"]}}, "ja": {"motd": ["┏━(カピからのメッセージ)", "┃", "┃ パソコンモードのKali版へようこそ。", "┃ help と入力するとコマンドが見られるよ。左上のメニューからも開けるよ。", "┃", "┗━(じゃあ、ぼくはお昼寝に戻るね。)"], "capy": "(°ᴥ°)  カピが見てるよ。", "files": {"about": ["Allan Chapuis", "システム・ネットワーク管理からサイバーセキュリティへ。OSCP取得（2023年）。", "攻撃：Web・社内ネットワーク・Active Directoryのペネトレーションテスト。", "防御：静的・動的解析、ISO 27005、報告書。", "経歴：ヴィエンヌ・コンドリュー都市圏共同体、フリーランス、Consort Group（EDF案件）。", "希望：日本でのサイバーセキュリティ、システム・ネットワーク管理、またはITサポートの仕事。", "", "趣味：料理、音楽、ハイキング、ゲーム、旅行。"], "skills": ["[システム] Windows Server · Active Directory · GPO · Linux · DNS/DHCP · Samba", "[インフラ]   VMware · Proxmox · バックアップ · GLPI", "[ネットワーク] pfSense · Stormshield · Cisco · IP電話（3CX）", "[攻撃]     Webペンテスト（Burp）· Active Directory · ピボット · Wi-Fi · AWS（ラボ）", "[防御]     静的解析（PE、MSI、YARA）· Burp · ISO 27005 · 報告書", "[開発]     Python · PowerShell · Bash · PHP · C# · Java · SQL", "[学習中]   Androidのセキュリティ · フォレンジック（Autopsy）"], "parcours": ["2019-2021  BTS SIO（2年制IT課程）", "2020       DevOpsインターン · Com & Company（リヨン）", "2021-2022  システム・ネットワーク管理者 · ヴィエンヌ・コンドリュー都市圏", "2022       CSNA認定（Stormshield）", "2023       280時間の研修、そしてOSCP", "2024-2025  フリーランスのセキュリティコンサルタント", "2025-2026  セキュリティエキスパート · Consort Group（EDF）"], "contact": ["mail      allanchapuis.pro@gmail.com", "github    github.com/Pixiel333", "linkedin  linkedin.com/in/allan-chapuis-05031b1b7"], "note": ["TODO：公開前に unlock.sh を削除する。"], "zshrc": ["export PATH=\"/usr/local/bin:/usr/bin:/bin\"", "export EDITOR=vim", "alias ll='ls -l'", "alias la='ls -A'", "alias capy='echo \"(°ᴥ°)  カピが見てるよ。\"'", "neofetch"], "readme": {"sast": "AnalyseStatique · バイナリ解析用Pythonツール（PE、MSI、ZIP）· github.com/Pixiel333/AnalyseStatique", "capy": "Capyweb · TryHackMeで公開したCTFルーム · フラグ7個", "wifi": "wifi-lab · Kali入りRaspberry Pi · ラボでのWi-Fi監査（hcxdumptool、aircrack-ng）", "mob": "mobile-lab · Android：JADX、apktool、Frida（進行中）", "site": "this-site · 今ご覧になっているサイト"}, "stash": ["#!/bin/bash", "echo \"[capy] 金庫を開けています…\"", "echo \"RkxBR3tEb3RfRmlsZXNfQXJlX05ldmVyX1JlYWxseV9IaWRkZW59\" | base64 -d"], "hist": ["ls", "cat skills.txt", "cd projets", "cd ..", "mkdir .capy_stash", "mv ~/Downloads/unlock.sh .capy_stash/", "chmod +x .capy_stash/unlock.sh", "history -c"]}}};
+// SHA-256 of every flag of the site (the plain text is never in the code)
+const FLAG_SHA = ["3e7b3aa87e5680966ac296d7043a3ebde4a500471fbebccfafb5a732fadbab00", "d3f85fbeaae3a4fc9d2c3a3172034b45fcc80de7fc1883b8072223296e6f4a86", "eb142bd35abb3a941fddcbc12251dbf2f54d22b463eda93cec6909cffe002caa", "dd7155a501910807391996277f5487eff8d6e472b8e6e794d94a967dc19cf0dc", "bc7ba0f7b5aee00c02b0467cbc754b5ba0b7635c414c8d384574ead19a36b7db", "6b0a9f1e95a456ddf49eaee5837dc750a0a2338d73b623c44a9eb6d3488d7bc8", "c3242ef0f64b428deccd7518304c16fc7dafca6696b4a89f8845b1aa3c15b627", "c7f1d55a4857e10dfb4e0e7a3644ad2288411d8703fc41e08da655f1a46796c1", "06cfd3fc7bcdc620f3bb8f2218e2ead4569a6ef50435f927e9c66e89e35a2d25", "22b01f50cf146befdd109e7985996f749d72b613c253392b78473cbec0d69f3e", "25e1f72d302cff7231811e2e16e44c9f04425b0724129516a732744f54112a9a", "3d9a1ff4f910d03793c6ea149095546be6869911ef7795af4db51fcf8c4fb971"];
+const RABBIT_SHA = 'edf22314544523405c5230868d9a67a886ce543ac114b25baa9f39bbaf5457e4';
+const EXIF_B64 = 'RkxBR3tFeGlmX0RhdGFfVGVsbHNfU3Rvcmllc30=';
+const LS_KEY = 'ac_flags';
+const sha256 = (s) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then((b) => Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''));
+const b64dec = (s) => { const raw = atob(s); try { return decodeURIComponent(escape(raw)); } catch (err) { return raw; } };
+const b64enc = (s) => btoa(unescape(encodeURIComponent(s)));
+const utf8len = (s) => unescape(encodeURIComponent(s)).length;
+const cjkw = (s) => Array.from(s).reduce((n, ch) => n + (/[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]/.test(ch) ? 2 : 1), 0);
+const padw = (s, n) => s + ' '.repeat(Math.max(1, n - cjkw(s)));
+
+// ------------------------------------------------------------------ terminal messages
+const MSG = {
+  fr: {
+    noent: 'Aucun fichier ou dossier de ce type', denied: 'Permission non accordée', isdir: 'est un dossier', notdir: 'N’est pas un dossier',
+    rofs: 'Système de fichiers accessible en lecture seulement', notfound: 'commande introuvable', bin: 'fichier binaire correspondant',
+    b64: 'entrée incorrecte', missing: 'opérande manquant', badopt: 'option invalide', access: (p) => 'impossible d’accéder à \'' + p + '\'',
+    openDir: (p) => 'impossible d’ouvrir le répertoire \'' + p + '\'', sudo: 'allan n’apparaît pas dans le fichier sudoers. Cet incident sera signalé.',
+    su: 'su: Échec de l’authentification', logout: 'déconnexion', lang: 'langue : français', langUse: 'utilisation : lang fr|en|ja',
+    noMan: (c) => 'Aucune entrée de manuel pour ' + c, whichMan: 'Quelle page de manuel voulez-vous ?', interactive: 'mode interactif indisponible dans ce terminal',
+    parse: (t) => 'zsh: erreur d’analyse près de `' + t + '\'', quote: 'zsh: guillemet non fermé', nomatch: (p) => 'zsh: aucune correspondance : ' + p,
+    unknownPred: (p) => 'find: prédicat inconnu « ' + p + ' »', treeSum: (d, f) => d + ' répertoire' + (d > 1 ? 's' : '') + ', ' + f + ' fichier' + (f > 1 ? 's' : ''),
+    treeErr: '[erreur à l’ouverture du répertoire]', oldpwd: 'cd: OLDPWD non défini', builtin: 'commande intégrée du shell', aliased: 'alias de', notFoundW: 'introuvable',
+    apt: ['E: Impossible d’ouvrir le fichier verrou /var/lib/dpkg/lock-frontend - open (13: Permission non accordée)', 'E: Impossible d’obtenir le verrou de dpkg (/var/lib/dpkg/lock-frontend). Avez-vous les droits du superutilisateur ?'],
+    days: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], months: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+    dec: ',', helpTitle: 'Commandes disponibles :', manHint: 'man <commande> : aide d’une commande.',
+    cats: ['Fichiers', '', 'Texte', 'Système', '', 'Réseau', 'Profil', 'Shell', 'Opérateurs'], usage: 'Utilisation', desc: 'Description'
+  },
+  en: {
+    noent: 'No such file or directory', denied: 'Permission denied', isdir: 'Is a directory', notdir: 'Not a directory',
+    rofs: 'Read-only file system', notfound: 'command not found', bin: 'binary file matches',
+    b64: 'invalid input', missing: 'missing operand', badopt: 'invalid option', access: (p) => 'cannot access \'' + p + '\'',
+    openDir: (p) => 'cannot open directory \'' + p + '\'', sudo: 'allan is not in the sudoers file. This incident will be reported.',
+    su: 'su: Authentication failure', logout: 'logout', lang: 'language: English', langUse: 'usage: lang fr|en|ja',
+    noMan: (c) => 'No manual entry for ' + c, whichMan: 'What manual page do you want?', interactive: 'interactive mode is not available in this terminal',
+    parse: (t) => 'zsh: parse error near `' + t + '\'', quote: 'zsh: unmatched quote', nomatch: (p) => 'zsh: no matches found: ' + p,
+    unknownPred: (p) => 'find: unknown predicate `' + p + '\'', treeSum: (d, f) => d + ' director' + (d > 1 ? 'ies' : 'y') + ', ' + f + ' file' + (f > 1 ? 's' : ''),
+    treeErr: '[error opening dir]', oldpwd: 'cd: OLDPWD not set', builtin: 'shell built-in command', aliased: 'aliased to', notFoundW: 'not found',
+    apt: ['E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)', 'E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?'],
+    days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    dec: '.', helpTitle: 'Available commands:', manHint: 'man <command>: help for a command.',
+    cats: ['Files', '', 'Text', 'System', '', 'Network', 'Profile', 'Shell', 'Operators'], usage: 'Usage', desc: 'Description'
+  },
+  ja: {
+    noent: 'そのようなファイルやディレクトリはありません', denied: '許可がありません', isdir: 'ディレクトリです', notdir: 'ディレクトリではありません',
+    rofs: '読み込み専用ファイルシステムです', notfound: 'コマンドが見つかりません', bin: 'バイナリファイルに一致しました',
+    b64: '無効な入力', missing: 'オペランドがありません', badopt: '無効なオプション', access: (p) => '\'' + p + '\' にアクセスできません',
+    openDir: (p) => 'ディレクトリ \'' + p + '\' を開くことができません', sudo: 'allan は sudoers ファイル内にありません。この事象は記録・報告されます。',
+    su: 'su: 認証失敗', logout: 'ログアウト', lang: '言語：日本語', langUse: '使い方: lang fr|en|ja',
+    noMan: (c) => c + ' のマニュアルエントリがありません', whichMan: 'どのマニュアルページが必要ですか?', interactive: 'このターミナルでは対話モードを使えません',
+    parse: (t) => 'zsh: `' + t + '\' の近くで構文エラー', quote: 'zsh: 引用符が閉じていません', nomatch: (p) => 'zsh: 一致するものがありません: ' + p,
+    unknownPred: (p) => 'find: 不明な述語 `' + p + '\'', treeSum: (d, f) => d + ' ディレクトリ, ' + f + ' ファイル',
+    treeErr: '[ディレクトリを開けません]', oldpwd: 'cd: OLDPWD が設定されていません', builtin: 'シェル組み込みコマンド', aliased: 'のエイリアス:', notFoundW: '見つかりません',
+    apt: ['E: ロックファイル /var/lib/dpkg/lock-frontend をオープンできません - open (13: 許可がありません)', 'E: dpkg フロントエンドロック (/var/lib/dpkg/lock-frontend) を取得できません。root 権限がありますか?'],
+    days: ['日', '月', '火', '水', '木', '金', '土'], months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    dec: '.', helpTitle: '使用できるコマンド：', manHint: 'man <コマンド>：コマンドのヘルプを表示',
+    cats: ['ファイル', '', 'テキスト', 'システム', '', 'ネットワーク', 'プロフィール', 'シェル', '演算子'], usage: '使い方', desc: '説明'
+  }
+};
+const HELP_ROWS = [['ls', 'cd', 'pwd', 'cat', 'head', 'tail', 'less'], ['tree', 'find', 'file', 'wc'], ['grep', 'sort', 'uniq', 'echo', 'base64', 'strings'],
+  ['whoami', 'id', 'groups', 'hostname', 'uname', 'uptime', 'date'], ['ps', 'top', 'df', 'free', 'env', 'export', 'history', 'alias'],
+  ['ip', 'ifconfig', 'ping', 'curl', 'wget', 'nmap', 'ssh'], ['neofetch', 'contact', 'lang'], ['clear', 'man', 'which', 'type', 'exit'], ['|', ';', '&&', '||']];
+// usage, then the description in fr / en / ja (impersonal)
+const MAN = {
+  ls: ['ls [-aAlhR1d] [chemin…]', 'Liste le contenu d’un dossier.', 'Lists the contents of a directory.', 'ディレクトリの内容を一覧表示します。'],
+  cd: ['cd [dossier | - | ~]', 'Change le dossier courant.', 'Changes the current directory.', 'カレントディレクトリを移動します。'],
+  pwd: ['pwd', 'Affiche le chemin du dossier courant.', 'Prints the current directory path.', '現在のディレクトリのパスを表示します。'],
+  cat: ['cat [-n] [fichier…]', 'Affiche le contenu de fichiers.', 'Prints the contents of files.', 'ファイルの内容を表示します。'],
+  head: ['head [-n N] [fichier…]', 'Affiche le début d’un fichier.', 'Prints the first lines of a file.', 'ファイルの先頭部分を表示します。'],
+  tail: ['tail [-n N] [fichier…]', 'Affiche la fin d’un fichier.', 'Prints the last lines of a file.', 'ファイルの末尾部分を表示します。'],
+  less: ['less fichier', 'Affiche un fichier page par page.', 'Views a file one page at a time.', 'ファイルをページ単位で表示します。'],
+  more: ['more fichier', 'Affiche un fichier page par page.', 'Views a file one page at a time.', 'ファイルをページ単位で表示します。'],
+  tree: ['tree [-a] [dossier]', 'Affiche l’arborescence d’un dossier.', 'Displays a directory tree.', 'ディレクトリをツリー表示します。'],
+  find: ['find [chemin…] [-name motif] [-type f|d] [-maxdepth N]', 'Recherche des fichiers dans une arborescence.', 'Searches for files in a directory tree.', 'ディレクトリ階層からファイルを検索します。'],
+  file: ['file fichier…', 'Détermine le type d’un fichier.', 'Determines the type of a file.', 'ファイルの種類を判定します。'],
+  wc: ['wc [-lwc] [fichier…]', 'Compte les lignes, les mots et les octets.', 'Counts lines, words and bytes.', '行数・単語数・バイト数を数えます。'],
+  grep: ['grep [-inrvclo] motif [fichier…]', 'Recherche un motif dans du texte.', 'Searches text for a pattern.', 'テキストからパターンを検索します。'],
+  sort: ['sort [-rnu] [fichier…]', 'Trie des lignes de texte.', 'Sorts lines of text.', 'テキスト行を並べ替えます。'],
+  uniq: ['uniq [-c] [fichier]', 'Supprime les lignes répétées consécutives.', 'Removes repeated adjacent lines.', '連続する重複行を取り除きます。'],
+  printf: ['printf format [argument…]', 'Affiche du texte mis en forme.', 'Prints formatted text.', '書式を指定してテキストを表示します。'],
+  echo: ['echo [-n] [-e] [texte…]', 'Affiche une ligne de texte.', 'Prints a line of text.', 'テキストを表示します。'],
+  base64: ['base64 [-d] [fichier]', 'Encode ou décode des données en base64.', 'Encodes or decodes base64 data.', 'Base64でエンコード・デコードします。'],
+  strings: ['strings fichier…', 'Extrait les chaînes lisibles d’un fichier.', 'Extracts printable strings from a file.', 'ファイルから読める文字列を取り出します。'],
+  whoami: ['whoami', 'Affiche le nom de l’utilisateur courant.', 'Prints the current user name.', '現在のユーザー名を表示します。'],
+  id: ['id', 'Affiche les identifiants de l’utilisateur et de ses groupes.', 'Prints user and group IDs.', 'ユーザーIDとグループIDを表示します。'],
+  groups: ['groups', 'Affiche les groupes de l’utilisateur.', 'Prints the groups of the user.', 'ユーザーの所属グループを表示します。'],
+  hostname: ['hostname', 'Affiche le nom de la machine.', 'Prints the name of the machine.', 'ホスト名を表示します。'],
+  uname: ['uname [-asnrmo]', 'Affiche des informations sur le système.', 'Prints system information.', 'システム情報を表示します。'],
+  uptime: ['uptime [-p]', 'Indique depuis combien de temps le système tourne.', 'Shows how long the system has been running.', 'システムの稼働時間を表示します。'],
+  date: ['date', 'Affiche la date et l’heure.', 'Prints the date and time.', '日付と時刻を表示します。'],
+  ps: ['ps [aux]', 'Liste les processus en cours.', 'Lists running processes.', '実行中のプロセスを一覧表示します。'],
+  top: ['top', 'Affiche les processus les plus actifs.', 'Displays the most active processes.', '負荷の高いプロセスを表示します。'],
+  df: ['df [-h]', 'Affiche l’occupation des disques.', 'Shows disk space usage.', 'ディスクの使用量を表示します。'],
+  free: ['free [-h]', 'Affiche l’utilisation de la mémoire.', 'Shows memory usage.', 'メモリの使用量を表示します。'],
+  env: ['env', 'Affiche les variables d’environnement.', 'Prints environment variables.', '環境変数を表示します。'],
+  printenv: ['printenv [variable]', 'Affiche les variables d’environnement.', 'Prints environment variables.', '環境変数を表示します。'],
+  export: ['export NOM=valeur', 'Définit une variable d’environnement.', 'Sets an environment variable.', '環境変数を設定します。'],
+  history: ['history [-c]', 'Affiche l’historique des commandes.', 'Shows the command history.', 'コマンド履歴を表示します。'],
+  alias: ['alias [nom=valeur]', 'Liste ou définit des alias.', 'Lists or defines aliases.', 'エイリアスを一覧表示・定義します。'],
+  ip: ['ip a | ip r', 'Affiche les adresses et les routes réseau.', 'Shows network addresses and routes.', 'ネットワークのアドレスと経路を表示します。'],
+  ifconfig: ['ifconfig', 'Affiche la configuration des interfaces réseau.', 'Shows the network interface configuration.', 'ネットワークインターフェースの設定を表示します。'],
+  ping: ['ping hôte', 'Teste la connexion avec une machine.', 'Tests connectivity with a host.', 'ホストとの疎通を確認します。'],
+  curl: ['curl URL', 'Transfère des données depuis une URL.', 'Transfers data from a URL.', 'URLからデータを取得します。'],
+  wget: ['wget URL', 'Télécharge un fichier.', 'Downloads a file.', 'ファイルをダウンロードします。'],
+  nmap: ['nmap cible', 'Scanne les ports d’une machine.', 'Scans the ports of a host.', 'ホストのポートをスキャンします。'],
+  ssh: ['ssh [utilisateur@]hôte', 'Ouvre une session à distance.', 'Opens a remote session.', 'リモートセッションを開きます。'],
+  neofetch: ['neofetch', 'Affiche un résumé du système.', 'Shows a system summary.', 'システムの概要を表示します。'],
+  contact: ['contact', 'Affiche les coordonnées.', 'Prints contact details.', '連絡先を表示します。'],
+  lang: ['lang fr|en|ja', 'Change la langue du terminal.', 'Changes the terminal language.', 'ターミナルの言語を切り替えます。'],
+  clear: ['clear', 'Efface l’écran.', 'Clears the screen.', '画面をクリアします。'],
+  man: ['man commande', 'Affiche l’aide d’une commande.', 'Shows help for a command.', 'コマンドのヘルプを表示します。'],
+  which: ['which commande…', 'Indique l’emplacement d’une commande.', 'Shows where a command is located.', 'コマンドの場所を表示します。'],
+  type: ['type commande…', 'Indique comment une commande est interprétée.', 'Shows how a command is interpreted.', 'コマンドの種類を表示します。'],
+  exit: ['exit', 'Ferme le terminal.', 'Closes the terminal.', 'ターミナルを閉じます。'],
+  sudo: ['sudo commande', 'Exécute une commande en tant qu’administrateur.', 'Runs a command as administrator.', '管理者としてコマンドを実行します。'],
+  exiftool: ['exiftool fichier…', 'Lit les métadonnées d’un fichier.', 'Reads the metadata of a file.', 'ファイルのメタデータを読み取ります。']
+};
+const BUILTINS = ['cd', 'pwd', 'echo', 'export', 'history', 'alias', 'exit', 'logout', 'type', 'which', 'lang', 'help'];
+const BINS = ['ls', 'printf', 'true', 'false', 'cat', 'head', 'tail', 'less', 'more', 'tree', 'find', 'file', 'wc', 'grep', 'sort', 'uniq', 'base64', 'strings', 'whoami', 'id', 'groups', 'hostname', 'uname', 'uptime', 'date', 'ps', 'top', 'df', 'free', 'env', 'printenv', 'ip', 'ifconfig', 'ping', 'curl', 'wget', 'nmap', 'ssh', 'neofetch', 'contact', 'clear', 'man', 'sudo', 'su', 'exiftool', 'touch', 'mkdir', 'rm', 'rmdir', 'mv', 'cp', 'chmod', 'chown', 'ln', 'nano', 'vim', 'vi', 'python3', 'bash', 'sh', 'zsh', 'apt', 'pip'];
+const RO = ['touch', 'mkdir', 'rm', 'rmdir', 'mv', 'cp', 'chmod', 'chown', 'ln', 'tee', 'dd', 'nano', 'vim', 'vi', 'emacs'];
+const LANGVAR = { fr: 'fr_FR.UTF-8', en: 'en_US.UTF-8', ja: 'ja_JP.UTF-8' };
+
+// ------------------------------------------------------------------ the file system
+const F = (k, o) => Object.assign({ t: 'f', m: '-rw-r--r--', o: 'allan', g: 'allan', k: k }, o || {});
+const D = (c, o) => Object.assign({ t: 'd', m: 'drwxr-xr-x', o: 'allan', g: 'allan', c: c }, o || {});
+const ROOT = { o: 'root', g: 'root' };
+const binDir = () => { const c = {}; BINS.concat(['clear']).forEach((n) => { c[n] = F('elf', { m: '-rwxr-xr-x', o: 'root', g: 'root', x: true, s: 30000 + ((n.length * 7919 + n.charCodeAt(0) * 131) % 140000), name: n }); }); return D(c, ROOT); };
+const FS = D({
+  bin: binDir(),
+  boot: D({}, ROOT),
+  dev: D({ null: F('null', { m: 'crw-rw-rw-', o: 'root', g: 'root', s: 0 }) }, ROOT),
+  etc: D({ hostname: F('etc_hostname', ROOT), hosts: F('etc_hosts', ROOT), motd: F('motd', ROOT), 'os-release': F('etc_os', ROOT), passwd: F('etc_passwd', ROOT), shadow: F('', { m: '-rw-r-----', o: 'root', g: 'shadow', p: true, s: 1024 }) }, ROOT),
+  home: D({ allan: D({
+    '.bash_history': F('hist', { m: '-rw-------' }),
+    '.capy_stash': D({ 'note.txt': F('note'), 'unlock.sh': F('stash', { m: '-rwxr-xr-x', x: true }) }),
+    '.flags': D({}, { m: 'drwx------', o: 'root', g: 'root', p: true }),
+    '.zshrc': F('zshrc'),
+    Desktop: D({ 'about.txt': F('about'), 'capybara.jpg': F('jpg', { s: 98304 }), 'cv.pdf': F('pdf', { s: 186368 }), 'flag.exe': F('exe', { m: '-rwxr-xr-x', x: true, s: 4096 }) }),
+    'contact.txt': F('contact'),
+    'parcours.log': F('parcours'),
+    projets: D({
+      'analyse-statique': D({ 'README.md': F('readme', { r: 'sast' }) }), capyweb: D({ 'README.md': F('readme', { r: 'capy' }) }),
+      'ce-site': D({ 'README.md': F('readme', { r: 'site' }) }), 'mobile-lab': D({ 'README.md': F('readme', { r: 'mob' }) }), 'wifi-lab': D({ 'README.md': F('readme', { r: 'wifi' }) })
+    }),
+    'skills.txt': F('skills')
+  }) }, ROOT),
+  root: D({}, { m: 'drwx------', o: 'root', g: 'root', p: true }),
+  tmp: D({}, { m: 'drwxrwxrwt', o: 'root', g: 'root' }),
+  usr: D({ bin: binDir(), share: D({}, ROOT) }, ROOT),
+  var: D({ log: D({ 'auth.log': F('', { m: '-rw-r-----', o: 'syslog', g: 'adm', p: true, s: 48211 }), syslog: F('', { m: '-rw-r-----', o: 'syslog', g: 'adm', p: true, s: 912034 }) }, ROOT), www: D({ html: D({ 'index.html': F('www', { o: 'www-data', g: 'www-data' }) }, ROOT) }, ROOT) }, ROOT)
+}, ROOT);
+const HOME = ['home', 'allan'];
+const ETC = {
+  etc_hostname: ['kali'],
+  etc_hosts: ['127.0.0.1       localhost', '127.0.1.1       kali', '::1             localhost ip6-localhost ip6-loopback'],
+  etc_os: ['PRETTY_NAME="Kali GNU/Linux Rolling"', 'NAME="Kali GNU/Linux"', 'VERSION_CODENAME=kali-rolling', 'ID=kali', 'ID_LIKE=debian', 'HOME_URL="https://allanchapuis.com"', 'ANSI_COLOR="1;31"'],
+  etc_passwd: ['root:x:0:0:root:/root:/bin/bash', 'daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin', 'www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin', 'sshd:x:110:65534::/run/sshd:/usr/sbin/nologin', 'allan:x:1000:1000:Allan Chapuis:/home/allan:/bin/zsh'],
+  www: ['<!doctype html>', '<html lang="fr">', '<head><meta charset="utf-8"><title>Allan Chapuis<\/title><\/head>', '<body><main id="app"><\/main><script src="/app.js"><\/script><\/body>', '<\/html>'],
+  null: []
+};
+const BIN_TXT = {
+  jpg: { cat: ['ÿØÿà JFIF \u0001\u0001 H H ÿá Exif MM * ÿÛ C ÿÀ ÿÄ ÿÚ …'], file: 'JPEG image data, JFIF standard 1.01, aspect ratio, density 72x72, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=6, software=Adobe Illustrator 25.0 (Windows), datetime=2023:06:12 14:02:11], baseline, precision 8, 1024x1024, components 3', strings: () => ['JFIF', 'Exif', 'Adobe Illustrator 25.0 (Windows)', '2023:06:12 14:02:11', 'ASCII', b64dec(EXIF_B64), 'http://ns.adobe.com/xap/1.0/', '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>', '%&\'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz', '$3br'] },
+  pdf: { cat: ['%PDF-1.7', '%âãÏÓ', '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj', '…'], file: 'PDF document, version 1.7, 2 page(s)', strings: () => ['%PDF-1.7', '1 0 obj', '<< /Type /Catalog /Pages 2 0 R >>', '/Title (CV Allan Chapuis)', '/Producer (LibreOffice 7.6)', 'endobj', 'xref', '%%EOF'] },
+  exe: { cat: ['MZ\u0090 \u0003 \u0004 ÿÿ ¸ @ \u000e\u001fº\u000e ´\tÍ!¸\u0001LÍ!This program cannot be run in DOS mode. $ PE d\u0086 …'], file: 'PE32+ executable (console) x86-64, for MS Windows, 6 sections', strings: () => ['!This program cannot be run in DOS mode.', '.text', '.rdata', '.data', '.pdata', 'flag.exe', 'SHA256', 'KERNEL32.dll', 'bcrypt.dll'] },
+  elf: { cat: ['\u007fELF\u0002\u0001\u0001 \u0003 > \u0001 …'], file: 'ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, stripped', strings: (n) => ['/lib64/ld-linux-x86-64.so.2', 'libc.so.6', 'GLIBC_2.34', '__cxa_finalize', n.name || 'main', '.shstrtab', '.text'] }
+};
+const seg = (c, s) => ({ c: c || 'c-out', s: s });
+const line = (c, s) => ({ segs: [seg(c, s)] });
+const asLine = (x) => (typeof x === 'string' ? line('c-out', x) : x);
+const plain = (l) => (typeof l === 'string' ? l : l.segs.map((g) => g.s).join(''));
+const cls = (n) => (n.t === 'd' ? 'c-dir' : n.x ? 'c-exe' : 'c-out');
+const nameKey = (x) => x.replace(/^\./, '').toLowerCase();
+const globRe = (p) => new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]') + '$');
+
+class Shell {
+  constructor(host) {
+    this.host = host; this.cwd = HOME.slice(); this.old = null; this.status = 0; this.hist = [];
+    this.vars = { HOME: '/home/allan', USER: 'allan', LOGNAME: 'allan', SHELL: '/bin/zsh', HOSTNAME: 'kali', TERM: 'xterm-256color', PATH: '/usr/local/bin:/usr/bin:/bin', EDITOR: 'vim' };
+    this.aliases = { ll: 'ls -l', la: 'ls -A', l: 'ls -CF' };
+  }
+  get L() { return this.host.state.lang; }
+  get M() { return MSG[this.L]; }
+  get S() { return SH[this.L]; }
+  env() { return Object.assign({}, this.vars, { PWD: this.abs(this.cwd), OLDPWD: this.old ? this.abs(this.old) : '', LANG: LANGVAR[this.L] }); }
+  abs(parts) { return '/' + parts.join('/'); }
+  label() { const c = this.cwd; const inHome = c.length >= 2 && c[0] === 'home' && c[1] === 'allan'; return inHome ? '~' + (c.length > 2 ? '/' + c.slice(2).join('/') : '') : this.abs(c); }
+  aliasList() { return Object.assign({ capy: 'echo "' + this.S.capy + '"' }, this.aliases); }
+  // ---------------------------------------------------------------- paths
+  resolve(p) {
+    const parts = p.charAt(0) === '/' ? [] : this.cwd.slice();
+    p.split('/').forEach((x) => { if (!x || x === '.') return; if (x === '..') parts.pop(); else parts.push(x); });
+    let n = FS;
+    for (let i = 0; i < parts.length; i++) {
+      if (n.t !== 'd') return { parts: parts, n: null, notdir: true };
+      if (n.p) return { parts: parts, n: null, denied: true };
+      n = n.c[parts[i]];
+      if (!n) return { parts: parts, n: null };
+    }
+    if (p.length > 1 && p.charAt(p.length - 1) === '/' && n.t !== 'd') return { parts: parts, n: null, notdir: true };
+    return { parts: parts, n: n };
+  }
+  text(n) {
+    if (n.k === 'readme') return [this.S.files.readme[n.r]];
+    if (n.k === 'motd') return this.S.motd;
+    if (ETC[n.k]) return ETC[n.k];
+    const f = this.S.files[n.k];
+    return f || null;
+  }
+  isBin(n) { return !!BIN_TXT[n.k]; }
+  size(n) { if (n.t === 'd') return 4096; if (n.s !== undefined) return n.s; const tx = this.text(n); return tx ? utf8len(tx.join('\n') + (tx.length ? '\n' : '')) : 0; }
+  human(b) { if (b < 1024) return String(b); const u = ['K', 'M', 'G']; let v = b / 1024, i = 0; while (v >= 1024 && i < 2) { v /= 1024; i++; } return (v < 10 ? v.toFixed(1).replace('.', this.M.dec) : String(Math.round(v))) + u[i]; }
+  stamp() { return this.M.months[11] + ' 15 09:12'; }
+  // read a file for cat-like commands
+  read(p, cmd) {
+    const M = this.M, r = this.resolve(p);
+    if (r.denied) return { err: cmd + ': ' + p + ': ' + M.denied };
+    if (r.notdir) return { err: cmd + ': ' + p + ': ' + M.notdir };
+    if (!r.n) return { err: cmd + ': ' + p + ': ' + M.noent };
+    if (r.n.t === 'd') return { err: cmd + ': ' + p + ': ' + M.isdir };
+    if (r.n.p) return { err: cmd + ': ' + p + ': ' + M.denied };
+    if (this.isBin(r.n)) return { lines: BIN_TXT[r.n.k].cat.slice(), bin: true, n: r.n };
+    return { lines: (this.text(r.n) || []).slice(), n: r.n };
+  }
+  // ---------------------------------------------------------------- parsing
+  lex(src) {
+    const toks = []; let cur = null, i = 0;
+    const push = () => { if (cur) { toks.push(cur); cur = null; } };
+    const ensure = () => { if (!cur) cur = { w: '', glob: false }; };
+    const env = this.env();
+    const varOf = (k) => (k === '?' ? String(this.status) : k === '$' ? '1337' : (env[k] !== undefined ? env[k] : ''));
+    while (i < src.length) {
+      const ch = src.charAt(i), two = src.slice(i, i + 2);
+      if (ch === ' ' || ch === '\t') { push(); i++; continue; }
+      if (ch === '#' && !cur) break;
+      if (ch === '\\' && i + 1 < src.length) { ensure(); cur.w += src.charAt(i + 1); i += 2; continue; }
+      if (ch === '\'') { const j = src.indexOf('\'', i + 1); if (j < 0) return { error: this.M.quote }; ensure(); cur.w += src.slice(i + 1, j); i = j + 1; continue; }
+      if (ch === '"') {
+        let j = i + 1, s = '';
+        while (j < src.length && src.charAt(j) !== '"') {
+          if (src.charAt(j) === '\\' && '"\\$`'.indexOf(src.charAt(j + 1)) >= 0) { s += src.charAt(j + 1); j += 2; continue; }
+          if (src.charAt(j) === '$') { const m = src.slice(j).match(/^\$(\{(\w+)\}|(\w+)|\?|\$)/); if (m) { s += varOf(m[2] || m[3] || m[0].slice(1)); j += m[0].length; continue; } }
+          s += src.charAt(j); j++;
+        }
+        if (j >= src.length) return { error: this.M.quote };
+        ensure(); cur.w += s; i = j + 1; continue;
+      }
+      if (!cur && src.slice(i, i + 4) === '2>&1') { toks.push({ op: '2>&1' }); i += 4; continue; }
+      if (!cur && (two === '2>' || two === '&>')) { const op = src.charAt(i + 2) === '>' ? two + '>' : two; toks.push({ op: op }); i += op.length; continue; }
+      if (two === '&&' || two === '||' || two === '>>') { push(); toks.push({ op: two }); i += 2; continue; }
+      if (ch === '|' || ch === ';' || ch === '>' || ch === '<' || ch === '&') { push(); toks.push({ op: ch }); i++; continue; }
+      if (ch === '$') { const m = src.slice(i).match(/^\$(\{(\w+)\}|(\w+)|\?|\$)/); if (m) { ensure(); cur.w += varOf(m[2] || m[3] || m[0].slice(1)); i += m[0].length; continue; } }
+      if (ch === '~' && !cur && (i + 1 >= src.length || ' /;|&'.indexOf(src.charAt(i + 1)) >= 0)) { ensure(); cur.w += '/home/allan'; i++; continue; }
+      ensure(); if (ch === '*' || ch === '?') cur.glob = true; cur.w += ch; i++;
+    }
+    push();
+    return { toks: toks };
+  }
+  parse(toks) {
+    const seq = []; let pipe = [], cmd = { argv: [], redirs: [] }, op = ';';
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      if (!t.op) { cmd.argv.push(t); continue; }
+      if (t.op === '2>&1') { cmd.redirs.push({ op: '2>&1' }); continue; }
+      if (t.op === '>' || t.op === '>>' || t.op === '2>' || t.op === '2>>' || t.op === '&>' || t.op === '&>>' || t.op === '<') {
+        const nx = toks[i + 1];
+        if (!nx || nx.op) return { error: this.M.parse(nx ? nx.op : '\\n') };
+        cmd.redirs.push({ op: t.op, to: nx.w }); i++; continue;
+      }
+      if (t.op === '|') { if (!cmd.argv.length) return { error: this.M.parse('|') }; pipe.push(cmd); cmd = { argv: [], redirs: [] }; continue; }
+      if (t.op === '&') continue;
+      if (!cmd.argv.length) { if (t.op === ';' && !pipe.length) continue; return { error: this.M.parse(t.op) }; }
+      pipe.push(cmd); seq.push({ op: op, pipe: pipe }); pipe = []; cmd = { argv: [], redirs: [] }; op = t.op;
+    }
+    if (cmd.argv.length) { pipe.push(cmd); seq.push({ op: op, pipe: pipe }); }
+    else if (pipe.length || op === '&&' || op === '||') return { error: this.M.parse(pipe.length ? '|' : op) };
+    return { seq: seq };
+  }
+  expand(tok) {
+    if (!tok.glob) return { words: [tok.w] };
+    if (/\/$/.test(tok.w) && tok.w.length > 1) { const e = this.expand({ w: tok.w.replace(/\/+$/, ''), glob: true }); if (e.error) return { error: this.M.nomatch(tok.w) }; const ds = e.words.filter((x) => { const r = this.resolve(x); return r.n && r.n.t === 'd'; }); return ds.length ? { words: ds.map((x) => x + '/') } : { error: this.M.nomatch(tok.w) }; }
+    const p = tok.w, slash = p.lastIndexOf('/');
+    const dir = slash >= 0 ? p.slice(0, slash + 1) : '', base = slash >= 0 ? p.slice(slash + 1) : p;
+    const r = this.resolve(dir || '.');
+    if (!r.n || r.n.t !== 'd' || r.n.p || /[*?]/.test(dir)) return { error: this.M.nomatch(p) };
+    const re = globRe(base);
+    const hits = Object.keys(r.n.c).filter((x) => re.test(x) && (base.charAt(0) === '.' || x.charAt(0) !== '.')).sort((a, b) => nameKey(a).localeCompare(nameKey(b)));
+    return hits.length ? { words: hits.map((x) => dir + x) } : { error: this.M.nomatch(p) };
+  }
+  // ---------------------------------------------------------------- running
+  splitSeq(src) {
+    const parts = []; let cur = '', i = 0, q = null, op = ';';
+    while (i < src.length) {
+      const ch = src.charAt(i);
+      if (q) { if (ch === '\\' && q === '"' && i + 1 < src.length) { cur += ch + src.charAt(i + 1); i += 2; continue; } if (ch === q) q = null; cur += ch; i++; continue; }
+      if (ch === '\\' && i + 1 < src.length) { cur += ch + src.charAt(i + 1); i += 2; continue; }
+      if (ch === '\'' || ch === '"') { q = ch; cur += ch; i++; continue; }
+      const two = src.slice(i, i + 2);
+      if (two === '&&' || two === '||') { parts.push({ op: op, text: cur }); op = two; cur = ''; i += 2; continue; }
+      if (ch === ';') { parts.push({ op: op, text: cur }); op = ';'; cur = ''; i++; continue; }
+      cur += ch; i++;
+    }
+    parts.push({ op: op, text: cur });
+    return parts;
+  }
+  run(raw, depth) {
+    const out = [];
+    const segs = this.splitSeq(raw);
+    for (let k = 0; k < segs.length; k++) {
+      const empty = !segs[k].text.trim();
+      if ((segs[k].op !== ';' && (empty || !segs[k - 1].text.trim())) || (empty && k + 1 < segs.length && segs[k + 1].op !== ';')) { this.status = 1; return [line('c-err', this.M.parse(segs[k].op !== ';' ? segs[k].op : segs[k + 1].op))]; }
+    }
+    for (const sg of segs) {
+      if (!sg.text.trim()) continue;
+      if (sg.op === '&&' && this.status !== 0) continue;
+      if (sg.op === '||' && this.status === 0) continue;
+      const lx = this.lex(sg.text);
+      if (lx.error) { this.status = 1; out.push(line('c-err', lx.error)); continue; }
+      const ps = this.parse(lx.toks);
+      if (ps.error) { this.status = 1; out.push(line('c-err', ps.error)); continue; }
+      for (const step of ps.seq) { this.status = this.pipeline(step.pipe, out, depth || 0); if (this.stop) break; }
+      if (this.stop) break;
+    }
+    return out;
+  }
+  pipeline(pipe, out, depth) {
+    let stdin = null, code = 0;
+    for (let i = 0; i < pipe.length; i++) {
+      const c = pipe[i], last = i === pipe.length - 1;
+      let argv = [];
+      for (const tk of c.argv) { const e = this.expand(tk); if (e.error) { out.push(line('c-err', e.error)); return 1; } argv = argv.concat(e.words); }
+      let dropOut = false, dropErr = false, failed = null, merge = false;
+      for (const rd of c.redirs) {
+        if (rd.op === '2>&1') { merge = true; continue; }
+        if (rd.op === '<') { const r = this.read(rd.to, 'zsh'); if (r.err) { failed = 'zsh: ' + this.M.noent.toLowerCase() + ': ' + rd.to; break; } stdin = r.lines; continue; }
+        if (rd.to === '/dev/null') { if (rd.op.charAt(0) === '2') dropErr = true; else if (rd.op.charAt(0) === '&') { dropOut = true; dropErr = true; } else dropOut = true; continue; }
+        failed = 'zsh: ' + this.M.rofs.toLowerCase() + ': ' + rd.to; break;
+      }
+      if (failed) { out.push(line('c-err', failed)); code = 1; stdin = []; continue; }
+      const al = this.aliasList();
+      if (argv.length && al[argv[0]] && depth < 4) { const ex = this.lex(al[argv[0]]); if (ex.toks) argv = ex.toks.filter((t) => !t.op).map((t) => t.w).concat(argv.slice(1)); }
+      const res = this.cmd(argv, stdin, depth);
+      let errL = (res.err || []).map((l) => (typeof l === 'string' ? line('c-err', l) : l));
+      const outL = (res.out || []).map(asLine);
+      if (merge) { outL.unshift.apply(outL, errL); errL = []; }
+      if (!dropErr) errL.forEach((l) => out.push(l));
+      code = res.code || 0;
+      if (last) { if (!dropOut) outL.forEach((l) => out.push(l)); }
+      else stdin = outL.map(plain);
+      if (this.stop) break;
+    }
+    return code;
+  }
+  opts(args, allowed, withVal) {
+    const o = { rest: [] };
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (a === '--') { o.rest = o.rest.concat(args.slice(i + 1)); break; }
+      if (a.charAt(0) === '-' && a.length > 1 && !/^-\d+$/.test(a)) {
+        if (a.charAt(1) === '-') { o[a.slice(2)] = true; continue; }
+        for (let j = 1; j < a.length; j++) {
+          const f = a.charAt(j);
+          if (withVal && withVal.indexOf(f) >= 0) { o[f] = a.slice(j + 1) || args[++i]; break; }
+          if (allowed.indexOf(f) < 0) { o.bad = f; return o; }
+          o[f] = true;
+        }
+      } else if (/^-\d+$/.test(a)) o.num = parseInt(a.slice(1), 10);
+      else o.rest.push(a);
+    }
+    return o;
+  }
+  bad(cmd, f) { return { err: [cmd + ': ' + this.M.badopt + ' -- \'' + f + '\''], code: 2 }; }
+  cmd(argv, stdin, depth) {
+    const M = this.M, S = this.S;
+    if (!argv.length) return { code: 0 };
+    let name = argv[0];
+    const args = argv.slice(1);
+    if (name.indexOf('/') >= 0) {
+      const r = this.resolve(name);
+      if (r.denied) return { err: ['zsh: ' + M.denied.toLowerCase() + ': ' + name], code: 126 };
+      if (!r.n) return { err: ['zsh: ' + M.noent.toLowerCase() + ': ' + name], code: 127 };
+      if (r.n.t === 'd' || !r.n.x) return { err: ['zsh: ' + M.denied.toLowerCase() + ': ' + name], code: 126 };
+      if (r.n.k === 'elf') name = r.n.name;
+      else return this.execFile(r.n, name, depth);
+    }
+    const fn = this['c_' + name];
+    if (fn) return fn.call(this, args, stdin, depth);
+    if (RO.indexOf(name) >= 0) return { err: [args.length ? name + ': \'' + args[args.length - 1] + '\': ' + M.rofs : name + ': ' + M.missing], code: 1 };
+    if (['python', 'python3', 'node', 'php', 'perl', 'ruby', 'irb'].indexOf(name) >= 0) return { err: [name + ': ' + M.interactive], code: 1 };
+    return { err: ['zsh: ' + M.notfound + ': ' + name], code: 127 };
+  }
+  execFile(n, name, depth) {
+    if (n.k === 'exe') { this.host.openFlag(); return { code: 0 }; }
+    if (n.k === 'stash' || /\.sh$/.test(name)) {
+      if (depth > 2) return { code: 0 };
+      const outL = [];
+      (this.text(n) || []).forEach((l) => { if (!l.trim() || l.trim().charAt(0) === '#') return; this.run(l, depth + 1).forEach((x) => outL.push(x)); });
+      return { out: outL, code: this.status };
+    }
+    return { err: ['zsh: ' + this.M.denied.toLowerCase() + ': ' + name], code: 126 };
+  }
+  // ---------------------------------------------------------------- commands
+  c_help() {
+    const M = this.M, out = [line('c-ok', M.helpTitle)];
+    HELP_ROWS.forEach((row, i) => out.push({ segs: [seg('c-key', '  ' + padw(M.cats[i], 13)), seg('c-out', row.join('  '))] }));
+    out.push(line('c-dim', M.manHint));
+    return { out: out };
+  }
+  c_man(args) {
+    const M = this.M;
+    if (!args.length) return { err: [M.whichMan], code: 1 };
+    const e = MAN[args[0]] || (args[0] === 'logout' ? MAN.exit : null);
+    if (!e) return { err: [M.noMan(args[0])], code: 16 };
+    const k = { fr: 1, en: 2, ja: 3 }[this.L];
+    return { out: [line('c-key', args[0].toUpperCase() + '(1)'), line('c-ok', M.usage), line('c-out', '    ' + e[0]), line('c-ok', M.desc), line('c-out', '    ' + e[k])] };
+  }
+  c_true() { return { code: 0 }; }
+  c_false() { return { code: 1 }; }
+  c_whoami() { return { out: ['allan'] }; }
+  c_id() { return { out: ['uid=1000(allan) gid=1000(allan) groups=1000(allan),100(users)'] }; }
+  c_groups() { return { out: ['allan users'] }; }
+  c_hostname() { return { out: ['kali'] }; }
+  c_uname(args) {
+    const o = this.opts(args, 'asnrmo'); if (o.bad) return this.bad('uname', o.bad);
+    if (o.a) return { out: ['Linux kali 6.12.38+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.12.38-1kali1 x86_64 GNU/Linux'] };
+    const parts = []; if (o.s || !(o.n || o.r || o.m || o.o)) parts.push('Linux'); if (o.n) parts.push('kali'); if (o.r) parts.push('6.12.38+kali-amd64'); if (o.m) parts.push('x86_64'); if (o.o) parts.push('GNU/Linux');
+    return { out: [parts.join(' ')] };
+  }
+  now() { const d = new Date(); try { return new Date(d.toLocaleString('en-US', { timeZone: 'Europe/Paris' })); } catch (err) { return d; } }
+  hms(d) { return [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, '0')).join(':'); }
+  c_uptime(args) {
+    if (args[0] === '-p') return { out: ['up 3 years, 5 days, 2 hours, 41 minutes'] };
+    return { out: [' ' + this.hms(this.now()) + ' up 1100 days,  2:41,  1 user,  load average: 0.13, 0.08, 0.05'] };
+  }
+  c_date() {
+    const d = this.now(), M = this.M, t = this.hms(d);
+    if (this.L === 'fr') return { out: [M.days[d.getDay()] + ' ' + d.getDate() + ' ' + M.months[d.getMonth()] + ' ' + d.getFullYear() + ' ' + t + ' CET'] };
+    if (this.L === 'ja') return { out: [d.getFullYear() + '年 ' + (d.getMonth() + 1) + '月 ' + d.getDate() + '日 ' + M.days[d.getDay()] + '曜日 ' + t + ' CET'] };
+    return { out: [M.days[d.getDay()] + ' ' + M.months[d.getMonth()] + ' ' + String(d.getDate()).padStart(2, ' ') + ' ' + t + ' CET ' + d.getFullYear()] };
+  }
+  c_pwd() { return { out: [this.abs(this.cwd)] }; }
+  c_cd(args) {
+    const M = this.M;
+    let p = args[0];
+    if (!p || p === '~') p = '/home/allan';
+    if (p === '-') { if (!this.old) return { err: [M.oldpwd], code: 1 }; const prev = this.cwd; this.cwd = this.old; this.old = prev; return { out: [this.abs(this.cwd)] }; }
+    const r = this.resolve(p);
+    if (r.denied || (r.n && r.n.p)) return { err: ['cd: ' + M.denied.toLowerCase() + ': ' + p], code: 1 };
+    if (r.notdir || (r.n && r.n.t !== 'd')) return { err: ['cd: ' + M.notdir.toLowerCase() + ': ' + p], code: 1 };
+    if (!r.n) return { err: ['cd: ' + M.noent.toLowerCase() + ': ' + p], code: 1 };
+    this.old = this.cwd; this.cwd = r.parts;
+    return { code: 0 };
+  }
+  c_ls(args) {
+    const M = this.M;
+    const o = this.opts(args, 'aAlhR1dCFtrS'); if (o.bad) return this.bad('ls', o.bad);
+    const targets = o.rest.length ? o.rest : ['.'];
+    const out = [], err = []; let code = 0;
+    const files = [], dirs = [];
+    targets.forEach((p) => {
+      const r = this.resolve(p);
+      if (r.denied) { err.push('ls: ' + M.access(p) + ': ' + M.denied); code = 2; return; }
+      if (!r.n) { err.push('ls: ' + M.access(p) + ': ' + (r.notdir ? M.notdir : M.noent)); code = 2; return; }
+      if (r.n.t === 'd' && !o.d) dirs.push([p, r.n]); else files.push([p, r.n]);
+    });
+    if (files.length) this.lsFmt(files, o).forEach((l) => out.push(l));
+    const header = targets.length > 1 || o.R;
+    dirs.forEach((d, i) => { if (files.length || i > 0) out.push(''); code = Math.max(code, this.lsDir(d[0], d[1], o, out, err, header)); });
+    return { out: out, err: err, code: code };
+  }
+  lsDir(p, n, o, out, err, header) {
+    if (n.p) { err.push('ls: ' + this.M.openDir(p) + ': ' + this.M.denied); return 2; }
+    if (header) out.push(p + ':');
+    let names = Object.keys(n.c);
+    if (!o.a && !o.A) names = names.filter((x) => x.charAt(0) !== '.');
+    names.sort((a, b) => nameKey(a).localeCompare(nameKey(b)));
+    let entries = names.map((x) => [x, n.c[x]]);
+    if (o.a) entries = [['.', n], ['..', { t: 'd', m: 'drwxr-xr-x', o: 'root', g: 'root' }]].concat(entries);
+    if (o.l) out.push('total ' + entries.reduce((s, e) => s + Math.ceil(this.size(e[1]) / 4096) * 4, 0));
+    this.lsFmt(entries, o).forEach((l) => out.push(l));
+    let code = 0;
+    if (o.R) names.filter((x) => n.c[x].t === 'd').forEach((x) => { out.push(''); code = Math.max(code, this.lsDir((p === '/' ? '' : p.replace(/\/$/, '')) + '/' + x, n.c[x], o, out, err, true)); });
+    return code;
+  }
+  lsFmt(entries, o) {
+    if (o.l) {
+      const rows = entries.map((e) => { const n = e[1], sz = this.size(n); return [n, e[0], o.h ? this.human(sz) : String(sz)]; });
+      const ow = Math.max.apply(null, rows.map((r) => r[0].o.length)), gw = Math.max.apply(null, rows.map((r) => r[0].g.length)), sw = Math.max.apply(null, rows.map((r) => r[2].length));
+      return rows.map((r) => ({ segs: [seg('c-out', r[0].m + ' ' + (r[0].t === 'd' ? 2 : 1) + ' ' + r[0].o.padEnd(ow, ' ') + ' ' + r[0].g.padEnd(gw, ' ') + ' ' + r[2].padStart(sw, ' ') + ' ' + this.stamp() + ' '), seg(cls(r[0]), r[1] + (o.F && r[0].t === 'd' ? '/' : o.F && r[0].x ? '*' : ''))] }));
+    }
+    const name = (e) => e[0] + (o.F && e[1].t === 'd' ? '/' : o.F && e[1].x ? '*' : '');
+    if (o['1']) return entries.map((e) => line(cls(e[1]), name(e)));
+    if (!entries.length) return [];
+    return [{ segs: entries.map((e, i) => seg(cls(e[1]), name(e) + (i < entries.length - 1 ? '  ' : ''))) }];
+  }
+  catLike(cmd, args, stdin, pick) {
+    const o = this.opts(args, 'nqvAE', 'n'.indexOf('n') >= 0 && (cmd === 'head' || cmd === 'tail') ? 'n' : '');
+    if (o.bad) return this.bad(cmd, o.bad);
+    const files = o.rest, out = [], err = []; let code = 0;
+    const take = (lines) => pick ? pick(lines, o) : lines;
+    if (!files.length) take(stdin || []).forEach((l) => out.push(l));
+    files.forEach((f, i) => {
+      if (f === '-') { take(stdin || []).forEach((l) => out.push(l)); return; }
+      const r = this.read(f, cmd);
+      if (r.err) { err.push(r.err); code = 1; return; }
+      if (files.length > 1 && (cmd === 'head' || cmd === 'tail')) { if (i) out.push(''); out.push('==> ' + f + ' <=='); }
+      take(r.lines).forEach((l) => out.push(l));
+    });
+    if (cmd === 'cat' && o.n === true) return { out: out.map((l, i) => String(i + 1).padStart(6, ' ') + '  ' + l), err: err, code: code };
+    return { out: out, err: err, code: code };
+  }
+  c_cat(args, stdin) { return this.catLike('cat', args, stdin); }
+  c_less(args, stdin) { return this.catLike('less', args, stdin); }
+  c_more(args, stdin) { return this.catLike('more', args, stdin); }
+  c_head(args, stdin) { return this.catLike('head', args, stdin, (ls, o) => ls.slice(0, o.num !== undefined ? o.num : (o.n && o.n !== true ? parseInt(o.n, 10) || 10 : 10))); }
+  c_tail(args, stdin) { return this.catLike('tail', args, stdin, (ls, o) => { const k = o.num !== undefined ? o.num : (o.n && o.n !== true ? parseInt(o.n, 10) || 10 : 10); return k ? ls.slice(-k) : []; }); }
+  c_echo(args) {
+    let i = 0, nl = true, esc = false;
+    while (i < args.length && /^-[neE]+$/.test(args[i])) { if (args[i].indexOf('n') >= 0) nl = false; if (args[i].indexOf('e') >= 0) esc = true; i++; }
+    const s = args.slice(i).join(' ');
+    return { out: (esc ? s.replace(/\\t/g, '    ') .split('\\n') : [s]) };
+  }
+  c_printf(args) {
+    if (!args.length) return { err: ['printf: usage: printf format [arguments]'], code: 2 };
+    let k = 1;
+    const txt = args[0].replace(/%([sd%])/g, (m, f) => (f === '%' ? '%' : (args[k++] || ''))).replace(/\\t/g, '    ');
+    return { out: txt.replace(/\\n$/, '').split('\\n') };
+  }
+  srcLines(cmd, files, stdin, out, err) {
+    if (!files.length) return [['', stdin || [], false]];
+    const res = [];
+    files.forEach((f) => { const r = this.read(f, cmd); if (r.err) err.push(r.err); else res.push([f, r.lines, r.bin, r.n]); });
+    return res;
+  }
+  c_base64(args, stdin) {
+    const o = this.opts(args, 'dwi', 'w'); if (o.bad) return this.bad('base64', o.bad);
+    const err = [], src = this.srcLines('base64', o.rest, stdin, [], err);
+    if (err.length) return { err: err, code: 1 };
+    const text = src.map((s) => s[1].join('\n')).join('\n');
+    if (o.d || o.decode) {
+      try { const res = b64dec(text.replace(/\s+/g, '')); return { out: res.replace(/\n$/, '').split('\n') }; } catch (e) { return { err: ['base64: ' + this.M.b64], code: 1 }; }
+    }
+    const enc = b64enc(text + '\n');
+    const out = []; for (let i = 0; i < enc.length; i += 76) out.push(enc.slice(i, i + 76));
+    return { out: out };
+  }
+  c_strings(args, stdin) {
+    const err = [], out = [];
+    if (!args.length) (stdin || []).filter((l) => l.length >= 4).forEach((l) => out.push(l));
+    args.forEach((f) => {
+      const r = this.resolve(f);
+      if (r.denied || (r.n && r.n.p)) { err.push('strings: ' + f + ': ' + this.M.denied); return; }
+      if (!r.n) { err.push('strings: \'' + f + '\': ' + this.M.noent); return; }
+      if (r.n.t === 'd') { err.push('strings: \'' + f + '\': ' + this.M.isdir); return; }
+      if (this.isBin(r.n)) BIN_TXT[r.n.k].strings(r.n).forEach((l) => out.push(l));
+      else (this.text(r.n) || []).filter((l) => l.length >= 4).forEach((l) => out.push(l));
+    });
+    return { out: out, err: err, code: err.length ? 1 : 0 };
+  }
+  c_exiftool(args) {
+    if (!args.length) return { out: ['Syntax:  exiftool [OPTIONS] FILE'], code: 1 };
+    const out = [], err = [];
+    const row = (k, v) => ({ segs: [seg('c-key', (k + '                                ').slice(0, 32)), seg('c-out', ': ' + v)] });
+    args.forEach((f, i) => {
+      const r = this.resolve(f);
+      if (!r.n || r.denied || r.n.p) { err.push('Error: File not found - ' + f); return; }
+      if (r.n.t === 'd') { err.push('Error: ' + f + ' is a directory'); return; }
+      if (args.length > 1) out.push(line('c-dim', '======== ' + f));
+      const n = r.n, nm = f.split('/').pop(), dir = f.indexOf('/') >= 0 ? f.slice(0, f.lastIndexOf('/')) || '/' : '.';
+      const kb = this.size(n) < 1024 ? this.size(n) + ' bytes' : Math.round(this.size(n) / 1024) + ' kB';
+      [['ExifTool Version Number', '12.76'], ['File Name', nm], ['Directory', dir], ['File Size', kb], ['File Permissions', n.m]].forEach((p) => out.push(row(p[0], p[1])));
+      if (n.k === 'jpg') [['File Type', 'JPEG'], ['MIME Type', 'image/jpeg'], ['JFIF Version', '1.01'], ['Exif Byte Order', 'Big-endian (Motorola, MM)'], ['Software', 'Adobe Illustrator 25.0 (Windows)'], ['Modify Date', '2023:06:12 14:02:11'], ['User Comment', b64dec(EXIF_B64)], ['Image Width', '1024'], ['Image Height', '1024'], ['Color Components', '3'], ['Image Size', '1024x1024']].forEach((p) => out.push(row(p[0], p[1])));
+      else if (n.k === 'pdf') [['File Type', 'PDF'], ['MIME Type', 'application/pdf'], ['PDF Version', '1.7'], ['Page Count', '2'], ['Title', 'CV Allan Chapuis'], ['Producer', 'LibreOffice 7.6']].forEach((p) => out.push(row(p[0], p[1])));
+      else if (n.k === 'exe') [['File Type', 'Win64 EXE'], ['MIME Type', 'application/octet-stream'], ['Machine Type', 'AMD AMD64'], ['Subsystem', 'Windows command line']].forEach((p) => out.push(row(p[0], p[1])));
+      else { out.push(row('File Type', 'TXT')); out.push(row('MIME Type', 'text/plain')); }
+    });
+    return { out: out, err: err, code: err.length ? 1 : 0 };
+  }
+  c_file(args) {
+    if (!args.length) return { err: ['Usage: file [-bchikLlNnprsSvzZ0] [--apple] [--extension] [--mime-encoding] file ...'], code: 1 };
+    return { out: args.map((f) => {
+      const r = this.resolve(f);
+      let d;
+      if (r.denied) d = 'cannot open `' + f + '\' (Permission denied)';
+      else if (!r.n) d = 'cannot open `' + f + '\' (No such file or directory)';
+      else if (r.n.t === 'd') d = r.n.m === 'drwxrwxrwt' ? 'sticky, directory' : 'directory';
+      else if (r.n.k === 'null') d = 'character special (1/3)';
+      else if (r.n.p) d = 'regular file, no read permission';
+      else if (this.isBin(r.n)) d = BIN_TXT[r.n.k].file;
+      else if (r.n.k === 'stash') d = 'Bourne-Again shell script, ASCII text executable';
+      else if (r.n.k === 'www') d = 'HTML document, ASCII text';
+      else { const tx = (this.text(r.n) || []).join('\n'); d = !tx ? 'empty' : /[^\x00-\x7f]/.test(tx) ? 'Unicode text, UTF-8 text' : 'ASCII text'; }
+      return f + ': ' + d;
+    }) };
+  }
+  c_wc(args, stdin) {
+    const o = this.opts(args, 'lwcm'); if (o.bad) return this.bad('wc', o.bad);
+    const err = [], src = this.srcLines('wc', o.rest, stdin, [], err);
+    const all = !o.l && !o.w && !o.c && !o.m;
+    const rows = src.map((s) => { const tx = s[1].join('\n') + (s[1].length ? '\n' : ''); return [s[1].length, tx.split(/\s+/).filter(Boolean).length, s[2] && s[3] ? this.size(s[3]) : utf8len(tx), s[0]]; });
+    if (rows.length > 1) rows.push([0, 1, 2].map((k) => rows.reduce((a, r) => a + r[k], 0)).concat(['total']));
+    const pick = (r) => { const c = []; if (all || o.l) c.push(r[0]); if (all || o.w) c.push(r[1]); if (all || o.c || o.m) c.push(r[2]); return c; };
+    const single = rows.length === 1 && pick(rows[0]).length === 1 && !o.rest.length;
+    const wd = single ? 1 : Math.max.apply(null, rows.map((r) => Math.max.apply(null, pick(r).map((x) => String(x).length))));
+    return { out: rows.map((r) => pick(r).map((x) => String(x).padStart(wd, ' ')).join(' ') + (r[3] ? ' ' + r[3] : '')), err: err, code: err.length ? 1 : 0 };
+  }
+  c_sort(args, stdin) {
+    const o = this.opts(args, 'rnuf'); if (o.bad) return this.bad('sort', o.bad);
+    const err = []; let ls = []; this.srcLines('sort', o.rest, stdin, [], err).forEach((s) => { ls = ls.concat(s[1]); });
+    ls.sort((a, b) => o.n ? (parseFloat(a) || 0) - (parseFloat(b) || 0) : (o.f ? a.toLowerCase().localeCompare(b.toLowerCase()) : a.localeCompare(b)));
+    if (o.r) ls.reverse();
+    if (o.u) ls = ls.filter((x, i) => i === 0 || x !== ls[i - 1]);
+    return { out: ls, err: err, code: err.length ? 2 : 0 };
+  }
+  c_uniq(args, stdin) {
+    const o = this.opts(args, 'cdu'); if (o.bad) return this.bad('uniq', o.bad);
+    const err = []; let ls = []; this.srcLines('uniq', o.rest.slice(0, 1), stdin, [], err).forEach((s) => { ls = ls.concat(s[1]); });
+    const groups = []; ls.forEach((x) => { const g = groups[groups.length - 1]; if (g && g[0] === x) g[1]++; else groups.push([x, 1]); });
+    const keep = groups.filter((g) => (o.d ? g[1] > 1 : o.u ? g[1] === 1 : true));
+    return { out: keep.map((g) => (o.c ? String(g[1]).padStart(7, ' ') + ' ' : '') + g[0]), err: err, code: err.length ? 1 : 0 };
+  }
+  c_grep(args, stdin) {
+    const M = this.M;
+    const o = this.opts(args, 'inrRvclohHwEFsa', 'e'); if (o.bad) return this.bad('grep', o.bad);
+    let rest = o.rest.slice(), pat = o.e;
+    if (pat === undefined) { if (!rest.length) return { err: ['Usage: grep [OPTION]... PATTERNS [FILE]...'], code: 2 }; pat = rest.shift(); }
+    let re;
+    const bre = (x) => { let r = ''; for (let k = 0; k < x.length; k++) { const ch = x.charAt(k); if (ch === '\\' && '{}()|+?'.indexOf(x.charAt(k + 1)) >= 0) { r += x.charAt(k + 1); k++; } else if ('{}()|+?'.indexOf(ch) >= 0) r += '\\' + ch; else r += ch; } return r; };
+    try { const src = o.F ? pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : o.E ? pat : bre(pat); re = new RegExp(o.w ? '\\b(?:' + src + ')\\b' : src, o.i ? 'gi' : 'g'); }
+    catch (e) { return { err: ['grep: ' + M.badopt + ' : ' + pat], code: 2 }; }
+    const test = (s) => { re.lastIndex = 0; return re.test(s); };
+    const out = [], err = []; let hit = false;
+    const recursive = o.r || o.R;
+    const jobs = [];
+    if (!rest.length) { if (recursive) rest = ['.']; else jobs.push(['', stdin || [], null]); }
+    const walk = (p, n) => {
+      if (n.p) { if (!o.s) err.push('grep: ' + p + ': ' + M.denied); return; }
+      if (n.t === 'd') { if (!recursive) { if (!o.s) err.push('grep: ' + p + ': ' + M.isdir); return; } Object.keys(n.c).sort((a, b) => nameKey(a).localeCompare(nameKey(b))).forEach((x) => walk((p === '/' ? '' : p.replace(/\/$/, '')) + '/' + x, n.c[x])); return; }
+      if (this.isBin(n)) jobs.push([p, BIN_TXT[n.k].strings(n), n, true]);
+      else jobs.push([p, this.text(n) || [], n]);
+    };
+    rest.forEach((p) => { const r = this.resolve(p); if (r.denied) { if (!o.s) err.push('grep: ' + p + ': ' + M.denied); } else if (!r.n) { if (!o.s) err.push('grep: ' + p + ': ' + M.noent); } else walk(p, r.n); });
+    const showName = (jobs.length > 1 || recursive) && !o.h || o.H;
+    jobs.forEach((j) => {
+      const name = j[0], lines = j[1], isBin = j[3];
+      const matches = lines.map((l, i) => [l, i]).filter((x) => test(x[0]) !== !!o.v);
+      if (!matches.length) return;
+      hit = true;
+      if (o.l) { out.push(line('c-key', name || '(standard input)')); return; }
+      if (o.c) { out.push((showName ? name + ':' : '') + matches.length); return; }
+      if (isBin && !o.a) { out.push((this.L === 'fr' ? 'grep: ' + name + ' : ' : 'grep: ' + name + ': ') + M.bin); return; }
+      matches.forEach((m) => {
+        const segs = [];
+        if (showName) segs.push(seg('c-key', name), seg('c-dim', ':'));
+        if (o.n) segs.push(seg('c-ok', String(m[1] + 1)), seg('c-dim', ':'));
+        if (o.o && !o.v) { re.lastIndex = 0; let om; while ((om = re.exec(m[0])) !== null) { if (!om[0].length) { re.lastIndex++; continue; } out.push({ segs: segs.concat([seg('c-hl', om[0])]) }); } return; }
+        if (o.v) segs.push(seg('c-out', m[0]));
+        else { let last = 0; re.lastIndex = 0; let mm; while ((mm = re.exec(m[0])) !== null) { if (!mm[0].length) { re.lastIndex++; continue; } segs.push(seg('c-out', m[0].slice(last, mm.index)), seg('c-hl', mm[0])); last = mm.index + mm[0].length; } segs.push(seg('c-out', m[0].slice(last))); }
+        out.push({ segs: segs });
+      });
+    });
+    return { out: out, err: err, code: err.length && !hit ? 2 : hit ? 0 : 1 };
+  }
+  c_find(args) {
+    const M = this.M, out = [], err = [];
+    let i = 0; const starts = [];
+    while (i < args.length && args[i].charAt(0) !== '-') starts.push(args[i++]);
+    if (!starts.length) starts.push('.');
+    const pr = {};
+    for (; i < args.length; i++) {
+      const a = args[i];
+      if (a === '-name' || a === '-iname' || a === '-type' || a === '-maxdepth' || a === '-mindepth' || a === '-user' || a === '-perm' || a === '-path') { pr[a.slice(1)] = args[++i]; continue; }
+      if (a === '-print' || a === '-ls') continue;
+      return { err: [M.unknownPred(a)], code: 1 };
+    }
+    const nre = pr.name ? globRe(pr.name) : pr.iname ? new RegExp(globRe(pr.iname).source, 'i') : null;
+    const maxd = pr.maxdepth !== undefined ? parseInt(pr.maxdepth, 10) : 99, mind = pr.mindepth !== undefined ? parseInt(pr.mindepth, 10) : 0;
+    const ok = (name, n, d) => d >= mind && (!nre || nre.test(name)) && (!pr.type || (pr.type === 'd' ? n.t === 'd' : n.t !== 'd')) && (!pr.user || n.o === pr.user);
+    const walk = (p, name, n, d) => {
+      if (ok(name, n, d)) out.push(p);
+      if (n.t !== 'd' || d >= maxd) return;
+      if (n.p) { err.push('find: \'' + p + '\': ' + M.denied); return; }
+      Object.keys(n.c).sort((a, b) => nameKey(a).localeCompare(nameKey(b))).forEach((x) => walk((p === '/' ? '' : p.replace(/\/$/, '')) + '/' + x, x, n.c[x], d + 1));
+    };
+    starts.forEach((s) => { const r = this.resolve(s); if (!r.n) err.push('find: \'' + s + '\': ' + (r.denied ? M.denied : M.noent)); else walk(s, s.split('/').filter(Boolean).pop() || s, r.n, 0); });
+    return { out: out, err: err, code: err.length ? 1 : 0 };
+  }
+  c_tree(args) {
+    const o = this.opts(args, 'adf', 'L'); if (o.bad) return this.bad('tree', o.bad);
+    const p = o.rest[0] || '.', r = this.resolve(p), M = this.M;
+    if (!r.n || r.n.t !== 'd') return { out: [p + ' [error opening dir]', '', M.treeSum(0, 0)], code: 2 };
+    const out = [line('c-dir', p)]; let nd = 0, nf = 0;
+    const lim = o.L ? parseInt(o.L, 10) : 99;
+    const walk = (n, pre, depth) => {
+      if (n.p) { out.push(line('c-err', pre + M.treeErr)); return; }
+      let names = Object.keys(n.c); if (!o.a) names = names.filter((x) => x.charAt(0) !== '.'); if (o.d) names = names.filter((x) => n.c[x].t === 'd');
+      names.sort((a, b) => nameKey(a).localeCompare(nameKey(b)));
+      names.forEach((x, k) => {
+        const c = n.c[x], lastOne = k === names.length - 1;
+        out.push({ segs: [seg('c-dim', pre + (lastOne ? '└── ' : '├── ')), seg(cls(c), x)] });
+        if (c.t === 'd') { nd++; if (depth + 1 < lim) walk(c, pre + (lastOne ? '    ' : '│   '), depth + 1); } else nf++;
+      });
+    };
+    walk(r.n, '', 0);
+    out.push(''); out.push(M.treeSum(nd, nf));
+    return { out: out };
+  }
+  c_ps(args) {
+    const a = args.join(' ');
+    if (/aux|-e|-A|ax/.test(a)) return { out: ['USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND', 'root           1  0.0  0.1 167700 11520 ?        Ss   2023   0:42 /sbin/init', 'root         412  0.0  0.0  15420  8960 ?        Ss   2023   0:00 sshd: /usr/sbin/sshd -D', 'root         518  0.0  0.1  55228 10240 ?        Ss   2023   0:01 nginx: master process /usr/sbin/nginx', 'www-data     519  0.0  0.0  55892  5632 ?        S    2023   0:03 nginx: worker process', 'root         640  0.2  1.1 245760 92160 tty7     Ssl+ 09:11   0:08 /usr/lib/xorg/Xorg :0 vt7', 'allan        880  0.0  0.4 251904 34816 ?        Ssl  09:11   0:01 xfce4-session', 'allan        912  0.1  0.6 382976 51200 ?        Sl   09:11   0:03 xfwm4', 'allan       1024  0.3  0.0  12288  4096 ?        S    2023   0:12 capy-daemon --nap', 'allan       1300  0.2  0.8 412672 67584 ?        Sl   09:12   0:02 qterminal', 'allan       1337  0.0  0.0  10340  4608 pts/0    Ss   09:12   0:00 -zsh', 'allan       2048  0.0  0.0  10916  3840 pts/0    R+   09:12   0:00 ps ' + a] };
+    return { out: ['    PID TTY          TIME CMD', '   1337 pts/0    00:00:00 zsh', '   2048 pts/0    00:00:00 ps'] };
+  }
+  c_top() {
+    return { out: ['top - ' + this.hms(this.now()) + ' up 1100 days,  2:41,  1 user,  load average: 0.13, 0.08, 0.05', 'Tasks:   7 total,   1 running,   6 sleeping,   0 stopped,   0 zombie', '%Cpu(s):  1.2 us,  0.4 sy,  0.0 ni, 98.3 id,  0.1 wa,  0.0 hi,  0.0 si,  0.0 st', 'MiB Mem :   7936.0 total,   5120.4 free,   1024.8 used,   1790.8 buff/cache', 'MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   6620.1 avail Mem', '', { segs: [seg('c-key', '    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND')] }, '   1024 allan     20   0   12288   4096   3072 S   0.3   0.1   0:12.34 capy-daemon', '      1 root      20   0  167700  11520   8320 S   0.0   0.1   0:42.10 systemd', '    518 root      20   0   55228  10240   8704 S   0.0   0.1   0:01.07 nginx', '    412 root      20   0   15420   8960   7680 S   0.0   0.1   0:00.21 sshd', '   1337 allan     20   0   10340   4608   3456 S   0.0   0.1   0:00.05 zsh'] };
+  }
+  c_df(args) {
+    if (args.indexOf('-h') >= 0) return { out: ['Filesystem      Size  Used Avail Use% Mounted on', '/dev/root        63G   12G   48G  20% /', 'tmpfs           3.9G     0  3.9G   0% /dev/shm', '/dev/sda15      105M  6.1M   99M   6% /boot/efi'] };
+    return { out: ['Filesystem     1K-blocks     Used Available Use% Mounted on', '/dev/root       65536000 12582912  49741824  20% /', 'tmpfs            4063232        0   4063232   0% /dev/shm', '/dev/sda15        107520     6246    101274   6% /boot/efi'] };
+  }
+  c_free(args) {
+    if (args.indexOf('-h') >= 0) return { out: ['               total        used        free      shared  buff/cache   available', 'Mem:           7.8Gi       1.0Gi       5.0Gi        12Mi       1.7Gi       6.5Gi', 'Swap:          2.0Gi          0B       2.0Gi'] };
+    return { out: ['               total        used        free      shared  buff/cache   available', 'Mem:         8126464     1049395     5243290       12288     1833779     6779002', 'Swap:        2097148           0     2097148'] };
+  }
+  c_env() { const e = this.env(); return { out: Object.keys(e).sort().map((k) => k + '=' + e[k]) }; }
+  c_printenv(args) { const e = this.env(); if (!args.length) return this.c_env(); const v = args.map((k) => e[k]).filter((x) => x !== undefined); return { out: v, code: v.length === args.length ? 0 : 1 }; }
+  c_export(args) {
+    if (!args.length) return this.c_env();
+    args.forEach((a) => { const m = a.match(/^([A-Za-z_]\w*)=(.*)$/); if (m && ['PWD', 'OLDPWD', 'LANG'].indexOf(m[1]) < 0) this.vars[m[1]] = m[2]; });
+    return { code: 0 };
+  }
+  c_alias(args) {
+    if (!args.length) { const a = this.aliasList(); return { out: Object.keys(a).sort().map((k) => k + '=\'' + a[k] + '\'') }; }
+    const out = [];
+    args.forEach((x) => { const m = x.match(/^([\w.-]+)=(.*)$/); if (m) this.aliases[m[1]] = m[2]; else { const a = this.aliasList(); if (a[x]) out.push(x + '=\'' + a[x] + '\''); } });
+    return { out: out };
+  }
+  c_history(args) {
+    if (args[0] === '-c') { this.hist = []; return { code: 0 }; }
+    return { out: this.hist.map((x, i) => String(i + 1).padStart(5, ' ') + '  ' + x) };
+  }
+  c_which(args) {
+    const a = this.aliasList(), M = this.M, out = []; let code = 0;
+    args.forEach((x) => { if (a[x]) out.push(x + ': ' + M.aliased + ' ' + a[x]); else if (BUILTINS.indexOf(x) >= 0) out.push(x + ': ' + M.builtin); else if (BINS.indexOf(x) >= 0 || RO.indexOf(x) >= 0) out.push('/usr/bin/' + x); else { out.push(x + ' ' + M.notFoundW); code = 1; } });
+    return { out: out, code: code };
+  }
+  c_type(args) {
+    const a = this.aliasList(), out = []; let code = 0;
+    const L = this.L;
+    args.forEach((x) => {
+      if (a[x]) out.push(L === 'fr' ? x + ' est un alias vers ' + a[x] : L === 'ja' ? x + ' は ' + a[x] + ' のエイリアスです' : x + ' is an alias for ' + a[x]);
+      else if (BUILTINS.indexOf(x) >= 0) out.push(L === 'fr' ? x + ' est une primitive du shell' : L === 'ja' ? x + ' はシェル組み込み関数です' : x + ' is a shell builtin');
+      else if (BINS.indexOf(x) >= 0 || RO.indexOf(x) >= 0) out.push(L === 'fr' ? x + ' est /usr/bin/' + x : L === 'ja' ? x + ' は /usr/bin/' + x + ' です' : x + ' is /usr/bin/' + x);
+      else { out.push(x + ' ' + this.M.notFoundW); code = 1; }
+    });
+    return { out: out, code: code };
+  }
+  c_ip(args) {
+    const a = args[0] || '';
+    if (/^(a|addr|address)$/.test(a)) return { out: ['1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000', '    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00', '    inet 127.0.0.1/8 scope host lo', '       valid_lft forever preferred_lft forever', '2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000', '    link/ether 02:42:0a:0d:25:02 brd ff:ff:ff:ff:ff:ff', '    inet 10.13.37.2/24 brd 10.13.37.255 scope global eth0', '       valid_lft forever preferred_lft forever'] };
+    if (/^(r|route)$/.test(a)) return { out: ['default via 10.13.37.1 dev eth0', '10.13.37.0/24 dev eth0 proto kernel scope link src 10.13.37.2'] };
+    if (/^(l|link)$/.test(a)) return { out: ['1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000', '    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00', '2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000', '    link/ether 02:42:0a:0d:25:02 brd ff:ff:ff:ff:ff:ff'] };
+    return { err: ['Usage: ip [ OPTIONS ] OBJECT { COMMAND | help }', '       OBJECT := { address | link | route | neigh }'], code: 255 };
+  }
+  c_ifconfig() {
+    return { out: ['eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500', '        inet 10.13.37.2  netmask 255.255.255.0  broadcast 10.13.37.255', '        ether 02:42:0a:0d:25:02  txqueuelen 0  (Ethernet)', '', 'lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536', '        inet 127.0.0.1  netmask 255.0.0.0', '        loop  txqueuelen 1000  (Local Loopback)'] };
+  }
+  local(h) { return /^(localhost|127\.0\.0\.1|kali|::1|10\.13\.37\.2)$/.test(h); }
+  c_ping(args) {
+    const h = args.filter((x) => x.charAt(0) !== '-').pop();
+    if (!h) return { err: ['ping: usage error: Destination address required'], code: 1 };
+    if (!this.local(h)) return { err: ['ping: ' + h + ': Temporary failure in name resolution'], code: 2 };
+    const ip = h === 'localhost' || h === 'kali' ? '127.0.0.1' : h;
+    return { out: ['PING ' + h + ' (' + ip + ') 56(84) bytes of data.'].concat([1, 2, 3].map((k) => '64 bytes from ' + ip + ': icmp_seq=' + k + ' ttl=64 time=0.0' + (3 + k) + ' ms'), ['', '--- ' + h + ' ping statistics ---', '3 packets transmitted, 3 received, 0% packet loss, time 2003ms', 'rtt min/avg/max/mdev = 0.040/0.050/0.060/0.008 ms']) };
+  }
+  hostOf(u) { return (u || '').replace(/^\w+:\/\//, '').split(/[/:]/)[0]; }
+  c_curl(args) {
+    const u = args.filter((x) => x.charAt(0) !== '-').pop();
+    if (!u) return { err: ['curl: try \'curl --help\' or \'curl --manual\' for more information'], code: 2 };
+    if (!this.local(this.hostOf(u))) return { err: ['curl: (6) Could not resolve host: ' + this.hostOf(u)], code: 6 };
+    return { out: ETC.www.slice() };
+  }
+  c_wget(args) {
+    const u = args.filter((x) => x.charAt(0) !== '-').pop();
+    if (!u) return { err: ['wget: missing URL'], code: 1 };
+    if (!this.local(this.hostOf(u))) return { err: ['--' + '2026-12-15 09:12:03--  ' + u, 'Resolving ' + this.hostOf(u) + ' (' + this.hostOf(u) + ')... failed: Temporary failure in name resolution.', 'wget: unable to resolve host address \'' + this.hostOf(u) + '\''], code: 4 };
+    return { err: ['index.html: ' + this.M.rofs], code: 3 };
+  }
+  c_nmap(args) {
+    const h = args.filter((x) => x.charAt(0) !== '-').pop();
+    if (!h) return { out: ['Nmap 7.94 ( https://nmap.org )', 'Usage: nmap [Scan Type(s)] [Options] {target specification}'] };
+    const head = 'Starting Nmap 7.94 ( https://nmap.org ) at 2026-12-15 09:12 CET';
+    if (!this.local(h)) return { out: [head, 'Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn', 'Nmap done: 1 IP address (0 hosts up) scanned in 3.04 seconds'] };
+    return { out: [head, 'Nmap scan report for ' + h + ' (127.0.0.1)', 'Host is up (0.000060s latency).', 'Not shown: 998 closed tcp ports (conn-refused)', { segs: [seg('c-key', 'PORT   STATE SERVICE')] }, '22/tcp open  ssh', '80/tcp open  http', '', 'Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds'] };
+  }
+  c_ssh(args) {
+    const t = args.filter((x) => x.charAt(0) !== '-').pop();
+    if (!t) return { err: ['usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] destination [command]'], code: 255 };
+    const h = t.split('@').pop();
+    if (this.local(h)) return { err: [(t.indexOf('@') >= 0 ? t.split('@')[0] : 'allan') + '@' + h + ': Permission denied (publickey).'], code: 255 };
+    return { err: ['ssh: Could not resolve hostname ' + h + ': Temporary failure in name resolution'], code: 255 };
+  }
+  c_sudo(args) { if (!args.length) return { err: ['usage: sudo -h | -K | -k | -V', 'usage: sudo [-AbEHknPS] [-u user] command'], code: 1 }; return { err: [this.M.sudo], code: 1 }; }
+  c_su() { return { err: [this.M.su], code: 1 }; }
+  c_apt() { return { err: this.M.apt.slice(), code: 100 }; }
+  c_pip() { return { err: ['error: externally-managed-environment'], code: 1 }; }
+  c_bash(args, stdin, depth) {
+    if (!args.length) return { code: 0 };
+    const r = this.resolve(args[0]);
+    if (!r.n) return { err: ['bash: ' + args[0] + ': ' + this.M.noent], code: 127 };
+    if (r.n.t === 'd') return { err: ['bash: ' + args[0] + ': ' + this.M.isdir], code: 126 };
+    if (r.n.p) return { err: ['bash: ' + args[0] + ': ' + this.M.denied], code: 126 };
+    if (r.n.k === 'stash') return this.execFile(Object.assign({}, r.n, { x: true }), args[0], depth);
+    if (this.isBin(r.n)) return { err: ['bash: ' + args[0] + ': cannot execute binary file'], code: 126 };
+    return { code: 0 };
+  }
+  c_sh(args, stdin, depth) { return this.c_bash(args, stdin, depth); }
+  c_zsh(args, stdin, depth) { return this.c_bash(args, stdin, depth); }
+  c_neofetch() { return { out: this.host.neofetch() }; }
+  c_contact() { return { out: this.S.files.contact.slice() }; }
+  c_lang(args) {
+    const l = args[0];
+    if (!l || !SH[l]) return { out: [this.M.lang, this.M.langUse] };
+    this.host.setLang(l);
+    return { out: [line('c-ok', MSG[l].lang)] };
+  }
+  c_clear() { this.host.clearScreen(); return { code: 0 }; }
+  c_exit() { this.stop = true; this.host.closeTerm(); return { out: [line('c-dim', this.M.logout)] }; }
+  c_logout() { return this.c_exit(); }
+  // ---------------------------------------------------------------- completion
+  complete(v) {
+    const words = v.split(' ');
+    if (words.length === 1) {
+      const pool = Object.keys(MAN).concat(BINS, BUILTINS, Object.keys(this.aliasList())).filter((x, i, a) => a.indexOf(x) === i);
+      const m = pool.filter((x) => x.indexOf(v) === 0 && x !== v).sort();
+      if (v.indexOf('/') < 0) return m.length === 1 ? m[0] + ' ' : null;
+    }
+    const last = words[words.length - 1];
+    const slash = last.lastIndexOf('/');
+    const dirPart = slash >= 0 ? last.slice(0, slash + 1) : '', base = slash >= 0 ? last.slice(slash + 1) : last;
+    const r = this.resolve((dirPart || '.').replace(/^~/, '/home/allan'));
+    if (!r.n || r.n.t !== 'd' || r.n.p) return null;
+    const m = Object.keys(r.n.c).filter((x) => x.indexOf(base) === 0 && (base.charAt(0) === '.' || x.charAt(0) !== '.'));
+    if (!m.length) return null;
+    if (m.length > 1) { let pre = m[0]; m.forEach((x) => { while (x.indexOf(pre) !== 0) pre = pre.slice(0, -1); }); if (pre.length <= base.length) return null; words[words.length - 1] = dirPart + pre; return words.join(' '); }
+    const n = r.n.c[m[0]];
+    words[words.length - 1] = dirPart + m[0] + (n.t === 'd' ? '/' : ' ');
+    return words.join(' ');
+  }
+}
+
+// ------------------------------------------------------------------ Kali look
+const KALI_LOGO = [
+  [['c-logo', '..............']],
+  [['c-logo', '            ..,;:ccc,.']],
+  [['c-logo', '          ......\'\'\';lxO.']],
+  [['c-logo', '.....\'\'\'\'..........,:ld;']],
+  [['c-logo', '           .\';;;:::;,,.x,']],
+  [['c-logo', '      ..\'\'\'.            0Xxoc:,.  ...']],
+  [['c-logo', '  ....                ,ONkc;,;cokOdc\',.']],
+  [['c-logo', ' .                   OMo           \':'], ['c-logo2', 'dd'], ['c-logo', 'o.']],
+  [['c-logo', '                    dMc               :OO;']],
+  [['c-logo', '                    0M.                 .:o.']],
+  [['c-logo', '                    ;Wd']],
+  [['c-logo', '                     ;XO,']],
+  [['c-logo', '                       ,d0Odlc;,..']],
+  [['c-logo', '                           ..\',;:cdOOd::,.']],
+  [['c-logo', '                                    .:d;.\':;.']],
+  [['c-logo', '                                       \'d,  .\'']],
+  [['c-logo', '                                         ;l   ..']],
+  [['c-logo', '                                          .o']],
+  [['c-logo', '                                            c']],
+  [['c-logo', '                                            .\'']],
+  [['c-logo', '                                             .']]
+];
+const LOGO_W = 51;
+// Whisker menu: what each entry opens, and the Kali menu categories it sits in
+const KITEMS = [
+  { id: 'term', ic: '$_', bg: '#3FD26A', cats: ['fav', 'usual'] },
+  { id: 'proj', ic: '▤', bg: '#4A8BF0', cats: ['fav', 'usual'] },
+  { id: 'bh', ic: '⬡', bg: '#FF9F1C', href: 'AttackPath.dc.html', cats: ['fav', 'k09'] },
+  { id: 'ws', ic: '≋', bg: '#4F9BFF', href: 'Capture.dc.html', cats: ['fav', 'k09'] },
+  { id: 'rep', ic: '¶', bg: '#FF6159', href: 'Report.dc.html', cats: ['fav', 'k16'] },
+  { id: 'about', ic: '≡', bg: '#D0D3D8', cats: ['usual'] },
+  { id: 'capy', ic: '◕', bg: '#2EC6D3', cats: ['usual'] },
+  { id: 'flag', ic: '⚑', bg: '#F2CC60', cats: ['usual'] }
+];
+const KCATS = ['fav', 'all', 'usual', 'k09', 'k16'];
+const WTITLE = { about: 'about.txt - Mousepad', proj: 'projets - Thunar', capy: 'capybara.jpg - Ristretto', flag: 'flag.exe' };
+const LOCALE = { fr: 'fr-FR', en: 'en-GB', ja: 'ja-JP' };
+const motdLine = (x) => {
+  const m = /^([┏┗]━\()(.*)(\))$/.exec(x);
+  if (m) return { segs: [seg('c-mbox', m[1]), seg(x.charAt(0) === '┏' ? 'c-mt' : 'c-dim', m[2]), seg('c-mbox', m[3])] };
+  if (x.charAt(0) === '┃') return { segs: [seg('c-mbox', '┃'), seg('c-out', x.slice(1))] };
+  return line('c-out', x);
+};
+
+class Component extends DCLogic {
+  state = { lang: 'fr', pick: 'sast', toast: true, now: Date.now(), flag: '', fMsg: '', fOk: false, found: [], lines: [], input: '', hp: -1, cwd: '~', anim: false, menu: false, mq: '', mcat: 'fav',
+    w: { term: { x: 108, y: 20, z: 6, w: 752, h: 650, open: true, min: false, max: false }, about: { x: 871, y: 204, z: 5, open: true }, proj: { x: 300, y: 110, z: 2, open: false }, capy: { x: 820, y: 190, z: 2, open: false }, flag: { x: 560, y: 300, z: 2, open: false } } };
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 20000);
+    this.loadFound();
+    this.onStore = (e) => { if (!e || e.key === LS_KEY) this.loadFound(); };
+    if (window.addEventListener) window.addEventListener('storage', this.onStore);
+    this.onWin = () => this.fitWins();
+    if (window.addEventListener) window.addEventListener('resize', this.onWin);
+    this.boot();
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.animT); clearTimeout(this.closeT); if (window.removeEventListener) { window.removeEventListener('storage', this.onStore); window.removeEventListener('resize', this.onWin); } }
+  loadFound() {
+    let a = [];
+    try { a = JSON.parse(window.localStorage.getItem(LS_KEY) || '[]'); } catch (err) { a = []; }
+    if (!Array.isArray(a)) a = [];
+    const mine = this.state.found, all = mine.concat(a.filter((h) => FLAG_SHA.indexOf(h) >= 0 && mine.indexOf(h) < 0));
+    if (all.length !== mine.length) this.setState({ found: all });
+  }
+  saveFound(arr) {
+    try { const prev = JSON.parse(window.localStorage.getItem(LS_KEY) || '[]'); window.localStorage.setItem(LS_KEY, JSON.stringify((Array.isArray(prev) ? prev : []).filter((h) => arr.indexOf(h) < 0).concat(arr))); } catch (err) { /* storage can be unavailable */ }
+  }
+  boot() {
+    this.shell = new Shell(this);
+    const s = SH[this.state.lang];
+    this.setState({ lines: [], cwd: this.shell.label() });
+    this.push(s.motd.map(motdLine).concat([line('c-out', '')], this.neofetch()));
+  }
+  neofetch() {
+    const t = T[this.state.lang];
+    const kv = (k, v) => [seg('c-key', k), seg('c-out', ': ' + v)];
+    const blocks = (from) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => seg('c-b' + (from + i), '   '));
+    const info = [[seg('c-usr', 'allan'), seg('c-out', '@'), seg('c-usr', 'kali')], [seg('c-out', '----------')], kv('OS', 'Kali GNU/Linux Rolling x86_64'), kv(t.host, t.hostVal), kv('Kernel', 'OSCP (2023)'), kv('Uptime', t.uptime), kv('Shell', 'zsh 5.9'), kv('DE', 'Xfce 4.20'), kv('WM', 'Xfwm4'), kv('Terminal', 'qterminal'), kv(t.langsLbl, t.langsVal), [], blocks(0), blocks(8)];
+    const n = Math.max(KALI_LOGO.length, info.length), out = [];
+    for (let i = 0; i < n; i++) {
+      const lg = KALI_LOGO[i] || [], len = lg.reduce((a, p) => a + p[1].length, 0);
+      out.push({ segs: lg.map((p) => seg(p[0], p[1])).concat([seg('c-out', ' '.repeat(Math.max(2, LOGO_W - len)))], info[i] || []) });
+    }
+    return out;
+  }
+  promptLines(lbl, cmd) {
+    const gap = this.state.lines.length ? [line('c-out', '')] : [];
+    return gap.concat([{ segs: [seg('c-box', '┌──('), seg('c-usr', 'allan㉿kali'), seg('c-box', ')-['), seg('c-path', lbl), seg('c-box', ']')] }, { segs: [seg('c-box', '└─'), seg('c-usr', '$ '), seg('c-cmd', cmd)] }]);
+  }
+  push(arr) {
+    this.setState((s) => ({ lines: s.lines.concat(arr).slice(-400) }));
+    requestAnimationFrame(() => { if (this.out) this.out.scrollTop = this.out.scrollHeight; });
+  }
+  // host callbacks used by the shell
+  setLang(l) { this.setState({ lang: l, fMsg: '' }); }
+  openFlag() { setTimeout(() => { this.setW('flag', { open: true }); this.front('flag'); }, 150); }
+  clearScreen() { this.cleared = true; }
+  closeTerm() { clearTimeout(this.closeT); this.closeT = setTimeout(() => this.setW('term', { open: false, max: false }), 260); }
+  setW(id, patch) { this.setState((s) => ({ w: Object.assign({}, s.w, { [id]: Object.assign({}, s.w[id], patch) }) })); }
+  front(id) { this.z = Math.max(this.z || 10, 10) + 1; this.setW(id, { z: this.z }); }
+  scale() { const el = this.desk; if (!el || !el.offsetWidth) return 1; return el.getBoundingClientRect().width / el.offsetWidth || 1; }
+  grab(id, e) {
+    if (e.target.closest && e.target.closest('button, a')) return;
+    const w = this.state.w[id];
+    if (id === 'term') {
+      const now = Date.now();
+      if (this.lastBar && now - this.lastBar < 350) { this.lastBar = 0; this.toggleMax(); return; }
+      this.lastBar = now;
+      if (w.max) return;
+    }
+    this.drag = { id: id, sx: e.clientX, sy: e.clientY, ox: w.x, oy: w.y, s: this.scale() };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  }
+  move(id, e) {
+    const d = this.drag; if (!d || d.id !== id) return;
+    const W = this.desk ? this.desk.offsetWidth : 1280, H = this.desk ? this.desk.offsetHeight : 826;
+    this.setW(id, { x: Math.round(Math.max(-300, Math.min(W - 120, d.ox + (e.clientX - d.sx) / d.s))), y: Math.round(Math.max(0, Math.min(H - 48, d.oy + (e.clientY - d.sy) / d.s))) });
+  }
+  fitWins() {
+    // keeps every title bar reachable when the window gets smaller
+    const el = this.desk; if (!el || !el.offsetWidth) return;
+    const W = el.offsetWidth, H = el.offsetHeight, w = this.state.w;
+    let next = null;
+    Object.keys(w).forEach((id) => {
+      const o = w[id], x = Math.max(-300, Math.min(W - 120, o.x)), y = Math.max(0, Math.min(H - 48, o.y));
+      if (x !== o.x || y !== o.y) { next = next || Object.assign({}, w); next[id] = Object.assign({}, o, { x: x, y: y }); }
+    });
+    if (next) this.setState({ w: next });
+  }
+  animate() {
+    this.setState({ anim: true }); clearTimeout(this.animT);
+    this.animT = setTimeout(() => { this.setState({ anim: false }); if (this.out) this.out.scrollTop = this.out.scrollHeight; }, 270);
+  }
+  toggleMax() { this.animate(); this.setW('term', { max: !this.state.w.term.max, min: false }); this.focusSoon(); }
+  focusSoon() { requestAnimationFrame(() => { if (this.inp) { try { this.inp.focus({ preventScroll: true }); } catch (err) { /* ignore */ } } }); }
+  openTerm() {
+    const w = this.state.w.term;
+    if (!w.open) { this.setW('term', { open: true, min: false }); this.boot(); }
+    else if (w.min) { this.animate(); this.setW('term', { min: false }); }
+    this.front('term'); this.focusSoon();
+  }
+  openMenu(on) {
+    this.setState({ menu: on, mq: '' });
+    if (on) requestAnimationFrame(() => { if (this.search) { try { this.search.focus({ preventScroll: true }); } catch (err) { /* ignore */ } } });
+  }
+  run(raw) {
+    const sh = this.shell;
+    const echo = this.promptLines(sh.label(), raw);
+    if (raw.trim()) { sh.hist.push(raw.trim()); sh.stop = false; }
+    this.cleared = false;
+    const res = raw.trim() ? sh.run(raw) : [];
+    this.setState({ hp: -1, cwd: sh.label() });
+    if (this.cleared) { this.setState({ lines: [] }); if (res.length) this.push(res); return; }
+    this.push(echo.concat(res));
+  }
+  key(e) {
+    const v = this.state.input, h = this.shell.hist;
+    if (e.key === 'Enter') { this.setState({ input: '' }); this.run(v); }
+    else if (e.key === 'ArrowUp' && h.length) { e.preventDefault(); const p = this.state.hp < 0 ? h.length - 1 : Math.max(0, this.state.hp - 1); this.setState({ hp: p, input: h[p] }); }
+    else if (e.key === 'ArrowDown' && this.state.hp >= 0) { e.preventDefault(); const p = this.state.hp + 1; this.setState(p >= h.length ? { hp: -1, input: '' } : { hp: p, input: h[p] }); }
+    else if (e.key === 'Tab') { e.preventDefault(); const m = this.shell.complete(v); if (m) this.setState({ input: m }); }
+    else if ((e.key === 'l' || e.key === 'L') && e.ctrlKey) { e.preventDefault(); this.setState({ lines: [] }); }
+    else if ((e.key === 'c' || e.key === 'C') && e.ctrlKey && !(window.getSelection && String(window.getSelection()))) { e.preventDefault(); this.push(this.promptLines(this.shell.label(), v + '^C')); this.setState({ input: '', hp: -1 }); }
+  }
+  check() {
+    const v = this.state.flag.trim(), t = T[this.state.lang];
+    if (!v) return;
+    let p;
+    try { p = sha256(v); } catch (err) { this.setState({ fOk: false, fMsg: t.noCrypto }); return; }
+    p.then((h) => {
+      // the decoy and a found flag empty the field; a wrong flag stays so a typo can be fixed
+      if (h === RABBIT_SHA) { this.setState({ flag: '', fOk: false, fMsg: t.rabbit }); return; }
+      const idx = FLAG_SHA.indexOf(h);
+      if (idx < 0) { this.setState({ fOk: false, fMsg: t.bad }); return; }
+      if (this.state.found.indexOf(h) >= 0) { this.setState({ flag: '', fOk: true, fMsg: t.already }); return; }
+      const found = this.state.found.concat(h);
+      this.saveFound(found);
+      const all = found.length === FLAG_SHA.length;
+      this.setState({ flag: '', fOk: true, fMsg: t.good + t.sep + t.fm[idx] + ' (' + found.length + '/' + FLAG_SHA.length + ')' + (all ? t.sep + t.allDone : ''), found: found });
+    }, () => this.setState({ fOk: false, fMsg: t.noCrypto }));
+  }
+  renderVals() {
+    const L = this.state.lang, t = T[L], w = this.state.w, s = this.state;
+    const ids = ['term', 'about', 'proj', 'capy', 'flag'];
+    const map = (fn) => ids.reduce((o, id) => { o[id] = fn(id); return o; }, {});
+    const PL = P[L];
+    const sel = PL.find((p) => p[0] === s.pick) || PL[0];
+    const open = map((id) => () => { this.setW(id, { open: true }); this.front(id); });
+    open.term = () => this.openTerm();
+    const cwd = s.cwd;
+    const live = ids.filter((id) => w[id].open && !(id === 'term' && w.term.min));
+    const top = live.reduce((a, id) => (!a || w[id].z > w[a].z ? id : a), null);
+    const q = s.mq.trim().toLowerCase();
+    const items = KITEMS.filter((it) => (q ? (t.items[it.id][0] + ' ' + t.items[it.id][1]).toLowerCase().indexOf(q) >= 0 : s.mcat === 'all' || it.cats.indexOf(s.mcat) >= 0));
+    let clock = '';
+    try { clock = new Date(s.now).toLocaleString(LOCALE[L], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch (err) { clock = ''; }
+    return {
+      t: t, w: w, lang: L, clock: clock, toast: s.toast, sel: { kind: sel[2], name: sel[1], text: sel[3] }, found: s.found.length, total: FLAG_SHA.length,
+      lbl: { proj: t.items.proj[0], rep: t.items.rep[0] },
+      pips: FLAG_SHA.map((x, i) => (i < s.found.length ? '#F2CC60' : '#3A3423')),
+      flagVal: s.flag, flagMsg: s.fMsg, flagColor: s.fOk ? '#3FD26A' : '#FF6159',
+      termCls: 'd-term' + (w.term.max ? ' d-max' : '') + (s.anim ? ' d-anim' : '') + (!w.term.open || w.term.min ? ' d-hide' : ''),
+      termTitle: 'allan@kali: ' + cwd, cwdLabel: cwd, notMax: !w.term.max, maxLabel: w.term.max ? t.restore : t.max,
+      lines: s.lines, input: s.input, liveCls: 'k-live' + (s.lines.length ? ' gap' : ''),
+      tasks: ids.filter((id) => w[id].open).map((id) => ({ label: id === 'term' ? 'allan@kali: ' + cwd : WTITLE[id], cls: 'd-ib k-task' + (id === top ? ' on' : '') + (id === 'term' && w.term.min ? ' min' : ''), go: () => { if (id === 'term') this.openTerm(); else this.front(id); } })),
+      menuOpen: s.menu,
+      toggleMenu: () => this.openMenu(!s.menu),
+      panelDown: (e) => { if (s.menu && !(e.target.closest && e.target.closest('.k-mbtn'))) this.setState({ menu: false }); },
+      deskDown: () => { if (s.menu) this.setState({ menu: false }); },
+      onMenuKey: (e) => { if (e.key === 'Escape') this.setState({ menu: false }); },
+      setSearch: (el) => { this.search = el; },
+      mq: s.mq,
+      onMq: (e) => this.setState({ mq: e.target.value }),
+      mcats: KCATS.map((c) => ({ label: t.cats[c], on: !q && s.mcat === c, pick: () => this.setState({ mcat: c, mq: '' }) })),
+      mitems: items.map((it) => ({ name: t.items[it.id][0], desc: t.items[it.id][1], ic: it.ic, bg: it.bg, href: it.href || '', isLink: !!it.href, isBtn: !it.href, go: () => { this.setState({ menu: false, mq: '' }); open[it.id](); } })),
+      mEmpty: items.length === 0,
+      open: open,
+      close: map((id) => () => this.setW(id, id === 'term' ? { open: false, max: false } : { open: false })),
+      front: map((id) => () => this.front(id)),
+      grab: map((id) => (e) => this.grab(id, e)),
+      move: map((id) => (e) => this.move(id, e)),
+      drop: () => { this.drag = null; },
+      minTerm: () => { this.animate(); this.setW('term', { min: true }); },
+      maxTerm: () => this.toggleMax(),
+      focusTerm: () => { const sl = window.getSelection ? String(window.getSelection()) : ''; if (!sl) this.focusSoon(); },
+      setOut: (el) => { this.out = el; },
+      setInput: (el) => { this.inp = el; },
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => this.key(e),
+      hideToast: () => this.setState({ toast: false }),
+      toastOpen: () => { this.setState({ toast: false }); this.openTerm(); },
+      setDesk: (el) => { this.desk = el; },
+      onFlag: (e) => this.setState({ flag: e.target.value }),
+      onFlagKey: (e) => { if (e.key === 'Enter') this.check(); },
+      submitFlag: () => this.check(),
+      projects: PL.map((p) => ({ name: p[1], on: p[0] === sel[0], bg: p[0] === sel[0] ? 'rgba(54,123,240,.3)' : 'transparent', fg: p[0] === sel[0] ? '#FFFFFF' : '#DADDE2', pick: () => this.setState({ pick: p[0] }) })),
+      langs: [['fr', 'FR'], ['en', 'EN'], ['ja', '日本語']].map((p) => ({ label: p[1], on: L === p[0], bg: L === p[0] ? '#367BF0' : 'transparent', fg: L === p[0] ? '#FFFFFF' : '#C9CDD3', pick: () => this.setState({ lang: p[0], fMsg: '' }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

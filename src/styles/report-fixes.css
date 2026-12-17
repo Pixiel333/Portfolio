@@ -1,0 +1,17 @@
+/* Hand-written adjustments of the report page for phones (not generated). */
+@media (max-width: 700px) {
+  article[style*="padding: 56px 64px"] { padding: 28px 18px 28px !important; }
+  [style*="grid-template-columns: 150px minmax(0, 1fr)"] { grid-template-columns: 104px minmax(0, 1fr) !important; }
+  /* findings: id, title, score, arrow on the first line, severity under the title */
+  .r-row[style*="grid-template-columns: 64px"] { grid-template-columns: 46px minmax(0, 1fr) 34px 14px !important; gap: 4px 8px !important; }
+  .r-row[style*="grid-template-columns: 64px"] > :nth-child(3) { grid-column: 2; grid-row: 2; justify-self: start; }
+  /* action plan: priority, then the action, then the deadline under it */
+  [style*="grid-template-columns: 90px minmax(0, 1fr) 150px"] { grid-template-columns: 54px minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 90px minmax(0, 1fr) 150px"] > :nth-child(3) { grid-column: 2; }
+  [style*="grid-template-columns: 72px minmax(0, 1fr)"] { grid-template-columns: 60px minmax(0, 1fr) !important; }
+}
+
+/* the stamp leaves the title alone and sits in the flow, under the portrait */
+@media (max-width: 1000px) {
+  .r-stamp { position: static !important; display: inline-block; margin: 14px 0 18px 6px; font-size: 18px !important; padding: 5px 12px !important; border-width: 3px !important; }
+}

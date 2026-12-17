@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../dc/Kali.jsx';
+import '../styles/kali-fixes.css';
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="kalilinux" bg="#1A1B26" noindex><Board client:load lang={lang} /></Base>

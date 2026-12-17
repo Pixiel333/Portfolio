@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>01 · Terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070A08}
+a{color:#4BE38A}a:hover{color:#9CF5BF}
+.ln{white-space:pre-wrap;word-break:break-word;min-height:1.55em}
+.t-cmd{color:#EEF6F1}.t-out{color:#B9CCC0}.t-ok{color:#4BE38A}.t-dim{color:#7C9A88}.t-warn{color:#F5B84B}.t-err{color:#FF8A8A}
+.chip{font:inherit;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{background:#4BE38A !important;color:#06110A !important;border-color:#4BE38A !important}
+.chip:focus-visible,.tin:focus-visible,.lg:focus-visible{outline:2px solid #4BE38A;outline-offset:2px}
+.tin::placeholder{color:#5E7A69}
+.cur{display:inline-block;width:.55em;height:.9em;margin-left:.12em;vertical-align:-.04em;background:currentColor;animation:bl 1.05s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.lg{font:inherit;cursor:pointer;border:0}
+</style>
+</helmet>
+<div style="min-height: max(900px, 100vh); box-sizing: border-box; display: flex; flex-direction: column; background: #070A08; color: #D7E5DC; font-family: 'JetBrains Mono', 'Noto Sans JP', ui-monospace, monospace; position: relative; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 64px; border-bottom: 1px solid #16211B; font-size: 13px; color: #7C9A88">
+    <span style="color: #F1F7F3; font-weight: 800; font-size: 16px; letter-spacing: 0.08em">AC<span style="color: {{accent}}">_</span></span>
+    <nav aria-label="Navigation" style="display: flex; gap: 6px; flex-wrap: wrap">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+        <button class="chip" onClick="{{ n.run }}" style="min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid transparent; border-radius: 6px; color: #B9CCC0; font-size: 13px">{{ n.label }}</button>
+      </sc-for>
+    </nav>
+    <a href="Desktop.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #24382C; border-radius: 6px; color: #D7E5DC; text-decoration: none; font-size: 13px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4BE38A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-6h6v6"></path></svg>bureau</a>
+  </header>
+  <main style="flex: 1; display: flex; flex-wrap: wrap; gap: 48px; padding: 56px 64px 48px; align-items: stretch">
+    <section style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <p style="margin: 0; font-size: 13px; color: #7C9A88">~/portfolio $ cat README.md</p>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; font-size: 72px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; color: #F1F7F3">Allan<br>Chapuis<span class="cur" style="color: {{accent}}"></span></h1>
+        <sc-if value="{{ t.kana }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 18px; color: #B9CCC0">{{ t.kana }}</p>
+        </sc-if>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: {{accent}}">{{ t.role }}</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #B9CCC0; max-width: 470px">{{ t.intro }}</p>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #7C9A88">{{ t.chips }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+            <button class="chip" onClick="{{ c.run }}" style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #24382C; background: #0D1510; color: #D7E5DC; font-size: 14px">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #7C9A88">{{ t.hint }}</p>
+    </section>
+    <section aria-label="Terminal" style="flex: 1.35 1 540px; min-width: 0; display: flex; flex-direction: column; background: #0A100C; border: 1px solid #1C2A21; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.55)">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; border-bottom: 1px solid #1C2A21; font-size: 12px; color: #7C9A88">
+        <span>allan@capyos: ~ · zsh</span>
+        <span>tty1 · 80×24</span>
+      </div>
+      <div aria-live="polite" style="flex: 1; padding: 18px 22px 6px; font-size: 14px; line-height: 1.55; min-height: 440px; display: flex; flex-direction: column; justify-content: flex-end">
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="6">
+          <div class="ln {{ l.cls }}">{{ l.s }}</div>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 22px 16px; font-size: 14px; border-top: 1px dashed #16211B">
+        <label for="tin" style="color: {{accent}}; white-space: nowrap">allan@capyos:~$</label>
+        <input id="tin" class="tin" ref="{{ setInput }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ t.ph }}" autoComplete="off" spellCheck="false" style="flex: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; color: #EEF6F1; font: inherit; caret-color: {{accent}}">
+      </div>
+    </section>
+  </main>
+  <footer style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: {{accent}}; color: #06110A; font-size: 13px; padding: 0 16px; min-height: 44px">
+    <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap"><strong>[portfolio]</strong><span>0:accueil*</span><span>1:projets</span><span>2:ctf</span></div>
+    <div style="display: flex; gap: 4px; align-items: center">
+      <sc-for list="{{ langs }}" as="g" hint-placeholder-count="3">
+        <button class="lg" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 36px; min-width: 44px; padding: 0 10px; border-radius: 4px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 13px; font-weight: 600">{{ g.label }}</button>
+      </sc-for>
+      <span style="margin-left: 14px">{{ clock }}</span>
+    </div>
+  </footer>
+  <div class="scan" aria-hidden="true"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4BE38A","options":["#4BE38A","#F5B84B","#5CC8FF"]},"$preview":{"width":1280,"height":900}}'>
+const T = {
+  fr: { kana: '', role: 'Pentester certifié OSCP · admin systèmes & réseaux', intro: 'Ici, pas de pitch commercial : juste qui je suis, ce que je sais faire et ce que je bidouille. Tape une commande dans le terminal, ou clique.', chips: 'Commandes', hint: '', ph: 'tape help…' },
+  en: { kana: '', role: 'OSCP-certified pentester · systems & network admin', intro: 'No sales pitch here: just who I am, what I can do and what I tinker with. Type a command in the terminal, or click one.', chips: 'Commands', hint: '', ph: 'type help…' },
+  ja: { kana: 'アラン・シャピュイ', role: 'ペンテスター（OSCP取得）· システム・ネットワーク管理者', intro: 'ここは売り込みのページではありません。私が誰で、何ができて、何を作っているかを紹介します。ターミナルにコマンドを入力するか、クリックしてください。', chips: 'コマンド', hint: '', ph: 'help と入力…' }
+};
+const WHO = {
+  fr: [['t-out', 'Allan Chapuis, ouvert à la mobilité en France et à l’international.'], ['t-out', 'Admin systèmes et réseaux, puis pentester certifié OSCP (2023).'], ['t-out', 'Offensif (pentest web, Active Directory) et défensif (SAST/DAST, ISO 27005).'], ['t-out', 'Passé par l’admin sys, le freelance, puis Consort Group pour EDF.'], ['t-dim', 'Hors écran : cuisine, musique, rando, jeux vidéo, voyages.']],
+  en: [['t-out', 'Allan Chapuis, open to roles in France, Japan and worldwide.'], ['t-out', 'Systems and network admin, then OSCP-certified pentester (2023).'], ['t-out', 'Offensive (web pentest, Active Directory) and defensive (SAST/DAST, ISO 27005).'], ['t-out', 'Background: sysadmin, freelance, then Consort Group for EDF.'], ['t-dim', 'Off screen: cooking, music, hiking, video games, travel.']],
+  ja: [['t-out', 'アラン・シャピュイ。日本での仕事を探しています。'], ['t-out', 'システム・ネットワーク管理者を経て、OSCP取得のペンテスターに（2023年）。'], ['t-out', '攻撃（Web・Active Directory）と防御（SAST/DAST・ISO 27005）の両方を経験。'], ['t-out', 'システム管理、フリーランスを経て、Consort GroupでEDF案件を担当。'], ['t-dim', '趣味：料理、音楽、ハイキング、ゲーム、旅行。']]
+};
+const OUT = {
+  fr: { projets: [['t-ok', 'analyse-statique/   outil Python d’analyse de binaires (Consort / EDF)'], ['t-ok', 'capyweb/            room CTF publiée sur TryHackMe'], ['t-ok', 'wifi-lab/           Raspberry Pi sous Kali pour l’audit Wi-Fi en lab, sur mon propre matériel (Aircrack-ng, hcxdumptool)'], ['t-ok', 'mobile-lab/         Frida, JADX, apktool (en cours)'], ['t-ok', 'ce-site/            le site que tu es en train de visiter']], skills: [['t-out', '[offensif]  pentest web (Burp) · Active Directory · privesc · AWS (labs)'], ['t-out', '[défensif]  SAST / DAST · analyse de risques ISO 27005 · rapports'], ['t-out', '[système]   Linux · Windows Server · AD · GPO · VMware · Proxmox'], ['t-out', '[réseau]    pfSense · Stormshield · Cisco · téléphonie IP (3CX)'], ['t-out', '[dev]       Python · PHP · C# · Java · SQL · JS'], ['t-dim', '[en cours]  sécurité mobile Android · forensic (Autopsy) · japonais']], parcours: [['t-out', '2020     stage DevOps · Com & Company, Lyon'], ['t-out', '2021     BTS SIO (SLAM) · admin sys & réseau · Vienne Condrieu Agglo'], ['t-out', '2022     certification CSNA (Stormshield)'], ['t-ok', '2023     OSCP'], ['t-out', '2024     consultant cyber indépendant (pentest, sensibilisation)'], ['t-out', '2025-26  expert cyber · Consort Group pour EDF']], capy: [['t-ok', '(°ᴥ°)  le capybara t’observe. il sait.']], sudo: [['t-err', 'allan n’est pas dans le fichier sudoers. Cet incident sera signalé.']] },
+  en: { projets: [['t-ok', 'analyse-statique/   Python tool for binary analysis (Consort / EDF)'], ['t-ok', 'capyweb/            CTF room published on TryHackMe'], ['t-ok', 'wifi-lab/           Raspberry Pi running Kali for Wi-Fi auditing in a lab, on my own hardware (Aircrack-ng, hcxdumptool)'], ['t-ok', 'mobile-lab/         Frida, JADX, apktool (ongoing)'], ['t-ok', 'this-site/          the site you are visiting right now']], skills: [['t-out', '[offense]   web pentest (Burp) · Active Directory · privesc · AWS (labs)'], ['t-out', '[defense]   SAST / DAST · ISO 27005 risk analysis · reports'], ['t-out', '[systems]   Linux · Windows Server · AD · GPO · VMware · Proxmox'], ['t-out', '[network]   pfSense · Stormshield · Cisco · VoIP (3CX)'], ['t-out', '[dev]       Python · PHP · C# · Java · SQL · JS'], ['t-dim', '[learning]  Android mobile security · forensics (Autopsy) · Japanese']], parcours: [['t-out', '2020     DevOps internship · Com & Company, Lyon'], ['t-out', '2021     BTS SIO (two-year IT degree) · sysadmin & network · Vienne Condrieu Agglo'], ['t-out', '2022     CSNA certification (Stormshield)'], ['t-ok', '2023     OSCP'], ['t-out', '2024     freelance security consultant (pentest, awareness)'], ['t-out', '2025-26  security expert · Consort Group for EDF']], capy: [['t-ok', '(°ᴥ°)  the capybara is watching you. it knows.']], sudo: [['t-err', 'allan is not in the sudoers file. This incident will be reported.']] },
+  ja: { projets: [['t-ok', 'analyse-statique/   バイナリ解析用のPythonツール（Consort / EDF）'], ['t-ok', 'capyweb/            TryHackMeで公開したCTFルーム'], ['t-ok', 'wifi-lab/           Kali入りRaspberry Pi。自分の機材を使ったラボでWi-Fi監査を練習（Aircrack-ng、hcxdumptool）'], ['t-ok', 'mobile-lab/         Frida、JADX、apktool（勉強中）'], ['t-ok', 'this-site/          いま見ているこのサイト']], skills: [['t-out', '[攻撃]     Webペンテスト（Burp）· Active Directory · 権限昇格 · AWS（ラボ）'], ['t-out', '[防御]     SAST / DAST · ISO 27005のリスク分析 · 報告書'], ['t-out', '[システム] Linux · Windows Server · AD · GPO · VMware · Proxmox'], ['t-out', '[ネットワーク] pfSense · Stormshield · Cisco · IP電話（3CX）'], ['t-out', '[開発]     Python · PHP · C# · Java · SQL · JS'], ['t-dim', '[学習中]   Androidのセキュリティ · フォレンジック（Autopsy）· 日本語']], parcours: [['t-out', '2020     DevOpsインターン · Com & Company（リヨン）'], ['t-out', '2021     BTS SIO（2年制IT課程）· システム・ネットワーク管理 · ヴィエンヌ・コンドリュー都市圏'], ['t-out', '2022     CSNA認定（Stormshield）'], ['t-ok', '2023     OSCP'], ['t-out', '2024     フリーランスのセキュリティコンサルタント（ペンテスト、啓発）'], ['t-out', '2025-26  セキュリティエキスパート · Consort Group（EDF案件）']], capy: [['t-ok', '(°ᴥ°)  カピが見てるよ。全部お見通し。']], sudo: [['t-err', 'allan は sudoers ファイル内にありません。この事象は記録・報告されます。']] }
+};
+const ALL = ['whoami', 'ls', 'ls -a', 'ls projets', 'cat skills.txt', 'cat parcours.log', 'contact', 'help', 'clear', 'lang fr', 'lang en', 'lang ja'];
+class Component extends DCLogic {
+  state = { lang: 'fr', lines: [], input: '', hist: [], hp: -1, clock: '' };
+  componentDidMount() {
+    const boot = [['t-dim', '[ OK ] montage de /home/allan'], ['t-dim', '[ OK ] chargement des modules : curiosite.ko, cafe.ko'], ['t-dim', '[ OK ] connexion à allanchapuis.com'], ['t-warn', '[WARN] capybara détecté dans /home/allan'], ['t-ok', 'Bienvenue. Tape « help » ou clique sur une commande.']];
+    let i = 0;
+    this.bootT = setInterval(() => {
+      if (i >= boot.length) { clearInterval(this.bootT); this.run('whoami'); return; }
+      this.push([boot[i++]]);
+    }, 280);
+    const tick = () => this.setState({ clock: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) });
+    tick();
+    this.clockT = setInterval(tick, 20000);
+  }
+  componentWillUnmount() { clearInterval(this.bootT); clearInterval(this.clockT); }
+  push(arr) { this.setState((s) => ({ lines: s.lines.concat(arr.map((a) => ({ cls: a[0], s: a[1] }))).slice(-18) })); }
+  out(c, L) {
+    if (c === 'help') return [['t-ok', { fr: 'commandes :', en: 'commands:', ja: 'コマンド：' }[L]], ['t-out', 'whoami · ls · ls projets · cat skills.txt · cat parcours.log · contact · lang fr|en|ja · clear']];
+    if (c === 'whoami') return WHO[L];
+    if (c === 'ls') return [['t-out', 'projets/  skills.txt  parcours.log  contact.txt  cv.pdf']];
+    if (c === 'ls -a' || c === 'ls -la') return [['t-out', '.  ..  .flags/  .capy  projets/  skills.txt  parcours.log  contact.txt  cv.pdf']];
+    if (c === 'ls projets' || c === 'ls projets/') return OUT[L].projets;
+    if (c === 'cat skills.txt') return OUT[L].skills;
+    if (c === 'cat parcours.log') return OUT[L].parcours;
+    if (c === 'contact' || c === 'cat contact.txt') return [['t-out', 'mail      allanchapuis.pro@gmail.com'], ['t-out', 'github    github.com/Pixiel333'], ['t-out', 'linkedin  /in/allan-chapuis-05031b1b7'], ['t-dim', 'cv        ./cv.pdf']];
+    if (c === 'cat .capy') return OUT[L].capy;
+    if (/\.flags/.test(c)) { const deny = { fr: 'Permission non accordée', en: 'Permission denied', ja: '許可がありません' }[L]; const cmd = c.split(/\s+/)[0]; if (cmd === 'cd') return [['t-err', 'cd: ' + deny.toLowerCase() + ': .flags']]; if (cmd === 'ls') return [['t-err', { fr: 'ls: impossible d’ouvrir le répertoire \'.flags\': ', en: 'ls: cannot open directory \'.flags\': ', ja: 'ls: ディレクトリ \'.flags\' を開くことができません: ' }[L] + deny]]; return [['t-err', cmd + ': .flags: ' + deny]]; }
+    if (c === 'pwd') return [['t-out', '/home/allan']];
+    if (c.indexOf('sudo') === 0) return OUT[L].sudo;
+    return [['t-err', { fr: 'commande introuvable : ', en: 'command not found: ', ja: 'コマンドが見つかりません：' }[L] + c]];
+  }
+  run(raw) {
+    const c = raw.trim();
+    const echo = [['t-cmd', 'allan@capyos:~$ ' + c]];
+    if (c === 'clear') { this.setState({ lines: [] }); return; }
+    const m = c.match(/^lang\s+(fr|en|ja)$/);
+    if (m) { this.setState({ lang: m[1] }); this.push(echo.concat([['t-ok', { fr: 'langue : français', en: 'language: English', ja: '言語：日本語' }[m[1]]]])); return; }
+    this.push(c ? echo.concat(this.out(c, this.state.lang)) : echo);
+  }
+  exec(cmd) { this.setState((s) => ({ hist: cmd ? s.hist.concat(cmd) : s.hist, hp: -1 })); this.run(cmd); }
+  key(e) {
+    const v = this.state.input;
+    const h = this.state.hist;
+    if (e.key === 'Enter') { this.setState({ input: '' }); this.exec(v); }
+    else if (e.key === 'ArrowUp' && h.length) { e.preventDefault(); const p = this.state.hp < 0 ? h.length - 1 : Math.max(0, this.state.hp - 1); this.setState({ hp: p, input: h[p] }); }
+    else if (e.key === 'ArrowDown' && this.state.hp >= 0) { e.preventDefault(); const p = this.state.hp + 1; this.setState(p >= h.length ? { hp: -1, input: '' } : { hp: p, input: h[p] }); }
+    else if (e.key === 'Tab' && v) { const m = ALL.find((x) => x.indexOf(v) === 0 && x !== v); if (m) { e.preventDefault(); this.setState({ input: m }); } }
+  }
+  renderVals() {
+    const L = this.state.lang;
+    const accent = this.props.accent ?? '#4BE38A';
+    const mk = (pairs) => pairs.map((p) => ({ label: p[1], run: () => this.exec(p[0]) }));
+    return {
+      accent, t: T[L], lines: this.state.lines, input: this.state.input, clock: this.state.clock,
+      nav: mk([['whoami', '~/whoami'], ['ls projets', '~/projets'], ['cat parcours.log', '~/parcours'], ['contact', '~/contact']]),
+      chips: mk([['whoami', 'whoami'], ['ls projets', 'ls projets/'], ['cat skills.txt', 'cat skills.txt'], ['cat parcours.log', 'cat parcours.log'], ['contact', 'contact'], ['help', 'help']]),
+      langs: [['fr', 'FR'], ['en', 'EN'], ['ja', '日本語']].map((p) => ({ label: p[1], on: L === p[0], bg: L === p[0] ? '#06110A' : 'transparent', fg: L === p[0] ? accent : '#06110A', pick: () => this.exec('lang ' + p[0]) })),
+      setInput: (el) => { this.inp = el; },
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => this.key(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

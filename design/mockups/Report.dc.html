@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>09 · Rapport (caviardé)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Serif+JP:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#D9D6CF}
+a{color:#8B0A1A}a:hover{color:#5C0611}
+.r-red{font:inherit;cursor:pointer;border:0;padding:0 2px;border-radius:2px;transition:background .25s,color .25s}
+.r-red:hover{outline:2px dashed #8B0A1A;outline-offset:1px}
+.r-btn{font:inherit;cursor:pointer}.r-btn:hover{filter:brightness(.94)}
+.r-red:focus-visible,.r-btn:focus-visible,.r-row:focus-visible{outline:3px solid #8B0A1A;outline-offset:2px}
+.r-row{font:inherit;cursor:pointer;border:0;width:100%;text-align:left;background:transparent}.r-row:hover{background:#F6F4EF !important}
+.r-stamp{animation:r-st .5s .3s both}@keyframes r-st{from{opacity:0;transform:rotate(-8deg) scale(1.6)}to{opacity:.88;transform:rotate(-8deg) scale(1)}}
+.r-h2{margin:0;font-family:'Source Serif 4','Noto Serif JP',serif;font-size:28px;line-height:1.2}
+.r-h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6860}
+.r-lbl{display:block;font-size:12px;letter-spacing:.1em;color:#6B6860}
+.r-mono{font-family:'Source Code Pro',monospace}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="min-height: 100vh; background: #D9D6CF; color: #1C1B19; font-family: 'Source Sans 3', 'Noto Sans JP', system-ui, sans-serif; padding: 0 20px 56px; box-sizing: border-box">
+  <div style="max-width: 940px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 0">
+    <span style="display: flex; align-items: center; gap: 14px"><a href="Desktop.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 4px; color: #1C1B19; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-6h6v6"></path></svg>{{ t.home }}</a><span class="r-mono" style="font-size: 13px; color: #3F3D38">{{ t.file }}</span></span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <div role="group" aria-label="{{ t.langGroup }}" style="display: flex; gap: 4px">
+        <sc-for list="{{ langs }}" as="g" hint-placeholder-count="3"><button class="r-btn" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 44px; min-width: 48px; padding: 0 12px; border: 1px solid #1C1B19; border-radius: 4px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 14px; font-weight: 600">{{ g.label }}</button></sc-for>
+      </div>
+      <button class="r-btn" onClick="{{ revealAll }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #1C1B19; border-radius: 4px; background: #1C1B19; color: #FFFFFF; font-size: 14px; font-weight: 600">{{ revealLabel }}</button>
+    </div>
+  </div>
+  <article style="position: relative; max-width: 940px; margin: 0 auto; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 18px 50px rgba(0,0,0,0.18); padding: 56px 64px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
+    <div class="r-mono" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 2px solid #1C1B19; font-size: 12px; letter-spacing: 0.08em; color: #3F3D38"><span>{{ t.classif }}</span><span>{{ t.ref }}</span></div>
+    <header style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; position: relative">
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #8B0A1A">{{ t.kicker }}</span>
+        <h1 style="margin: 0; font-family: 'Source Serif 4', 'Noto Serif JP', serif; font-size: 52px; line-height: 1.05; font-weight: 700">{{ t.title }}</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F3D38">{{ t.lead }}</p>
+        <div style="display: flex; flex-direction: column; max-width: 520px; font-size: 14px">
+          <sc-for list="{{ meta }}" as="m" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #E7E4DD"><span style="color: #6B6860">{{ m.k }}</span><span>{{ m.v }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 0 0 190px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; border: 1px solid #E7E4DD; background: #FAF9F6">
+        <img src="/_blob/ef7d69bc7172313960f05fe30ae13c7a" alt="{{ t.photoAlt }}" style="width: 150px; height: 150px; object-fit: cover; filter: grayscale(1) contrast(1.05)">
+        <span class="r-mono" style="font-size: 11px; color: #3F3D38">{{ t.photoCap }}</span>
+      </div>
+      <div class="r-stamp" aria-hidden="true" style="position: absolute; right: 0; top: 262px; padding: 8px 18px; border: 4px solid #B91C1C; color: #B91C1C; font-family: 'Source Code Pro', 'Noto Sans JP', monospace; font-size: 26px; font-weight: 600; letter-spacing: 0.2em; transform: rotate(-8deg); background: rgba(255,255,255,0.6)">{{ t.stamp }}</div>
+    </header>
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="r-h2">{{ t.s1 }}</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.9; color: #2B2A27"><sc-for list="{{ synth }}" as="p" hint-placeholder-count="13"><sc-if value="{{ p.red }}" hint-placeholder-val="{{ false }}"><button class="r-red" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" style="background: {{ p.bg }}; color: {{ p.fg }}">{{ p.txt }}</button></sc-if><sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">{{ p.txt }}</sc-if></sc-for></p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #2B2A27">{{ t.synth2 }}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px">
+        <sc-for list="{{ counts }}" as="c" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-top: 5px solid {{ c.bg }}; background: #FAF9F6">
+            <span style="font-family: 'Source Serif 4', serif; font-size: 30px; font-weight: 700; line-height: 1.1">{{ c.n }}</span>
+            <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #3F3D38">{{ c.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; color: #3F3D38">{{ t.global }}<b style="padding: 4px 10px; border-radius: 3px; background: #8B0A1A; color: #FFFFFF; letter-spacing: 0.06em">{{ t.globalLevel }}</b></p>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="r-h2">{{ t.s2 }}</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 36px">
+        <div style="flex: 1.35 1 400px; display: flex; flex-direction: column; border-top: 1px solid #E7E4DD">
+          <sc-for list="{{ scope }}" as="s" hint-placeholder-count="7">
+            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #E7E4DD; font-size: 15px; line-height: 1.5"><span style="font-weight: 700; color: {{ s.color }}">{{ s.k }}</span><span style="color: {{ s.fg }}">{{ s.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+          <h3 class="r-h3">{{ t.method }}</h3>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+              <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.5"><span class="r-mono" style="color: #8B0A1A; font-weight: 600">{{ s.n }}</span><span><b>{{ s.k }}</b>{{ t.c }}{{ s.v }}</span></li>
+            </sc-for>
+          </ol>
+          <p style="margin: 0; padding: 12px 14px; background: #FAF9F6; border-left: 3px solid #8B0A1A; font-size: 14px; line-height: 1.55; color: #3F3D38">{{ t.conditions }}</p>
+        </div>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="r-h2">{{ t.s3 }}</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+        <div style="flex: 1.35 1 400px; display: flex; gap: 10px">
+          <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; color: #6B6860; text-align: center">{{ t.likelihood }} →</span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+            <sc-for list="{{ matrix }}" as="row" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 22px repeat(4, minmax(0, 1fr)); gap: 4px">
+                <span class="r-mono" style="display: grid; place-items: center; font-size: 12px; color: #6B6860">{{ row.n }}</span>
+                <sc-for list="{{ row.cells }}" as="m" hint-placeholder-count="4">
+                  <div style="min-height: 58px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; padding: 4px; background: {{ m.bg }}">
+                    <sc-for list="{{ m.ids }}" as="i" hint-placeholder-count="0"><button class="r-btn r-mono" onClick="{{ i.go }}" aria-label="{{ i.label }}" title="{{ i.label }}" style="min-height: 30px; padding: 0 7px; border: 0; border-radius: 3px; background: #1C1B19; color: #FFFFFF; font-size: 11px">{{ i.id }}</button></sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+            <div class="r-mono" style="display: grid; grid-template-columns: 22px repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: #6B6860; text-align: center"><span></span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+            <span style="align-self: flex-end; font-size: 12px; color: #6B6860">{{ t.impact }} →</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+          <h3 class="r-h3">{{ t.legendTitle }}</h3>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 28px; height: 18px; background: {{ l.bg }}; border: 1px solid rgba(0,0,0,0.08)"></span>{{ l.label }}</div>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3F3D38">{{ t.matrixNote }}</p>
+        </div>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="r-h2">{{ t.s4 }}</h2>
+      <div style="display: flex; flex-direction: column; border-top: 2px solid #1C1B19">
+        <sc-for list="{{ findings }}" as="f" hint-placeholder-count="8">
+          <div id="{{ f.anchor }}" style="border-bottom: 1px solid #E7E4DD; background: {{ f.rowBg }}">
+            <button class="r-row" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 96px 44px 20px; gap: 14px; align-items: center; min-height: 56px; padding: 6px 4px; color: #1C1B19">
+              <span class="r-mono" style="font-size: 13px; color: #6B6860">{{ f.id }}</span>
+              <span style="font-size: 16px; font-weight: 600">{{ f.title }}</span>
+              <span style="justify-self: start; padding: 4px 8px; border-radius: 3px; background: {{ f.sevBg }}; color: {{ f.sevFg }}; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ f.sev }}</span>
+              <span class="r-mono" style="font-size: 13px">{{ f.score }}</span>
+              <span aria-hidden="true" style="color: #6B6860">{{ f.arrow }}</span>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 14px; padding: 2px 4px 20px 82px; font-size: 15px; line-height: 1.6">
+                <p class="r-mono" style="margin: 0; font-size: 12px; color: #6B6860; overflow-wrap: anywhere">{{ t.vector }}{{ t.c }}{{ f.vector }}</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px">
+                  <p style="margin: 0"><b class="r-lbl">{{ t.lDesc }}</b>{{ f.desc }}</p>
+                  <p style="margin: 0"><b class="r-lbl">{{ t.lProof }}</b>{{ f.proof }}</p>
+                  <p style="margin: 0"><b class="r-lbl">{{ t.lImpact }}</b>{{ f.impact }}</p>
+                  <p style="margin: 0"><b class="r-lbl">{{ t.lReco }}</b>{{ f.reco }}</p>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="r-h2">{{ t.s5 }}</h2>
+      <div style="display: flex; flex-direction: column; border-top: 2px solid #1C1B19; font-size: 15px; line-height: 1.5">
+        <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 150px; gap: 14px; padding: 8px 4px; border-bottom: 1px solid #E7E4DD; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6860"><span>{{ t.planHead.p }}</span><span>{{ t.planHead.a }}</span><span>{{ t.planHead.d }}</span></div>
+        <sc-for list="{{ plan }}" as="p" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 150px; gap: 14px; align-items: baseline; padding: 12px 4px; border-bottom: 1px solid #E7E4DD"><span class="r-mono" style="font-weight: 600; color: #8B0A1A">{{ p.p }}</span><span>{{ p.a }}</span><span style="color: #3F3D38">{{ p.d }}</span></div>
+        </sc-for>
+      </div>
+    </section>
+    <section id="annexes" style="display: flex; flex-wrap: wrap; gap: 36px">
+      <div style="flex: 1.25 1 400px; display: flex; flex-direction: column; gap: 12px">
+        <h2 class="r-h2" style="font-size: 24px">{{ t.aTitle }}</h2>
+        <div style="display: flex; flex-direction: column; font-size: 14px; line-height: 1.5">
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="9">
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid #F0EEE9"><span class="r-mono" style="color: #6B6860">{{ h.y }}</span><span style="font-weight: {{ h.w }}">{{ h.v }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <h2 class="r-h2" style="font-size: 24px">{{ t.bTitle }}</h2>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.6">
+            <sc-for list="{{ links }}" as="k" hint-placeholder-count="6">
+              <span>{{ k.k }}{{ t.c }}<a href="{{ k.href }}" target="{{ k.target }}" rel="noopener">{{ k.v }}</a></span>
+            </sc-for>
+            <span>{{ t.cv }}</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <h2 class="r-h2" style="font-size: 24px">{{ t.cTitle }}</h2>
+          <p style="margin: 0; font-size: 14px; color: #3F3D38">{{ t.scaleNote }}</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ scale }}" as="s" hint-placeholder-count="5">
+              <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px"><span style="justify-self: start; padding: 3px 8px; border-radius: 3px; background: {{ s.bg }}; color: {{ s.fg }}; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ s.label }}</span><span class="r-mono">{{ s.range }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="r-mono" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid #E7E4DD; font-size: 11px; color: #6B6860"><span>{{ t.foot }}</span><span>{{ t.end }}</span></footer>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4200}}'>
+// CVSS 3.1 base score, computed from each vector so the scores, the severities and the matrix always agree
+const W = { AV: { N: 0.85, A: 0.62, L: 0.55, P: 0.2 }, AC: { L: 0.77, H: 0.44 }, UI: { N: 0.85, R: 0.62 }, CIA: { H: 0.56, L: 0.22, N: 0 } };
+const roundup = (x) => { const i = Math.round(x * 100000); return i % 10000 === 0 ? i / 100000 : (Math.floor(i / 10000) + 1) / 10; };
+const cvss = (vec) => {
+  const m = {}; vec.split('/').forEach((p) => { const kv = p.split(':'); m[kv[0]] = kv[1]; });
+  const changed = m.S === 'C';
+  const pr = { N: 0.85, L: changed ? 0.68 : 0.62, H: changed ? 0.5 : 0.27 }[m.PR];
+  const iss = 1 - (1 - W.CIA[m.C]) * (1 - W.CIA[m.I]) * (1 - W.CIA[m.A]);
+  const impact = changed ? 7.52 * (iss - 0.029) - 3.25 * Math.pow(iss - 0.02, 15) : 6.42 * iss;
+  const expl = 8.22 * W.AV[m.AV] * W.AC[m.AC] * pr * W.UI[m.UI];
+  if (impact <= 0) return 0;
+  return roundup(Math.min((changed ? 1.08 : 1) * (impact + expl), 10));
+};
+const sevOf = (s) => (s === 0 ? 'I' : s < 4 ? 'L' : s < 7 ? 'M' : s < 9 ? 'H' : 'C');
+const SEV = { C: ['#8B0A1A', '#FFFFFF'], H: ['#C2410C', '#FFFFFF'], M: ['#FBBF24', '#3B2600'], L: ['#15803D', '#FFFFFF'], I: ['#E5E7EB', '#374151'] };
+const HEAT = { L: '#E3F2E5', M: '#FFF3C4', H: '#FFDDBF', C: '#FFCDCD' };
+// matrix level of a cell: likelihood x impact, from 1 to 4 each
+const levelOf = (v, i) => { const p = v * i; return p >= 12 ? 'C' : p >= 8 ? 'H' : p >= 4 ? 'M' : 'L'; };
+// v = likelihood, i = impact; the informational finding is not plotted
+const F = [
+  { id: 'AC-01', vec: 'AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H', v: 4, i: 4 },
+  { id: 'AC-02', vec: 'AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H', v: 3, i: 3 },
+  { id: 'AC-03', vec: 'AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H', v: 2, i: 4 },
+  { id: 'AC-04', vec: 'AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N', v: 4, i: 2 },
+  { id: 'AC-05', vec: 'AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N', v: 3, i: 3 },
+  { id: 'AC-06', vec: 'AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N', v: 3, i: 2 },
+  { id: 'AC-07', vec: 'AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N', v: 2, i: 1 },
+  { id: 'AC-08', vec: 'AV:P/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N' }
+].map((f) => { const score = cvss(f.vec); return Object.assign({}, f, { score: score, s: sevOf(score) }); });
+const RED = ['a', 'b', 'c', 'd', 'e', 'f'];
+const LINKS = [['GitHub', 'Pixiel333', 'https://github.com/Pixiel333'], ['TryHackMe', 'Pixiel333', 'https://tryhackme.com/p/Pixiel333'], ['Hack The Box', 'htb', 'https://app.hackthebox.com/profile/281391'], ['room', 'Capyweb', 'https://tryhackme.com/jr/capyweb'], ['LinkedIn', 'allan-chapuis', 'https://www.linkedin.com/in/allan-chapuis-05031b1b7/'], ['mail', 'mail', 'mailto:allanchapuis.pro@gmail.com']];
+const T = {
+  fr: {
+    home: 'Bureau', file: 'rapport_AC-2026-001.pdf', langGroup: 'Langue', reveal: 'Tout déclassifier', hide: 'Recaviarder', c: ' : ',
+    classif: 'C2 · DIFFUSION RESTREINTE', ref: 'RÉF. AC-2026-001 · v1.0', kicker: 'RAPPORT D’AUDIT DE PROFIL', title: 'Cible : Allan Chapuis',
+    lead: 'Administrateur systèmes et réseaux devenu pentester, certifié OSCP. Ce rapport présente ce qu’il sait faire, ce qu’il a construit et ce qu’il lui reste à apprendre. Les passages caviardés se déclassifient d’un clic.',
+    meta: [['Auditeur', 'la cible elle-même (biais assumé)'], ['Date', 'décembre 2026'], ['Type d’audit', 'boîte blanche, avec l’entière coopération de la cible'], ['Méthodologie', 'OSCP · OWASP · ISO 27005'], ['Statut', 'ouvert aux opportunités']],
+    photoAlt: 'Photo d’identité d’Allan Chapuis', photoCap: 'PIÈCE N° 1 · PORTRAIT', stamp: 'CONFIDENTIEL',
+    s1: '1. Synthèse managériale',
+    synth: ['La cible est un pentester ', ['a', 'venu de l’administration systèmes et réseaux'], ', certifié ', ['b', 'OSCP depuis 2023'], ' et ouvert à la mobilité, ', ['c', 'en France comme à l’international'], '. Elle combine un profil offensif (pentest web, Active Directory) et défensif (analyse de logiciels, tests dynamiques, analyses de risques ', ['d', 'ISO 27005'], '), forgé par un an d’administration systèmes et réseaux, un an et demi comme consultant indépendant, puis une mission chez ', ['e', 'Consort Group pour EDF'], '. Signe particulier : son propre site ', ['f', 'réserve quelques surprises aux curieux'], '.'],
+    synth2: 'L’audit relève huit constats, dont un critique. La plupart ne se corrigent pas : ils s’exploitent, de préférence au sein de votre équipe.',
+    global: 'Risque de passer à côté de ce profil :', globalLevel: 'CRITIQUE',
+    sev: { C: 'CRITIQUE', H: 'ÉLEVÉ', M: 'MOYEN', L: 'FAIBLE', I: 'INFO' }, levels: { L: 'Faible', M: 'Moyen', H: 'Élevé', C: 'Critique' },
+    s2: '2. Périmètre et méthodologie',
+    scope: [['Offensif', 'pentest web (Burp Suite), Active Directory (BloodHound), audit Wi-Fi et pentest AWS en labo'], ['Défensif', 'analyse statique de logiciels (PE, MSI, ZIP), règles YARA, tests dynamiques, analyses de risques ISO 27005, suivi dans Jira'], ['Systèmes et réseaux', 'Windows Server, Active Directory, GPO, Linux, pfSense, Stormshield, Cisco, VMware, Proxmox, téléphonie IP (3CX), GLPI'], ['Développement', 'Python, PowerShell, Bash, PHP, JavaScript, C#, Java, SQL'], ['En cours', 'sécurité mobile Android, forensic (Autopsy)'], ['Langues', 'français (langue maternelle), anglais (B1), japonais (N4)'], ['Hors périmètre', 'le café avant 9 h']],
+    method: 'Démarche',
+    steps: [['Reconnaissance', 'CV, dépôts GitHub, profils TryHackMe et Hack The Box.'], ['Énumération', 'diplômes, certifications et expériences, recoupés entre eux.'], ['Exploitation', 'projets menés, outils créés et missions réalisées.'], ['Restitution', 'le présent rapport, lisible par un comité de direction comme par une équipe technique.']],
+    conditions: 'Audit mené avec l’accord écrit de la cible. Aucun capybara n’a été blessé pendant les tests.',
+    s3: '3. Synthèse des constats', likelihood: 'Vraisemblance', impact: 'Impact', legendTitle: 'Niveau de risque',
+    matrixNote: 'Un clic sur un constat de la matrice l’ouvre en détail. Le constat informatif AC-08 n’y figure pas.',
+    s4: '4. Constats détaillés', vector: 'Vecteur CVSS 3.1', lDesc: 'DESCRIPTION', lProof: 'PREUVES', lImpact: 'IMPACT POUR VOTRE ÉQUIPE', lReco: 'RECOMMANDATION',
+    f: {
+      'AC-01': ['Curiosité non maîtrisée', 'La cible démonte tout ce qu’elle touche pour comprendre comment ça marche, et ne s’arrête qu’une fois la réponse trouvée.', 'Des CTF depuis le lycée, des profils TryHackMe et Hack The Box, une room CTF conçue de A à Z et publiée sur TryHackMe (Capyweb), et un labo Wi-Fi monté sur son propre matériel.', 'Les nouveaux sujets sont pris en main vite, sans attendre une formation.', 'Lui confier les sujets que personne n’a encore eu le temps de creuser.'],
+      'AC-02': ['Accès Domain Admin en laboratoire', 'La cible sait compromettre un domaine Active Directory de bout en bout, dans un cadre autorisé.', '280 heures de formation chez Ambient IT et les labs OffSec, puis la certification OSCP en 2023 : 24 heures d’examen pratique sur de vraies machines, et 24 heures de plus pour rédiger le rapport. Chaînes d’attaque Active Directory, BloodHound à l’appui.', 'Elle sait comment raisonne un attaquant, et donc où renforcer votre SI en priorité.', 'Ne laisser traîner aucune GPO mal configurée à proximité.'],
+      'AC-03': ['Connaissance de l’infrastructure de l’intérieur', 'Avant d’auditer des SI, la cible en a administré un. Elle sait ce que coûte un correctif, et ce qu’il faut pour qu’il soit vraiment appliqué.', 'Un an comme administrateur systèmes et réseaux à Vienne Condrieu Agglomération : informatique du siège et des communes adhérentes, support, Active Directory, pare-feux pfSense et Stormshield, et remplacement de l’ancien standard téléphonique par une téléphonie sur IP (3CX).', 'Des recommandations réalistes, que les équipes d’exploitation peuvent vraiment appliquer.', 'L’impliquer aussi bien dans les tests d’intrusion que dans le durcissement et l’administration.'],
+      'AC-04': ['Outillage maison', 'Quand une tâche se répète, la cible écrit l’outil qui la fera à sa place.', 'AnalyseStatique, un outil Python créé chez Consort Group pour EDF : il extrait les exécutables d’un MSI ou d’un ZIP, calcule l’entropie et les empreintes, lance Detect It Easy et YARA, puis génère un rapport.', 'Des analyses plus rapides et plus homogènes, avec un outil réutilisable par toute l’équipe.', 'Prévoir du temps pour automatiser ce qui est répétitif.'],
+      'AC-05': ['Rapports lisibles par un comité de direction', 'La cible traduit les failles techniques en risques concrets, compréhensibles par des équipes non techniques.', 'Analyses de risques selon l’ISO 27005 chez Consort Group pour EDF, rapport et restitution au client après le pentest de la boutique en ligne d’un grand groupe du sport, et ateliers cyber pour des étudiants en BTS SIO.', 'Les décideurs comprennent les risques et savent quoi corriger en premier.', 'L’inviter en restitution, pas seulement en test.'],
+      'AC-06': ['Exposition géographique étendue', 'La cible est prête à changer de ville, voire de pays, pour rejoindre la bonne équipe.', 'Dix ans au Sénégal, puis les études et les premiers postes en France. Recherche ouverte partout, en France comme à l’international.', 'L’emplacement de votre équipe n’est pas un obstacle au recrutement.', 'Préciser simplement où se trouve le poste.'],
+      'AC-07': ['Japonais partiellement déployé', 'Le module japonais est installé, mais pas encore en version finale.', 'Niveau N4. Cours intensifs dans une école de japonais (ELJ), et pratique très régulière depuis.', 'Les conversations simples sont possibles. Pour une réunion technique en japonais, il faudra encore un peu de patience.', 'Patience : le correctif est en cours de déploiement.'],
+      'AC-08': ['Obsession pour les capybaras', 'Des capybaras ont été repérés à plusieurs endroits du périmètre.', 'Présence de capybaras dans sa room TryHackMe, sur la page 404 de son site et dans ce rapport.', 'Aucun. Effet positif constaté sur le moral des équipes.', 'Aucune action requise.']
+    },
+    s5: '5. Plan d’action recommandé', planHead: { p: 'PRIORITÉ', a: 'ACTION', d: 'ÉCHÉANCE' },
+    plan: [['P1', 'Planifier un entretien avec la cible.', 'immédiate'], ['P2', 'Lui confier un premier périmètre : pentest, durcissement, ou administration systèmes et réseaux.', 'dès son arrivée'], ['P3', 'Accompagner sa montée en compétence : sécurité mobile Android et forensic.', 'en continu']],
+    aTitle: 'Annexe A · Historique',
+    history: [['2019', 'Bac S, spécialité maths, après dix ans au Sénégal'], ['2020', 'Stage DevOps · Com & Company, Lyon (2 mois)'], ['2021', 'BTS SIO, option SLAM · Lycée Ella Fitzgerald'], ['2021', 'Administrateur systèmes et réseaux · Vienne Condrieu Agglomération (oct. 2021 à oct. 2022)'], ['2022', 'Certification CSNA (Stormshield), certifié de 2022 à 2025'], ['2023', 'Formation et certification OSCP (Ambient IT · OffSec)', 1], ['2024', 'Consultant cybersécurité et pentester indépendant (janv. 2024 à juil. 2025)'], ['2025', 'Expert cybersécurité · Consort Group pour EDF (juil. 2025 à avr. 2026)'], ['en cours', 'Licence professionnelle par VAE, en préparation']],
+    bTitle: 'Annexe B · Sources et contact', htb: 'profil', room: 'Room CTF', mailK: 'Contact', mail: 'm’écrire', cv: 'CV complet (PDF) : bientôt en ligne',
+    cTitle: 'Annexe C · Échelle de cotation', scaleNote: 'Scores de base calculés selon CVSS 3.1.',
+    ranges: { C: '9,0 à 10,0', H: '7,0 à 8,9', M: '4,0 à 6,9', L: '0,1 à 3,9', I: '0,0' },
+    foot: 'AC-2026-001 · v1.0 · ce document ne contient aucune donnée client', end: 'Fin du rapport'
+  },
+  en: {
+    home: 'Desktop', file: 'report_AC-2026-001.pdf', langGroup: 'Language', reveal: 'Declassify all', hide: 'Redact again', c: ': ',
+    classif: 'C2 · RESTRICTED', ref: 'REF. AC-2026-001 · v1.0', kicker: 'PROFILE AUDIT REPORT', title: 'Target: Allan Chapuis',
+    lead: 'Systems and network administrator turned pentester, OSCP certified. This report covers what he can do, what he has built and what he still has to learn. Redacted passages are declassified with a click.',
+    meta: [['Auditor', 'the target (self-assessment, bias acknowledged)'], ['Date', 'December 2026'], ['Audit type', 'white box, with the target’s full cooperation'], ['Methodology', 'OSCP · OWASP · ISO 27005'], ['Status', 'open to opportunities']],
+    photoAlt: 'ID photo of Allan Chapuis', photoCap: 'EXHIBIT 1 · PORTRAIT', stamp: 'CONFIDENTIAL',
+    s1: '1. Executive summary',
+    synth: ['The target is a pentester ', ['a', 'with a background in systems and network administration'], ', ', ['b', 'OSCP certified since 2023'], ' and open to roles ', ['c', 'in France, in Japan and worldwide'], '. The profile combines offensive skills (web pentesting, Active Directory) and defensive ones (software analysis, dynamic testing, ', ['d', 'ISO 27005'], ' risk analysis), built over one year of systems and network administration, a year and a half as a freelance consultant, then an assignment at ', ['e', 'Consort Group for EDF'], '. Distinguishing feature: the target’s own website ', ['f', 'holds a few surprises for the curious'], '.'],
+    synth2: 'The audit identified eight findings, including one critical. Most of them are not meant to be fixed: they are meant to be exploited, ideally within your team.',
+    global: 'Risk of missing out on this profile:', globalLevel: 'CRITICAL',
+    sev: { C: 'CRITICAL', H: 'HIGH', M: 'MEDIUM', L: 'LOW', I: 'INFO' }, levels: { L: 'Low', M: 'Medium', H: 'High', C: 'Critical' },
+    s2: '2. Scope and methodology',
+    scope: [['Offensive', 'web pentesting (Burp Suite), Active Directory (BloodHound), Wi-Fi auditing and AWS pentesting in labs'], ['Defensive', 'static analysis of software (PE, MSI, ZIP), YARA rules, dynamic testing, ISO 27005 risk analysis, tracking in Jira'], ['Systems & networks', 'Windows Server, Active Directory, GPO, Linux, pfSense, Stormshield, Cisco, VMware, Proxmox, IP telephony (3CX), GLPI'], ['Development', 'Python, PowerShell, Bash, PHP, JavaScript, C#, Java, SQL'], ['Learning now', 'Android mobile security, digital forensics (Autopsy)'], ['Languages', 'French (native), English (intermediate), Japanese (N4)'], ['Out of scope', 'coffee before 9 a.m.']],
+    method: 'Approach',
+    steps: [['Reconnaissance', 'CV, GitHub repositories, TryHackMe and Hack The Box profiles.'], ['Enumeration', 'degrees, certifications and experience, cross-checked.'], ['Exploitation', 'projects delivered, tools built and assignments completed.'], ['Reporting', 'this report, readable by a board as well as by a technical team.']],
+    conditions: 'Audit carried out with the target’s written consent. No capybara was harmed during testing.',
+    s3: '3. Findings overview', likelihood: 'Likelihood', impact: 'Impact', legendTitle: 'Risk level',
+    matrixNote: 'Click a finding in the matrix to open its details. Informational finding AC-08 is not plotted.',
+    s4: '4. Detailed findings', vector: 'CVSS 3.1 vector', lDesc: 'DESCRIPTION', lProof: 'EVIDENCE', lImpact: 'IMPACT FOR YOUR TEAM', lReco: 'RECOMMENDATION',
+    f: {
+      'AC-01': ['Uncontrolled curiosity', 'Takes apart everything within reach to understand how it works, and only stops once the answer is found.', 'CTFs since high school, TryHackMe and Hack The Box profiles, a CTF room designed from scratch and published on TryHackMe (Capyweb), and a Wi-Fi lab built on personal hardware.', 'New topics are picked up fast, without waiting for training.', 'Assign the topics nobody has had time to dig into yet.'],
+      'AC-02': ['Domain Admin access in a lab', 'Able to compromise an Active Directory domain end to end, within an authorised scope.', '280 hours of training at Ambient IT and the OffSec labs, then the OSCP in 2023: a 24-hour hands-on exam on real machines, plus 24 more hours to write the report. Active Directory attack chains, mapped with BloodHound.', 'Knows how an attacker thinks, and therefore where to harden your systems first.', 'Keep misconfigured GPOs out of reach.'],
+      'AC-03': ['Infrastructure knowledge from the inside', 'Ran an IT network before auditing others. Knows what a fix costs, and what it takes to actually roll it out.', 'One year as systems and network administrator at Vienne Condrieu Agglomération: IT for the head office and member towns, support, Active Directory, pfSense and Stormshield firewalls, and replacement of the old PBX with IP telephony (3CX).', 'Realistic recommendations that operations teams can actually apply.', 'Involve the target in penetration testing as well as hardening and administration.'],
+      'AC-04': ['Home-made tooling', 'When a task repeats, the target writes the tool that will do it instead.', 'AnalyseStatique, a Python tool built at Consort Group for EDF: it extracts executables from an MSI or ZIP file, computes entropy and hashes, runs Detect It Easy and YARA, then generates a report.', 'Faster, more consistent analyses, with a tool the whole team can reuse.', 'Set aside time to automate repetitive work.'],
+      'AC-05': ['Reports a board can read', 'Turns technical flaws into concrete risks that non-technical teams understand.', 'ISO 27005 risk analyses at Consort Group for EDF, a report and debrief for the client after the pentest of a large sports group’s online store, and security workshops for IT students.', 'Decision-makers understand the risks and know what to fix first.', 'Invite the target to debriefs, not just to testing.'],
+      'AC-06': ['Wide geographic exposure', 'Ready to move to another city, or another country, to join the right team.', 'Ten years in Senegal, then studies and first jobs in France. Job search open everywhere: France, Japan and the rest of the world.', 'Your team’s location is not an obstacle to hiring.', 'Simply state where the position is based.'],
+      'AC-07': ['Japanese partially deployed', 'The Japanese module is installed, but not yet in its final version.', 'N4 level. Intensive classes at a Japanese language school (ELJ), and very regular practice since.', 'Simple conversations are possible. A technical meeting in Japanese will take a little more patience.', 'Patience: the fix is being rolled out.'],
+      'AC-08': ['Capybara obsession', 'Capybaras were spotted in several places within the scope.', 'Capybaras found in the target’s TryHackMe room, on the website’s 404 page and in this report.', 'None. A positive effect on team morale was observed.', 'No action required.']
+    },
+    s5: '5. Recommended action plan', planHead: { p: 'PRIORITY', a: 'ACTION', d: 'TIMELINE' },
+    plan: [['P1', 'Schedule an interview with the target.', 'immediately'], ['P2', 'Assign a first scope: pentesting, hardening, or systems and network administration.', 'from day one'], ['P3', 'Support further growth: Android mobile security and digital forensics.', 'ongoing']],
+    aTitle: 'Appendix A · History',
+    history: [['2019', 'Science baccalaureate (maths), after ten years in Senegal'], ['2020', 'DevOps internship · Com & Company, Lyon (2 months)'], ['2021', 'BTS SIO, software development track · Lycée Ella Fitzgerald'], ['2021', 'Systems and network administrator · Vienne Condrieu Agglomération (Oct 2021 to Oct 2022)'], ['2022', 'Stormshield CSNA certification, certified from 2022 to 2025'], ['2023', 'OSCP training and certification (Ambient IT · OffSec)', 1], ['2024', 'Freelance cybersecurity consultant and pentester (Jan 2024 to Jul 2025)'], ['2025', 'Cybersecurity expert · Consort Group for EDF (Jul 2025 to Apr 2026)'], ['ongoing', 'Bachelor’s degree through VAE, in preparation']],
+    bTitle: 'Appendix B · Sources and contact', htb: 'profile', room: 'CTF room', mailK: 'Contact', mail: 'send an email', cv: 'Full CV (PDF): coming soon',
+    cTitle: 'Appendix C · Rating scale', scaleNote: 'Base scores computed with CVSS 3.1.',
+    ranges: { C: '9.0 to 10.0', H: '7.0 to 8.9', M: '4.0 to 6.9', L: '0.1 to 3.9', I: '0.0' },
+    foot: 'AC-2026-001 · v1.0 · this document contains no client data', end: 'End of report'
+  },
+  ja: {
+    home: 'デスクトップ', file: 'report_AC-2026-001.pdf', langGroup: '言語', reveal: 'すべて開示', hide: 'もう一度黒塗り', c: '：',
+    classif: 'C2 · 取扱注意', ref: '文書番号 AC-2026-001 · v1.0', kicker: 'プロフィール診断報告書', title: '診断対象：アラン・シャピュイ',
+    lead: 'システム・ネットワーク管理者からペンテスターへ。OSCP取得。本報告書では、対象者のスキル、これまでの成果、今後の学習課題をまとめています。黒塗りの箇所はクリックで開示できます。',
+    meta: [['診断者', '対象者本人（自己評価のためバイアスあり）'], ['日付', '2026年12月'], ['診断形式', 'ホワイトボックス（対象者の全面協力あり）'], ['手法', 'OSCP · OWASP · ISO 27005'], ['ステータス', '新しい機会を歓迎']],
+    photoAlt: 'アラン・シャピュイの証明写真', photoCap: '証拠品 1 · 肖像', stamp: '極秘',
+    s1: '1. エグゼクティブサマリー',
+    synth: ['対象者は', ['a', 'システム・ネットワーク管理出身'], 'のペンテスターで、', ['b', '2023年からOSCPを保有'], 'しています。現在は', ['c', '日本での勤務'], 'を希望しています。攻撃側（Webペンテスト、Active Directory）と防御側（ソフトウェア解析、動的テスト、', ['d', 'ISO 27005'], 'に基づくリスク分析）の両方のスキルを持ち、1年間のシステム・ネットワーク管理、1年半のフリーランス、そして', ['e', 'Consort GroupでのEDF案件'], 'を通じて経験を積んできました。特記事項：対象者自身のWebサイトには、', ['f', '好奇心旺盛な人へのちょっとした仕掛け'], 'があります。'],
+    synth2: '本診断では8件の検出事項を確認し、うち1件は緊急です。その大半は修正するものではなく、活用するものです。できれば御社のチームで。',
+    global: 'この人材を逃すリスク：', globalLevel: '緊急',
+    sev: { C: '緊急', H: '重要', M: '警告', L: '注意', I: '情報' }, levels: { L: '注意', M: '警告', H: '重要', C: '緊急' },
+    s2: '2. 診断範囲と手法',
+    scope: [['攻撃', 'Webペンテスト（Burp Suite）、Active Directory（BloodHound）、ラボでのWi-Fi診断とAWSペンテスト'], ['防御', 'ソフトウェアの静的解析（PE・MSI・ZIP）、YARAルール、動的テスト、ISO 27005に基づくリスク分析、Jiraでの管理'], ['インフラ', 'Windows Server、Active Directory、GPO、Linux、pfSense、Stormshield、Cisco、VMware、Proxmox、IP電話（3CX）、GLPI'], ['開発', 'Python、PowerShell、Bash、PHP、JavaScript、C#、Java、SQL'], ['学習中', 'Androidモバイルセキュリティ、デジタルフォレンジック（Autopsy）'], ['言語', 'フランス語（ネイティブ）、英語（日常会話）、日本語（N4）'], ['対象外', '朝9時前のコーヒー']],
+    method: '手順',
+    steps: [['偵察', '履歴書、GitHubのリポジトリ、TryHackMeとHack The Boxのプロフィール。'], ['列挙', '学歴、資格、職歴を照合。'], ['エクスプロイト', '手がけたプロジェクト、開発したツール、担当した案件。'], ['報告', '本報告書。経営層にも技術チームにも読みやすい形でまとめています。']],
+    conditions: '本診断は対象者の書面による同意のもとで実施しました。診断中、カピバラへの被害はありません。',
+    s3: '3. 検出事項の概要', likelihood: '発生可能性', impact: '影響度', legendTitle: 'リスクレベル',
+    matrixNote: 'マトリクス上の検出事項をクリックすると、詳細が開きます。情報レベルのAC-08はマトリクスに含めていません。',
+    s4: '4. 検出事項の詳細', vector: 'CVSS 3.1 ベクトル', lDesc: '概要', lProof: '根拠', lImpact: '御社チームへの影響', lReco: '推奨事項',
+    f: {
+      'AC-01': ['制御不能な好奇心', '仕組みを理解するために、手の届くものは何でも分解し、答えが見つかるまで止まりません。', '高校時代から続けているCTF、TryHackMeとHack The Boxのプロフィール、ゼロから設計してTryHackMeで公開したCTFルーム（Capyweb）、自前の機材で構築したWi-Fiラボ。', '新しいテーマも、研修を待たずにすぐ習得します。', 'まだ誰も深掘りできていないテーマを任せてください。'],
+      'AC-02': ['ラボ環境でのドメイン管理者権限の奪取', '許可された範囲で、Active Directoryドメインを端から端まで侵害できます。', 'Ambient ITでの280時間の研修とOffSecのラボを経て、2023年にOSCPを取得。実際のマシンを相手にした24時間の実技試験のあと、さらに24時間で報告書を作成。BloodHoundを使ったActive Directoryの攻撃チェーン。', '攻撃者の考え方を理解しているため、どこを優先して強化すべきかがわかります。', '設定ミスのあるGPOを近くに放置しないでください。'],
+      'AC-03': ['内側から知るインフラ', '診断する側に回る前に、自らネットワークを管理していました。修正のコストと、それを実際に適用するために必要なことを理解しています。', 'ヴィエンヌ・コンドリュー都市圏共同体でシステム・ネットワーク管理者として1年：本部と加盟自治体のIT、サポート、Active Directory、pfSense・Stormshieldのファイアウォール、旧来の構内交換機（PBX）から3CXによるIP電話への移行。', '運用チームが実際に適用できる、現実的な推奨事項を出します。', 'ペネトレーションテストだけでなく、堅牢化やシステム管理にも参加させてください。'],
+      'AC-04': ['自作ツール', '同じ作業が繰り返されると、それを代わりにこなすツールを作ります。', 'Consort GroupでEDF案件のために開発したPythonツール「AnalyseStatique」：MSIやZIPから実行ファイルを抽出し、エントロピーとハッシュを計算、Detect It EasyとYARAを実行して、レポートを出力します。', '解析がより速く、より均質になり、チーム全体で再利用できるツールが残ります。', '繰り返し作業を自動化する時間を確保してください。'],
+      'AC-05': ['経営層にも読める報告書', '技術的な脆弱性を、技術者でなくても理解できる具体的なリスクに置き換えます。', 'Consort GroupでのEDF案件におけるISO 27005に基づくリスク分析、大手スポーツ企業のECサイトのペンテスト後の報告書と報告会、IT系の学生向けのセキュリティ講座。', '意思決定者がリスクを理解し、何から修正すべきかがわかります。', 'テストだけでなく、報告会にも呼んでください。'],
+      'AC-06': ['広い地理的露出', 'よいチームに加わるためなら、別の都市にも、別の国にも移ることができます。いまは日本での勤務を希望しています。', 'セネガルで10年過ごした後、フランスで学業と最初の仕事を経験。現在、日本での仕事を探しています。', '御社の所在地は採用の障害になりません。', '勤務地を教えていただくだけで十分です。'],
+      'AC-07': ['日本語モジュールの部分的な導入', '日本語モジュールはインストール済みですが、まだ最終版ではありません。', 'N4レベル。日本語学校（ELJ）で集中講座を受講し、その後もとても定期的に学習を続けています。', '簡単な会話はできます。日本語での技術的な会議には、もう少しお時間をください。', 'しばらくお待ちください。修正プログラムを順次適用中です。'],
+      'AC-08': ['カピバラへの執着', '診断範囲内の複数の場所でカピバラが確認されました。', 'TryHackMeのルーム、Webサイトの404ページ、そして本報告書でカピバラを確認。', 'なし。チームの士気への好影響を確認。', '対応は不要です。']
+    },
+    s5: '5. 推奨される対応計画', planHead: { p: '優先度', a: '対応', d: '期限' },
+    plan: [['P1', '対象者との面接を設定する。', '即時'], ['P2', '最初の担当範囲を任せる：ペンテスト、堅牢化、またはシステム・ネットワーク管理。', '入社初日から'], ['P3', 'さらなるスキルアップを支援する：Androidモバイルセキュリティとデジタルフォレンジック。', '継続的に']],
+    aTitle: '付録A · 経歴',
+    history: [['2019', 'セネガルで10年過ごした後、理系バカロレア（数学）を取得'], ['2020', 'DevOpsインターン · Com & Company（リヨン、2か月）'], ['2021', 'BTS SIO（開発専攻）· Ella Fitzgerald高校'], ['2021', 'システム・ネットワーク管理者 · ヴィエンヌ・コンドリュー都市圏共同体（2021年10月〜2022年10月）'], ['2022', 'Stormshield CSNA認定（2022年〜2025年に認定）'], ['2023', 'OSCP研修・資格取得（Ambient IT · OffSec）', 1], ['2024', 'フリーランスのサイバーセキュリティコンサルタント・ペンテスター（2024年1月〜2025年7月）'], ['2025', 'サイバーセキュリティエキスパート · Consort Group、EDF案件（2025年7月〜2026年4月）'], ['進行中', 'VAE制度による学士（職業）取得の準備中']],
+    bTitle: '付録B · 参照先と連絡先', htb: 'プロフィール', room: 'CTFルーム', mailK: '連絡先', mail: 'メールを送る', cv: '履歴書（PDF）：近日公開',
+    cTitle: '付録C · 評価基準', scaleNote: 'スコアはCVSS 3.1の基本値で算出しています。',
+    ranges: { C: '9.0〜10.0', H: '7.0〜8.9', M: '4.0〜6.9', L: '0.1〜3.9', I: '0.0' },
+    foot: 'AC-2026-001 · v1.0 · 本書に顧客データは含まれていません', end: '以上'
+  }
+};
+class Component extends DCLogic {
+  state = { shown: {}, open: 'AC-01', lang: 'fr' };
+  go(id) {
+    this.setState({ open: id });
+    setTimeout(() => { const el = document.getElementById('finding-' + id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  }
+  renderVals() {
+    const L = this.state.lang, t = T[L], sh = this.state.shown;
+    const all = RED.every((k) => sh[k]);
+    const fmt = (n) => (L === 'fr' ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
+    const synth = t.synth.map((p) => {
+      if (typeof p === 'string') return { red: false, plain: true, txt: p };
+      const k = p[0], on = !!sh[k];
+      return { red: true, plain: false, txt: p[1], on: on, bg: on ? '#FFF1A8' : '#1C1B19', fg: '#1C1B19', toggle: () => this.setState((s) => ({ shown: Object.assign({}, s.shown, { [k]: !s.shown[k] }) })) };
+    });
+    const matrix = [4, 3, 2, 1].map((v) => ({ n: v, cells: [1, 2, 3, 4].map((i) => ({ bg: HEAT[levelOf(v, i)], ids: F.filter((f) => f.v === v && f.i === i).map((f) => ({ id: f.id, label: f.id + t.c + t.f[f.id][0], go: () => this.go(f.id) })) })) }));
+    const counts = ['C', 'H', 'M', 'L', 'I'].map((s) => ({ n: F.filter((f) => f.s === s).length, label: t.sev[s], bg: SEV[s][0] }));
+    return {
+      t: t, lang: L, synth: synth, matrix: matrix, counts: counts,
+      revealLabel: all ? t.hide : t.reveal,
+      revealAll: () => this.setState({ shown: all ? {} : RED.reduce((o, k) => { o[k] = true; return o; }, {}) }),
+      langs: [['fr', 'FR'], ['en', 'EN'], ['ja', '日本語']].map((p) => ({ label: p[1], on: L === p[0], bg: L === p[0] ? '#1C1B19' : '#FFFFFF', fg: L === p[0] ? '#FFFFFF' : '#1C1B19', pick: () => this.setState({ lang: p[0] }) })),
+      meta: t.meta.map((m) => ({ k: m[0], v: m[1] })),
+      scope: t.scope.map((s, n) => ({ k: s[0], v: s[1], color: n === 0 ? '#8B0A1A' : (n === 1 ? '#1D4ED8' : (n === t.scope.length - 1 ? '#6B6860' : '#1C1B19')), fg: n === t.scope.length - 1 ? '#6B6860' : '#1C1B19' })),
+      steps: t.steps.map((s, n) => ({ n: '0' + (n + 1), k: s[0], v: s[1] })),
+      legend: ['L', 'M', 'H', 'C'].map((s) => ({ bg: HEAT[s], label: t.levels[s] })),
+      findings: F.map((f) => { const open = this.state.open === f.id, x = t.f[f.id];
+        return { id: f.id, anchor: 'finding-' + f.id, title: x[0], desc: x[1], proof: x[2], impact: x[3], reco: x[4], sev: t.sev[f.s], sevBg: SEV[f.s][0], sevFg: SEV[f.s][1], score: fmt(f.score), vector: 'CVSS:3.1/' + f.vec,
+          open: open, arrow: open ? '−' : '+', rowBg: open ? '#FBFAF7' : 'transparent', toggle: () => this.setState({ open: open ? '' : f.id }) }; }),
+      plan: t.plan.map((p) => ({ p: p[0], a: p[1], d: p[2] })),
+      history: t.history.map((h) => ({ y: h[0], v: h[1], w: h[2] ? 700 : 400 })),
+      links: LINKS.map((k) => ({ k: k[0] === 'room' ? t.room : (k[0] === 'mail' ? t.mailK : k[0]), v: k[1] === 'htb' ? t.htb : (k[1] === 'mail' ? t.mail : k[1]), href: k[2], target: k[0] === 'mail' ? '_self' : '_blank' })),
+      scale: ['C', 'H', 'M', 'L', 'I'].map((s) => ({ label: t.sev[s], bg: SEV[s][0], fg: SEV[s][1], range: t.ranges[s] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/ordi", "/ordi/*", "/kalilinux", "/kalilinux/*", "/fr", "/fr/*", "/en", "/en/*", "/ja", "/ja/*"],
+  "exclude": []
+}

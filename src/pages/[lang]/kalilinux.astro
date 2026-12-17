@@ -1,0 +1,9 @@
+---
+import View from '../../views/Kali.astro';
+import { PREFIXED_LANGS } from '../../lib/site.js';
+export function getStaticPaths() {
+  return PREFIXED_LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+---
+<View lang={lang} />

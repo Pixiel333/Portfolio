@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../dc/Capture.jsx';
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="ordi/wireshark" bg="#FFFFFF" ><Board client:load lang={lang} /></Base>

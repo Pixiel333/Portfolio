@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../dc/Desktop.jsx';
+import '../styles/desktop-fixes.css';
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="ordi" bg="#0D1117" ><Board client:load lang={lang} /></Base>

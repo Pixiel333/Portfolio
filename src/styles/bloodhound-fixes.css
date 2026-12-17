@@ -1,0 +1,7 @@
+/* Hand-written: below 900 px the side panel and the graph are stacked, and the
+   graph keeps its size inside a box that scrolls in both directions. */
+@media (max-width: 900px) {
+  [style*="height: max(860px, 100vh)"] { height: auto !important; min-height: 100vh; overflow: visible !important; }
+  aside[style*="flex: 1 1 320px"] { max-width: none !important; flex-basis: 100% !important; border-right: 0 !important; border-bottom: 1px solid #2A2E35; }
+  [style*="flex: 999 1 560px"] { flex-basis: 100% !important; height: 78vh !important; }
+}

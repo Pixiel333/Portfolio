@@ -1,0 +1,48 @@
+{
+  "name": "allanchapuis-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:fr": "SITE_VARIANT=fr astro dev",
+    "build": "npm run build:com",
+    "build:fr": "SITE_VARIANT=fr astro build",
+    "build:com": "SITE_VARIANT=com astro build",
+    "preview": "astro preview",
+    "import-mockups": "node tools/dc2jsx.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/cantarell": "^5.3.1",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/klee-one": "^5.3.2",
+    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@fontsource/noto-sans-mono": "^5.3.1",
+    "@fontsource/noto-serif-jp": "^5.3.2",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
+    "@fontsource/shippori-mincho-b1": "^5.3.1",
+    "@fontsource/source-code-pro": "^5.3.2",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
+    "astro": "^7.5.2",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "htmlparser2": "^12.0.0",
+    "magic-string": "^1.5.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

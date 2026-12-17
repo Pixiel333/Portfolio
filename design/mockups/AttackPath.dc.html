@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>03 · BloodHound (attack path)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111315}
+a{color:#FF9F1C}a:hover{color:#FFC46B}
+.b-node{font:inherit;cursor:grab;touch-action:none;user-select:none;background:transparent;border:0;padding:0;transition:opacity .25s}
+.b-node:active{cursor:grabbing}.b-node:hover .b-dot{transform:scale(1.08)}
+.b-node:focus-visible .b-dot,.b-btn:focus-visible{outline:2px solid #FF9F1C;outline-offset:3px}
+.b-dot{transition:transform .15s,box-shadow .3s}
+.b-btn{font:inherit;cursor:pointer}
+.b-edge{transition:background .3s,height .3s}
+.b-wire{transition:opacity .25s}
+.b-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#9DA5B4}
+.b-tab:hover{color:#E6E6E6}
+.b-tab[aria-selected="true"]{color:#FFFFFF;border-bottom-color:#FF9F1C}
+.b-chip{border:1px solid #2F343C;background:#1E2227;color:#C9CED6}
+.b-chip:hover{border-color:#FF9F1C;color:#FFFFFF}
+.b-chip[aria-pressed="true"]{background:#FF9F1C;border-color:#FF9F1C;color:#1A1206}
+.b-row{border:1px solid #23272D;background:#1A1D21;color:#C9CED6;text-align:left}
+.b-row:hover{border-color:#5A4A30;color:#FFFFFF}
+.b-row[aria-pressed="true"]{border-color:#FF9F1C;background:#241D12;color:#FFFFFF}
+.b-pulse{animation:b-p 1.6s ease-out infinite}@keyframes b-p{0%{box-shadow:0 0 0 0 rgba(255,159,28,.55)}100%{box-shadow:0 0 0 18px rgba(255,159,28,0)}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="height: max(860px, 100vh); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #111315; color: #E6E6E6; font-family: 'Roboto', 'Noto Sans JP', system-ui, sans-serif">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; background: #1A1D21; border-bottom: 1px solid #2A2E35">
+    <a href="Desktop.dc.html" aria-label="{{ t.home }}" title="{{ t.home }}" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; background: #23272D"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6E6E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-6h6v6"></path></svg></a>
+    <strong style="font-size: 15px; letter-spacing: 0.02em; margin-right: 6px">Blood<span style="color: #FF9F1C">Hound</span> <span style="font-weight: 400; color: #9DA5B4">· allanchapuis</span></strong>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9DA5B4">{{ t.start }}<input readOnly value="{{ startId }}" title="{{ startId }}" style="min-height: 36px; width: 200px; padding: 0 10px; background: #111315; border: 1px solid #2F343C; border-radius: 4px; color: #E6E6E6; font-family: 'Roboto Mono', 'Noto Sans JP', monospace; font-size: 12px"></label>
+    <button class="b-btn b-chip" onClick="{{ swap }}" aria-label="{{ t.swap }}" title="{{ t.swap }}" style="width: 36px; height: 36px; border-radius: 4px; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></button>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9DA5B4">{{ t.target }}<input readOnly value="{{ targetId }}" title="{{ targetId }}" style="min-height: 36px; width: 210px; padding: 0 10px; background: #111315; border: 1px solid #2F343C; border-radius: 4px; color: #E6E6E6; font-family: 'Roboto Mono', 'Noto Sans JP', monospace; font-size: 12px"></label>
+    <button class="b-btn" onClick="{{ findPath }}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; background: #FF9F1C; color: #1A1206; font-size: 13px; font-weight: 700">Pathfinding</button>
+    <span style="flex: 1"></span>
+    <div role="group" aria-label="{{ t.langGroup }}" style="display: flex; gap: 2px">
+      <sc-for list="{{ langs }}" as="g" hint-placeholder-count="3"><button class="b-btn" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 34px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 4px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 12px; font-weight: 700">{{ g.label }}</button></sc-for>
+    </div>
+  </header>
+  <div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap">
+    <aside style="flex: 1 1 320px; max-width: 360px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; background: #16191D; border-right: 1px solid #2A2E35; overflow-y: auto; height: 100%">
+      <div role="tablist" aria-label="BloodHound" style="display: flex; gap: 4px; border-bottom: 1px solid #2A2E35; flex: none">
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3"><button class="b-btn b-tab" role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="min-height: 36px; margin-bottom: -1px; padding: 0 10px; font-size: 12px; font-weight: 500">{{ tb.label }}</button></sc-for>
+      </div>
+      <sc-if value="{{ isInfo }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 14px; height: 14px; border-radius: 50%; background: {{ sel.color }}; flex: none"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <strong style="font-family: 'Roboto Mono', 'Noto Sans JP', monospace; font-size: 14px; word-break: break-word">{{ sel.id }}</strong>
+              <span style="font-size: 12px; color: #9DA5B4">{{ sel.typeLabel }}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button class="b-btn b-chip" onClick="{{ setStart }}" aria-pressed="{{ sel.isStart }}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; font-size: 12px">{{ t.setStart }}</button>
+            <button class="b-btn b-chip" onClick="{{ setTarget }}" aria-pressed="{{ sel.isTarget }}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; font-size: 12px">{{ t.setTarget }}</button>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9CED6">{{ sel.desc }}</p>
+          <dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid #2A2E35">
+            <sc-for list="{{ sel.props }}" as="p" hint-placeholder-count="4">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #23272D; font-size: 13px"><dt style="color: #9DA5B4; flex: none">{{ p.k }}</dt><dd style="margin: 0; text-align: right; font-family: 'Roboto Mono', 'Noto Sans JP', monospace; color: #E6E6E6">{{ p.v }}</dd></div>
+            </sc-for>
+          </dl>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <p style="margin: 0 0 2px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9DA5B4">{{ t.rels }}</p>
+            <sc-for list="{{ sel.rels }}" as="r" hint-placeholder-count="3"><button class="b-btn b-row" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px"><span>{{ r.label }}</span><span style="font-family: 'Roboto Mono', monospace; color: #FF9F1C">{{ r.n }}</span></button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isDb }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9DA5B4">{{ t.dbTitle }}</p>
+          <dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid #2A2E35">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="7">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #23272D; font-size: 13px"><dt style="color: #9DA5B4">{{ s.k }}</dt><dd style="margin: 0; font-family: 'Roboto Mono', monospace; color: #E6E6E6">{{ s.v }}</dd></div>
+            </sc-for>
+          </dl>
+          <button class="b-btn b-chip" onClick="{{ refresh }}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; border-radius: 4px; font-size: 12px">{{ t.refresh }}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isAna }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9DA5B4">{{ t.anaTitle }}</p>
+          <sc-for list="{{ queries }}" as="q" hint-placeholder-count="6"><button class="b-btn b-row" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="min-height: 40px; padding: 8px 12px; border-radius: 4px; font-size: 13px; line-height: 1.35">{{ q.label }}</button></sc-for>
+        </div>
+      </sc-if>
+    </aside>
+    <div style="flex: 999 1 560px; min-width: 0; height: 100%; overflow: auto; background-color: #111315; background-image: radial-gradient(#22262C 1px, transparent 1px); background-size: 24px 24px">
+      <div ref="{{ setGraph }}" style="position: relative; width: 920px; height: 770px">
+        <sc-for list="{{ edges }}" as="e" hint-placeholder-count="17">
+          <div class="b-wire" aria-hidden="true" style="opacity: {{ e.op }}">
+            <div class="b-edge" style="position: absolute; left: {{ e.x }}px; top: {{ e.y }}px; width: {{ e.len }}px; height: {{ e.h }}px; background: {{ e.color }}; transform-origin: 0 50%; transform: translateY(-50%) rotate({{ e.deg }}deg)"></div>
+            <div style="position: absolute; left: {{ e.ax }}px; top: {{ e.ay }}px; width: 0; height: 0; border-left: 10px solid {{ e.color }}; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transform-origin: 100% 50%; transform: translate(-100%, -50%) rotate({{ e.deg }}deg)"></div>
+            <span style="position: absolute; left: {{ e.mx }}px; top: {{ e.my }}px; transform: translate(-50%, -50%); padding: 2px 6px; border-radius: 3px; background: #111315; font-family: 'Roboto Mono', monospace; font-size: 11px; color: {{ e.labelColor }}; white-space: nowrap">{{ e.label }}</span>
+          </div>
+        </sc-for>
+        <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="14">
+          <button class="b-node" onClick="{{ n.pick }}" onPointerDown="{{ n.grab }}" onPointerMove="{{ n.move }}" onPointerUp="{{ n.drop }}" aria-pressed="{{ n.on }}" aria-label="{{ n.id }}" style="position: absolute; left: {{ n.left }}px; top: {{ n.top }}px; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #E6E6E6; opacity: {{ n.op }}">
+            <span class="b-dot {{ n.pulse }}" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: {{ n.color }}; box-shadow: {{ n.ring }}"><sc-if value="{{ n.isUser }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ n.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></sc-if><sc-if value="{{ n.isGroup }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{ n.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.9-3.4 3.4-5.5 6.5-5.5s5.6 2.1 6.5 5.5M16 4.4a3.5 3.5 0 0 1 0 6.2M18 14.9c1.8.8 3 2.5 3.5 5.1"></path></svg></sc-if><sc-if value="{{ n.isComputer }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ n.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"></path></svg></sc-if><sc-if value="{{ n.isHv }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{ n.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l4 5-10 12L2 9zM2 9h20M9.5 4L8 9l4 12 4-12-1.5-5"></path></svg></sc-if></span>
+            <span style="max-width: 150px; padding: 2px 6px; box-sizing: border-box; border-radius: 3px; background: rgba(17,19,21,0.85); font-family: 'Roboto Mono', 'Noto Sans JP', monospace; font-size: 12px; line-height: 1.3; text-align: center; color: {{ n.labelColor }}">{{ n.short }}</span>
+          </button>
+        </sc-for>
+        <div style="position: absolute; right: 20px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: rgba(22,25,29,0.92); border: 1px solid #2A2E35; border-radius: 6px; font-size: 12px; color: #C9CED6">
+          <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{ l.c }}; box-shadow: {{ l.ring }}"></i>{{ l.t }}</span></sc-for>
+        </div>
+        <div aria-live="polite" style="position: absolute; left: 16px; right: 196px; bottom: 14px; padding: 10px 14px; border: 1px solid #3A2F1E; border-radius: 6px; background: rgba(30,26,20,0.94); font-size: 13px; line-height: 1.5; color: #F2D9B0; white-space: pre-line; overflow-wrap: anywhere">{{ status }}</div>
+        <div style="position: absolute; right: 20px; top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #9DA5B4">
+          <span>{{ t.hint }}</span>
+          <button class="b-btn b-chip" onClick="{{ reset }}" style="min-height: 30px; padding: 0 10px; border-radius: 4px; font-size: 12px">{{ t.reset }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+// A coherent BloodHound graph: real node kinds (User, Group, Computer) and real edges, each in its true direction.
+const T = {
+  fr: { home: 'Retour au bureau', langGroup: 'Langue', start: 'Départ', target: 'Cible', swap: 'Inverser le départ et la cible', hint: 'Glisse les nœuds · clique pour les détails', reset: 'Réinitialiser',
+    tabs: ['Database', 'Node Info', 'Analysis'], setStart: 'Définir comme départ', setTarget: 'Définir comme cible', rels: 'Relations',
+    rel: { memberOf: 'Membre de', members: 'Membres', adminTo: 'Droits d’admin local', admins: 'Admins locaux', outCtl: 'Contrôle sortant', inCtl: 'Contrôle entrant' },
+    dbTitle: 'Statistiques de la base', stats: ['Utilisateurs', 'Groupes', 'Ordinateurs', 'Domaines', 'Sessions', 'ACL', 'Relations'], refresh: 'Rafraîchir les statistiques', refreshed: 'Statistiques rafraîchies.',
+    anaTitle: 'Requêtes prédéfinies', q: { paths: 'Chemins les plus courts vers votre équipe', certs: 'Certifications et diplômes', exp: 'Expériences professionnelles', skills: 'Compétences et langues', machines: 'Machines contrôlées par ALLAN', kerb: 'Comptes kerberoastables' },
+    kerb: 'Aucun résultat : aucun compte n’a de SPN, donc rien à kerberoaster ici.', result: (l) => 'Résultat : ' + l + '.', relRes: (r, l) => r + ' : ' + l + '.', sep: ', ',
+    idle: 'Lance « Pathfinding » pour trouver les chemins les plus courts entre le départ et la cible.', busy: 'Recherche des chemins les plus courts…',
+    none: (a, b) => 'Aucun chemin trouvé de ' + a + ' vers ' + b + '.', same: 'Le départ et la cible sont le même nœud.',
+    found: (n, h) => (n === 1 ? '1 chemin le plus court trouvé (' + h + (h === 1 ? ' saut)' : ' sauts)') : n + ' chemins les plus courts trouvés (' + h + (h === 1 ? ' saut chacun)' : ' sauts chacun)')) + ' :',
+    kinds: { user: 'Utilisateur', group: 'Groupe', computer: 'Ordinateur' }, hv: 'haute valeur',
+    cats: { edu: 'diplôme', cert: 'certification', exp: 'expérience', skill: 'compétence', lang: 'langue', proj: 'projet' },
+    legend: ['Utilisateur', 'Groupe', 'Ordinateur', 'Cible de haute valeur'] },
+  en: { home: 'Back to the desktop', langGroup: 'Language', start: 'Start', target: 'Target', swap: 'Swap start and target', hint: 'Drag nodes · click for details', reset: 'Reset',
+    tabs: ['Database', 'Node Info', 'Analysis'], setStart: 'Set as start', setTarget: 'Set as target', rels: 'Relationships',
+    rel: { memberOf: 'Member of', members: 'Members', adminTo: 'Local admin rights', admins: 'Local admins', outCtl: 'Outbound control', inCtl: 'Inbound control' },
+    dbTitle: 'Database statistics', stats: ['Users', 'Groups', 'Computers', 'Domains', 'Sessions', 'ACLs', 'Relationships'], refresh: 'Refresh statistics', refreshed: 'Statistics refreshed.',
+    anaTitle: 'Pre-built queries', q: { paths: 'Shortest paths to your team', certs: 'Certifications and degrees', exp: 'Work experience', skills: 'Skills and languages', machines: 'Machines controlled by ALLAN', kerb: 'Kerberoastable accounts' },
+    kerb: 'No results: no account has an SPN, so there is nothing to kerberoast here.', result: (l) => 'Result: ' + l + '.', relRes: (r, l) => r + ': ' + l + '.', sep: ', ',
+    idle: 'Run “Pathfinding” to find the shortest paths between the start and the target.', busy: 'Searching for the shortest paths…',
+    none: (a, b) => 'No path found from ' + a + ' to ' + b + '.', same: 'Start and target are the same node.',
+    found: (n, h) => (n === 1 ? '1 shortest path found (' + h + (h === 1 ? ' hop)' : ' hops)') : n + ' shortest paths found (' + h + (h === 1 ? ' hop each)' : ' hops each)')) + ':',
+    kinds: { user: 'User', group: 'Group', computer: 'Computer' }, hv: 'high value',
+    cats: { edu: 'degree', cert: 'certification', exp: 'experience', skill: 'skill', lang: 'language', proj: 'project' },
+    legend: ['User', 'Group', 'Computer', 'High value target'] },
+  ja: { home: 'デスクトップに戻る', langGroup: '言語', start: '開始', target: '目標', swap: '開始と目標を入れ替え', hint: 'ノードをドラッグ · クリックで詳細', reset: 'リセット',
+    tabs: ['Database', 'Node Info', 'Analysis'], setStart: '開始に設定', setTarget: '目標に設定', rels: 'リレーション',
+    rel: { memberOf: '所属グループ', members: 'メンバー', adminTo: 'ローカル管理者権限', admins: 'ローカル管理者', outCtl: '発信側の制御権', inCtl: '受信側の制御権' },
+    dbTitle: 'データベース統計', stats: ['ユーザー', 'グループ', 'コンピューター', 'ドメイン', 'セッション', 'ACL', 'リレーション'], refresh: '統計を更新', refreshed: '統計を更新しました。',
+    anaTitle: '定義済みクエリ', q: { paths: '御社のチームへの最短経路', certs: '資格と学位', exp: '職歴', skills: 'スキルと言語', machines: 'ALLANが管理するマシン', kerb: 'Kerberoast可能なアカウント' },
+    kerb: '結果なし：SPNを持つアカウントがないため、Kerberoastの対象はありません。', result: (l) => '結果：' + l + '。', relRes: (r, l) => r + '：' + l + '。', sep: '、',
+    idle: '「Pathfinding」で、開始から目標までの最短経路を探しましょう。', busy: '最短経路を検索中…',
+    none: (a, b) => a + ' から ' + b + ' への経路は見つかりませんでした。', same: '開始と目標が同じノードです。',
+    found: (n, h) => '最短経路が' + n + '本見つかりました（' + (n === 1 ? '' : '各') + h + 'ホップ）：',
+    kinds: { user: 'ユーザー', group: 'グループ', computer: 'コンピューター' }, hv: '高価値',
+    cats: { edu: '学位', cert: '資格', exp: '職歴', skill: 'スキル', lang: '言語', proj: 'プロジェクト' },
+    legend: ['ユーザー', 'グループ', 'コンピューター', '高価値ターゲット'] }
+};
+const K = { fullname: { fr: 'Nom complet', en: 'Full name', ja: '氏名' }, langs: { fr: 'Langues', en: 'Languages', ja: '言語' }, obtained: { fr: 'Obtenu', en: 'Earned', ja: '取得' }, option: { fr: 'Option', en: 'Track', ja: '専攻' }, period: { fr: 'Période', en: 'Period', ja: '時期' }, duration: { fr: 'Durée', en: 'Duration', ja: '期間' }, content: { fr: 'Contenu', en: 'Content', ja: '内容' }, tool: { fr: 'Outil créé', en: 'Tool built', ja: '開発ツール' }, level: { fr: 'Niveau', en: 'Level', ja: 'レベル' }, pace: { fr: 'Rythme', en: 'Pace', ja: 'ペース' }, tools: { fr: 'Outils', en: 'Tools', ja: 'ツール' }, source: { fr: 'Acquis via', en: 'Gained through', ja: '習得元' }, context: { fr: 'Contexte', en: 'Context', ja: '案件' }, platform: { fr: 'Plateforme', en: 'Platform', ja: 'プラットフォーム' }, status: { fr: 'Statut', en: 'Status', ja: '状態' } };
+// BloodHound colours: User green, Group yellow, Computer red.
+const KIND = { user: ['#3FB950', '#0B1F10'], group: ['#E3B341', '#2A1F05'], computer: ['#F47067', '#2A0B08'] };
+const NODES = [
+  { k: 'allan', kind: 'user', x: 35, y: 284, id: 'ALLAN@CHAPUIS.FR', short: 'ALLAN',
+    d: { fr: 'Pentester certifié OSCP et ancien administrateur systèmes et réseaux, à l’aise en offensif comme en défensif. Ouvert à la mobilité, en France comme à l’international.', en: 'OSCP-certified pentester and former systems and network administrator, comfortable on offense and defense alike. Open to roles in France, Japan and worldwide.', ja: 'OSCPを取得したペンテスター。元システム・ネットワーク管理者で、攻撃と防御の両方に対応できます。日本での勤務を希望しています。' },
+    p: [['fullname', 'Allan Chapuis'], ['langs', { fr: 'français, anglais (B1), japonais (N4)', en: 'French, English (intermediate), Japanese (N4)', ja: 'フランス語、英語（日常会話）、日本語（N4）' }], ['Enabled', 'True'], ['AdminCount', { fr: '0 (pour l’instant)', en: '0 (for now)', ja: '0（今のところ）' }]] },
+  { k: 'oscp', kind: 'group', cat: 'cert', x: 265, y: 230, id: 'OSCP@OFFSEC.COM', short: 'OSCP',
+    d: { fr: 'Offensive Security Certified Professional : 280 heures de formation chez Ambient IT, puis un examen de 24 heures sur de vraies machines et 24 heures de plus pour rédiger le rapport.', en: 'Offensive Security Certified Professional: 280 hours of training at Ambient IT, then a 24-hour exam on real machines and 24 more hours to write the report.', ja: 'Offensive Security Certified Professional。Ambient ITで280時間の研修を受け、実機を相手にした24時間の試験と、さらに24時間の報告書作成を経て取得。' },
+    p: [['obtained', '2023'], ['content', { fr: 'AD · élévation de privilèges · web', en: 'AD · privilege escalation · web', ja: 'AD・権限昇格・Web' }]] },
+  { k: 'bts', kind: 'group', cat: 'edu', x: 265, y: 14, id: 'BTS SIO@EDUCATION.GOUV.FR', short: 'BTS SIO',
+    d: { fr: 'BTS SIO option SLAM au lycée Ella Fitzgerald : développement d’applications, bases de données et administration de serveurs.', en: 'BTS SIO, the French two-year IT degree, software development track, at Lycée Ella Fitzgerald: application development, databases and server administration.', ja: 'Ella Fitzgerald高校のBTS SIO（開発専攻）。フランスの2年制IT国家資格で、アプリ開発、データベース、サーバー管理を学びました。' },
+    p: [['obtained', '2021'], ['option', 'SLAM']] },
+  { k: 'consort', kind: 'group', cat: 'exp', x: 265, y: 446, id: 'CONSORT GROUP@EDF.FR', short: 'CONSORT / EDF',
+    d: { fr: 'Expert cybersécurité chez Consort Group pour EDF : analyse des logiciels avant leur installation, tests dynamiques d’applis web, analyses de risques ISO 27005.', en: 'Cybersecurity expert at Consort Group for EDF: software analysis before deployment, dynamic web app testing, ISO 27005 risk analysis.', ja: 'Consort GroupでEDF案件を担当したサイバーセキュリティエキスパート。導入前のソフトウェア解析、Webアプリの動的テスト、ISO 27005のリスク分析。' },
+    p: [['period', { fr: 'juil. 2025 à avr. 2026', en: 'Jul 2025 to Apr 2026', ja: '2025年7月〜2026年4月' }], ['tool', 'AnalyseStatique (Python)']] },
+  { k: 'freelance', kind: 'group', cat: 'exp', x: 265, y: 338, id: 'FREELANCE@CHAPUIS.FR', short: 'FREELANCE',
+    d: { fr: 'Consultant cybersécurité indépendant : pentest de la boutique en ligne d’un grand groupe du sport, ateliers cyber pour des étudiants en BTS.', en: 'Freelance cybersecurity consultant: pentest of a large sports group’s online store, security workshops for IT students.', ja: 'フリーランスのセキュリティコンサルタント。大手スポーツ企業のECサイトのペンテストや、BTSの学生向けセキュリティ講座を担当。' },
+    p: [['period', { fr: 'janv. 2024 à juil. 2025', en: 'Jan 2024 to Jul 2025', ja: '2024年1月〜2025年7月' }], ['duration', { fr: '1 an et demi', en: '18 months', ja: '1年半' }]] },
+  { k: 'agglo', kind: 'group', cat: 'exp', x: 265, y: 122, id: 'SERVICE INFORMATIQUE@VIENNE-CONDRIEU.AGGLO', short: { fr: 'AGGLO VIENNE CONDRIEU', en: 'VIENNE CONDRIEU', ja: 'VIENNE CONDRIEU' },
+    d: { fr: 'Administrateur systèmes et réseaux : informatique du siège de l’agglo et des communes adhérentes, support, Active Directory, Linux, pare-feux et téléphonie IP avec 3CX.', en: 'Systems and network administrator at a local authority: IT for its head office and member towns, support, Active Directory, Linux, firewalls and IP telephony with 3CX.', ja: 'ヴィエンヌ・コンドリュー都市圏共同体のシステム・ネットワーク管理者。本部と加盟自治体のIT、サポート、Active Directory、Linux、ファイアウォール、3CXによるIP電話。' },
+    p: [['period', { fr: 'oct. 2021 à oct. 2022', en: 'Oct 2021 to Oct 2022', ja: '2021年10月〜2022年10月' }], ['duration', { fr: '1 an', en: '1 year', ja: '1年' }]] },
+  { k: 'pentest', kind: 'group', cat: 'skill', x: 515, y: 334, id: { fr: 'PENTEST WEB@CHAPUIS.FR', en: 'WEB PENTEST@CHAPUIS.FR', ja: 'WEBペンテスト@CHAPUIS.FR' }, short: { fr: 'PENTEST WEB', en: 'WEB PENTEST', ja: 'WEBペンテスト' },
+    d: { fr: 'Burp Suite, OWASP Top 10, tests manuels sur des applis réelles, du préaudit jusqu’au rapport.', en: 'Burp Suite, OWASP Top 10, manual testing on real apps, from pre-audit to report.', ja: 'Burp Suite、OWASP Top 10、実際のアプリでの手動テスト。事前調査から報告書まで担当。' },
+    p: [['tools', 'Burp Suite · Nmap · SQLmap'], ['source', 'OSCP · freelance']] },
+  { k: 'sast', kind: 'group', cat: 'skill', x: 515, y: 454, id: 'SAST-DAST@CHAPUIS.FR', short: 'SAST / DAST',
+    d: { fr: 'Analyse statique de logiciels (PE, MSI, ZIP), tests dynamiques d’applis web, analyses de risques ISO 27005.', en: 'Static analysis of software (PE, MSI, ZIP), dynamic web app testing, ISO 27005 risk analysis.', ja: 'ソフトウェアの静的解析（PE・MSI・ZIP）、Webアプリの動的テスト、ISO 27005のリスク分析。' },
+    p: [['tools', 'YARA · Detect It Easy · Burp'], ['context', 'Consort / EDF']] },
+  { k: 'adminsys', kind: 'group', cat: 'skill', x: 515, y: 94, id: { fr: 'ADMIN SYSTÈMES ET RÉSEAUX@CHAPUIS.FR', en: 'SYSTEMS AND NETWORK ADMIN@CHAPUIS.FR', ja: 'システム・ネットワーク管理@CHAPUIS.FR' }, short: { fr: 'ADMIN SYS & RÉSEAU', en: 'SYSADMIN & NETWORK', ja: 'システム・ネットワーク管理' },
+    d: { fr: 'Windows Server, Active Directory, GPO, Linux, VMware, Proxmox, sauvegardes, GLPI, pare-feux pfSense et Stormshield, Cisco, téléphonie IP.', en: 'Windows Server, Active Directory, GPO, Linux, VMware, Proxmox, backups, GLPI, pfSense and Stormshield firewalls, Cisco, IP telephony.', ja: 'Windows Server、Active Directory、GPO、Linux、VMware、Proxmox、バックアップ、GLPI、pfSense・Stormshieldのファイアウォール、Cisco、IP電話。' },
+    p: [['level', { fr: 'pro', en: 'professional', ja: '実務' }], ['source', { fr: 'agglo de Vienne Condrieu', en: 'Vienne Condrieu', ja: 'ヴィエンヌ・コンドリュー' }]] },
+  { k: 'ad', kind: 'group', cat: 'skill', x: 515, y: 214, id: 'ACTIVE DIRECTORY@CHAPUIS.FR', short: 'ACTIVE DIRECTORY',
+    d: { fr: 'Côté admin : comptes, groupes et GPO. Côté attaque : énumération avec BloodHound, Kerberos, mouvements latéraux.', en: 'As an admin: accounts, groups and GPOs. As an attacker: BloodHound enumeration, Kerberos, lateral movement.', ja: '管理側ではアカウント、グループ、GPO。攻撃側ではBloodHoundによる列挙、Kerberos、横展開。' },
+    p: [['source', { fr: 'agglo · OSCP', en: 'Vienne Condrieu · OSCP', ja: '都市圏共同体・OSCP' }]] },
+  { k: 'japanese', kind: 'group', cat: 'lang', x: 265, y: 554, id: { fr: 'JAPONAIS N4@CHAPUIS.FR', en: 'JAPANESE N4@CHAPUIS.FR', ja: '日本語 N4@CHAPUIS.FR' }, short: { fr: 'JAPONAIS N4', en: 'JAPANESE N4', ja: '日本語 N4' },
+    d: { fr: 'Japonais appris en cours intensifs à l’école ELJ, puis pratiqué très régulièrement.', en: 'Japanese learned through intensive classes at the ELJ school, then practised very regularly.', ja: 'ELJの集中講座で学び、その後もとても定期的に勉強を続けています。' },
+    p: [['level', 'N4'], ['pace', { fr: 'pratique très régulière', en: 'very regular practice', ja: '定期的に学習中' }]] },
+  { k: 'capyweb', kind: 'computer', cat: 'proj', x: 35, y: 64, id: 'CAPYWEB.TRYHACKME.COM', short: 'CAPYWEB',
+    d: { fr: 'Room CTF conçue de A à Z et publiée sur TryHackMe : une machine vulnérable sur le thème des capybaras, avec sept flags.', en: 'CTF room built from scratch and published on TryHackMe: a capybara-themed vulnerable machine with seven flags.', ja: 'ゼロから作ってTryHackMeで公開したCTFルーム。カピバラがテーマの脆弱なマシンで、フラグは7つ。' },
+    p: [['platform', 'TryHackMe'], ['Flags', '7']] },
+  { k: 'wifilab', kind: 'computer', cat: 'proj', x: 35, y: 504, id: 'WIFI-LAB.CHAPUIS.FR', short: 'WIFI-LAB',
+    d: { fr: 'Raspberry Pi sous Kali Linux équipé d’une antenne Wi-Fi, pour pratiquer l’audit Wi-Fi en lab, sur son propre matériel.', en: 'Raspberry Pi running Kali Linux with a Wi-Fi antenna, to practise Wi-Fi auditing in a lab, on his own hardware.', ja: 'Wi-Fiアンテナを付けたKali Linux搭載のRaspberry Pi。自分の機材を使ったラボでWi-Fi監査を練習しています。' },
+    p: [['OS', 'Kali Linux'], ['tools', 'hcxdumptool · aircrack-ng']] },
+  { k: 'team', kind: 'group', hv: true, x: 745, y: 264, id: { fr: 'VOTRE ÉQUIPE@ENTREPRISE.FR', en: 'YOUR TEAM@COMPANY.COM', ja: '御社のチーム@COMPANY.JP' }, short: { fr: 'VOTRE ÉQUIPE', en: 'YOUR TEAM', ja: '御社のチーム' },
+    d: { fr: 'Objectif : rejoindre votre équipe, en cybersécurité ou en administration systèmes et réseaux. Chemin en cours d’exploitation.', en: 'Goal: join your team, in cybersecurity or in systems and network administration. Path being exploited.', ja: '目標：サイバーセキュリティ、またはシステム・ネットワーク管理の分野で、御社のチームに加わること。経路を攻略中です。' },
+    p: [['High Value', 'True'], ['status', { fr: 'en attente de votre réponse', en: 'awaiting your reply', ja: 'ご連絡をお待ちしています' }]] }
+];
+// [source, target, edge]: MemberOf goes to a group, AdminTo to a computer, Owns and GenericAll are ACL edges, AddSelf lets the members of a group add themselves to another group.
+const EDGES = [
+  ['allan', 'oscp', 'MemberOf'], ['allan', 'freelance', 'MemberOf'], ['allan', 'consort', 'MemberOf'], ['allan', 'agglo', 'MemberOf'], ['allan', 'bts', 'MemberOf'], ['allan', 'japanese', 'MemberOf'],
+  ['allan', 'capyweb', 'Owns'], ['allan', 'wifilab', 'AdminTo'],
+  ['oscp', 'pentest', 'GenericAll'], ['oscp', 'ad', 'GenericAll'], ['freelance', 'pentest', 'MemberOf'], ['consort', 'sast', 'MemberOf'], ['agglo', 'adminsys', 'MemberOf'], ['agglo', 'ad', 'MemberOf'],
+  ['pentest', 'team', 'AddSelf'], ['sast', 'team', 'AddSelf'], ['adminsys', 'team', 'AddSelf']
+];
+const ACL = ['GenericAll', 'GenericWrite', 'WriteDacl', 'WriteOwner', 'Owns', 'AddMember', 'AddSelf', 'ForceChangePassword', 'AllExtendedRights'];
+const NODE = NODES.reduce((o, n) => { o[n.k] = n; return o; }, {});
+const val = (v, L) => (typeof v === 'string' ? v : v[L]);
+const domOf = (n) => { const id = val(n.id, 'fr'); return n.kind === 'computer' ? id.slice(id.indexOf('.') + 1) : id.slice(id.indexOf('@') + 1); };
+const STATS = [NODES.filter((n) => n.kind === 'user').length, NODES.filter((n) => n.kind === 'group').length, NODES.filter((n) => n.kind === 'computer').length, NODES.map(domOf).filter((d, i, a) => a.indexOf(d) === i).length, EDGES.filter((e) => e[2] === 'HasSession').length, EDGES.filter((e) => ACL.indexOf(e[2]) >= 0).length, EDGES.length];
+const initPos = () => NODES.reduce((o, n) => { o[n.k] = { x: n.x, y: n.y }; return o; }, {});
+// all shortest paths from src to dst, following edge directions (breadth-first search)
+const shortest = (src, dst) => {
+  if (src === dst) return { same: true };
+  const dist = {}, preds = {}, q = [src]; dist[src] = 0;
+  while (q.length) {
+    const u = q.shift();
+    EDGES.forEach((e, i) => {
+      if (e[0] !== u) return;
+      const v = e[1];
+      if (dist[v] === undefined) { dist[v] = dist[u] + 1; preds[v] = [i]; q.push(v); } else if (dist[v] === dist[u] + 1) preds[v].push(i);
+    });
+  }
+  if (dist[dst] === undefined) return { none: true, src: src, dst: dst };
+  const paths = [];
+  const walk = (v, acc) => { if (v === src) { paths.push(acc); return; } preds[v].forEach((i) => walk(EDGES[i][0], [i].concat(acc))); };
+  walk(dst, []);
+  paths.sort((a, b) => { for (let j = 0; j < a.length; j++) if (a[j] !== b[j]) return a[j] - b[j]; return 0; });
+  const nd = {}, ed = {}; nd[src] = 0;
+  paths.forEach((p) => p.forEach((i, j) => { ed[i] = j; nd[EDGES[i][1]] = j + 1; }));
+  return { src: src, dst: dst, hops: dist[dst], nodes: paths.map((p) => [src].concat(p.map((i) => EDGES[i][1]))), nd: nd, ed: ed };
+};
+const reach = (from, dir) => { const seen = {}; const st = [from]; seen[from] = 1; while (st.length) { const u = st.pop(); EDGES.forEach((e) => { const a = dir > 0 ? e[0] : e[1], b = dir > 0 ? e[1] : e[0]; if (a === u && !seen[b]) { seen[b] = 1; st.push(b); } }); } return seen; };
+const fromAllan = (ks, types) => ({ nodes: ['allan'].concat(ks), edges: EDGES.map((e, i) => (e[0] === 'allan' && ks.indexOf(e[1]) >= 0 && (!types || types.indexOf(e[2]) >= 0) ? i : -1)).filter((i) => i >= 0), res: ks });
+const QUERIES = {
+  certs: () => fromAllan(NODES.filter((n) => n.cat === 'cert' || n.cat === 'edu').map((n) => n.k)),
+  exp: () => fromAllan(NODES.filter((n) => n.cat === 'exp').map((n) => n.k)),
+  machines: () => fromAllan(EDGES.filter((e) => e[0] === 'allan' && (e[2] === 'AdminTo' || e[2] === 'Owns') && NODE[e[1]].kind === 'computer').map((e) => e[1]), ['AdminTo', 'Owns']),
+  skills: () => {
+    const res = NODES.filter((n) => n.cat === 'skill' || n.cat === 'lang').map((n) => n.k), fw = reach('allan', 1), on = {};
+    res.forEach((k) => { if (!fw[k]) return; const bw = reach(k, -1); Object.keys(bw).forEach((x) => { if (fw[x]) on[x] = 1; }); });
+    return { nodes: Object.keys(on), edges: EDGES.map((e, i) => (on[e[0]] && on[e[1]] ? i : -1)).filter((i) => i >= 0), res: res.filter((k) => fw[k]) };
+  },
+  kerb: () => ({ nodes: [], edges: [], res: [] })
+};
+const REL = {
+  memberOf: (k) => EDGES.map((e, i) => (e[0] === k && e[2] === 'MemberOf' ? [i, e[1]] : null)),
+  members: (k) => EDGES.map((e, i) => (e[1] === k && e[2] === 'MemberOf' ? [i, e[0]] : null)),
+  adminTo: (k) => EDGES.map((e, i) => (e[0] === k && e[2] === 'AdminTo' ? [i, e[1]] : null)),
+  admins: (k) => EDGES.map((e, i) => (e[1] === k && e[2] === 'AdminTo' ? [i, e[0]] : null)),
+  outCtl: (k) => EDGES.map((e, i) => (e[0] === k && ACL.indexOf(e[2]) >= 0 ? [i, e[1]] : null)),
+  inCtl: (k) => EDGES.map((e, i) => (e[1] === k && ACL.indexOf(e[2]) >= 0 ? [i, e[0]] : null))
+};
+const relOf = (k, r) => { const l = REL[r](k).filter((x) => x); return { edges: l.map((x) => x[0]), res: l.map((x) => x[1]) }; };
+class Component extends DCLogic {
+  state = { lang: 'fr', pos: initPos(), sel: 'allan', tab: 'info', start: 'allan', target: 'team', pf: null, step: 0, hl: null, q: null, refreshed: false };
+  componentWillUnmount() { clearInterval(this.t); }
+  findPath(src, dst, q) {
+    clearInterval(this.t);
+    const s = src || this.state.start, d = dst || this.state.target, r = shortest(s, d);
+    this.setState({ start: s, target: d, pf: r, step: 0, hl: null, q: q || null, refreshed: false });
+    if (r.nodes) this.t = setInterval(() => { const n = this.state.step + 1; this.setState({ step: n }); if (n >= r.hops) clearInterval(this.t); }, 450);
+  }
+  runQuery(id) {
+    if (id === 'paths') { this.findPath('allan', 'team', 'paths'); return; }
+    clearInterval(this.t);
+    const r = QUERIES[id]();
+    this.setState({ pf: null, step: 0, q: id, refreshed: false, hl: { kind: 'q', id: id, nodes: r.nodes, edges: r.edges, res: r.res } });
+  }
+  showRel(k, rel) {
+    clearInterval(this.t);
+    const r = relOf(k, rel);
+    this.setState({ pf: null, step: 0, q: null, refreshed: false, hl: { kind: 'rel', rel: rel, node: k, nodes: [k].concat(r.res), edges: r.edges, res: r.res } });
+  }
+  reset() { clearInterval(this.t); this.setState({ pos: initPos(), pf: null, step: 0, hl: null, q: null, refreshed: false }); }
+  scale() { const el = this.g; if (!el || !el.offsetWidth) return 1; return el.getBoundingClientRect().width / el.offsetWidth || 1; }
+  grab(k, e) { const p = this.state.pos[k]; this.drag = { k: k, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y, s: this.scale() }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} }
+  move(k, e) {
+    const d = this.drag; if (!d || d.k !== k) return;
+    const x = Math.round(Math.max(0, Math.min(770, d.ox + (e.clientX - d.sx) / d.s))), y = Math.round(Math.max(0, Math.min(580, d.oy + (e.clientY - d.sy) / d.s)));
+    this.setState((s) => ({ pos: Object.assign({}, s.pos, { [k]: { x: x, y: y } }) }));
+  }
+  renderVals() {
+    const st = this.state, L = st.lang, t = T[L], pos = st.pos;
+    const name = (k) => val(NODE[k].id, L), short = (k) => val(NODE[k].short, L);
+    // what the graph shows: the shortest paths being found, or the result of a query or a relationship
+    let inN = null, inE = null, hotN = {}, hotE = {};
+    if (st.pf && st.pf.nodes) {
+      inN = st.pf.nd; inE = st.pf.ed;
+      Object.keys(st.pf.nd).forEach((k) => { if (st.pf.nd[k] <= st.step) hotN[k] = 1; });
+      Object.keys(st.pf.ed).forEach((i) => { if (st.pf.ed[i] < st.step) hotE[i] = 1; });
+    } else if (st.hl) {
+      inN = {}; inE = {};
+      st.hl.nodes.forEach((k) => { inN[k] = 1; hotN[k] = 1; });
+      st.hl.edges.forEach((i) => { inE[i] = 1; hotE[i] = 1; });
+    }
+    const ctr = (k) => ({ x: pos[k].x + 75, y: pos[k].y + 26 });
+    const edges = EDGES.map((e, i) => {
+      const a = ctr(e[0]), b = ctr(e[1]), dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / len, uy = dy / len, hot = !!hotE[i];
+      const sx = a.x + ux * 30, sy = a.y + uy * 30, ex = b.x - ux * 31, ey = b.y - uy * 31;
+      return { x: Math.round(sx), y: Math.round(sy), len: Math.max(0, Math.round(len - 70)), deg: Math.atan2(dy, dx) * 180 / Math.PI, ax: Math.round(ex), ay: Math.round(ey), h: hot ? 4 : 2, color: hot ? '#FF9F1C' : '#4A515C', label: e[2], labelColor: hot ? '#FF9F1C' : '#9DA5B4', mx: Math.round((sx + ex) / 2), my: Math.round((sy + ey) / 2), op: inE && inE[i] === undefined ? 0.18 : 1 };
+    });
+    const nodes = NODES.map((n) => {
+      const on = st.sel === n.k, hot = !!hotN[n.k], ky = KIND[n.kind];
+      return { id: name(n.k), short: short(n.k), isUser: n.kind === 'user', isGroup: n.kind === 'group' && !n.hv, isComputer: n.kind === 'computer', isHv: !!n.hv, left: pos[n.k].x, top: pos[n.k].y, color: ky[0], ink: ky[1], on: on,
+        ring: on ? (hot ? '0 0 0 4px #111315, 0 0 0 6px #FFFFFF, 0 0 0 9px #FF9F1C' : '0 0 0 4px #111315, 0 0 0 6px #FFFFFF') : (hot ? '0 0 0 4px #111315, 0 0 0 6px #FF9F1C' : 'none'),
+        pulse: n.hv && !on && !hot ? 'b-pulse' : '', labelColor: hot ? '#FF9F1C' : '#E6E6E6', op: inN && inN[n.k] === undefined ? 0.3 : 1,
+        pick: () => this.setState({ sel: n.k, tab: 'info' }), grab: (e) => this.grab(n.k, e), move: (e) => this.move(n.k, e), drop: () => { this.drag = null; } };
+    });
+    const s = NODE[st.sel] || NODES[0];
+    const rels = ['memberOf', 'members', 'adminTo', 'admins', 'outCtl', 'inCtl'].map((r) => ({ r: r, n: relOf(s.k, r).res.length })).filter((x) => x.n > 0).map((x) => ({ label: t.rel[x.r], n: String(x.n), on: !!(st.hl && st.hl.kind === 'rel' && st.hl.node === s.k && st.hl.rel === x.r), pick: () => this.showRel(s.k, x.r) }));
+    let status = t.idle;
+    if (st.pf) {
+      if (st.pf.same) status = t.same;
+      else if (st.pf.none) status = t.none(name(st.pf.src), name(st.pf.dst));
+      else if (st.step < st.pf.hops) status = t.busy;
+      else status = t.found(st.pf.nodes.length, st.pf.hops) + '\n' + st.pf.nodes.map((p) => p.map(short).join(' → ')).join('\n');
+    } else if (st.hl) {
+      const list = st.hl.res.map(short).join(t.sep);
+      if (st.hl.kind === 'q') status = st.hl.id === 'kerb' ? t.kerb : t.result(list);
+      else status = t.relRes(t.rel[st.hl.rel], list);
+    } else if (st.refreshed && st.tab === 'db') status = t.refreshed;
+    return {
+      lang: L, t: t, startId: name(st.start), targetId: name(st.target), edges: edges, nodes: nodes, status: status,
+      isInfo: st.tab === 'info', isDb: st.tab === 'db', isAna: st.tab === 'ana',
+      tabs: [['db', 0], ['info', 1], ['ana', 2]].map((p) => ({ label: t.tabs[p[1]], on: st.tab === p[0], pick: () => this.setState({ tab: p[0] }) })),
+      sel: { id: name(s.k), typeLabel: t.kinds[s.kind] + (s.hv ? ' · ' + t.hv : (s.cat ? ' · ' + t.cats[s.cat] : '')), color: KIND[s.kind][0], desc: s.d[L], isStart: st.start === s.k, isTarget: st.target === s.k, rels: rels,
+        props: s.p.map((p) => ({ k: K[p[0]] ? K[p[0]][L] : p[0], v: val(p[1], L) })) },
+      setStart: () => this.setState({ start: s.k, pf: null, step: 0 }),
+      setTarget: () => this.setState({ target: s.k, pf: null, step: 0 }),
+      swap: () => { clearInterval(this.t); this.setState({ start: st.target, target: st.start, pf: null, step: 0 }); },
+      stats: STATS.map((v, i) => ({ k: t.stats[i], v: String(v) })),
+      refresh: () => { clearInterval(this.t); this.setState({ refreshed: true, pf: null, step: 0, hl: null, q: null }); },
+      queries: ['paths', 'certs', 'exp', 'skills', 'machines', 'kerb'].map((id) => ({ label: t.q[id], on: st.q === id, pick: () => this.runQuery(id) })),
+      legend: [[KIND.user[0], 'none'], [KIND.group[0], 'none'], [KIND.computer[0], 'none'], [KIND.group[0], '0 0 0 2px #111315, 0 0 0 3px #FF9F1C']].map((c, i) => ({ c: c[0], ring: c[1], t: t.legend[i] })),
+      langs: [['fr', 'FR'], ['en', 'EN'], ['ja', '日本語']].map((p) => ({ label: p[1], on: L === p[0], bg: L === p[0] ? '#FF9F1C' : '#23272D', fg: L === p[0] ? '#1A1206' : '#C9CED6', pick: () => this.setState({ lang: p[0] }) })),
+      findPath: () => this.findPath(),
+      reset: () => this.reset(),
+      setGraph: (el) => { this.g = el; }
+    };
+  }
+}
+</script>
+</body>
+</html>

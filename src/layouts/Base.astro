@@ -1,0 +1,55 @@
+---
+/* Page shell: <head> (SEO, languages, icons) and the body that holds one board. */
+import { IS_COM, SITE, LANGS, DEFAULT_LANG, basePath, urlFor, meta, SAME_AS } from '../lib/site.js';
+import '../styles/site.css';
+
+const { lang, page = '', noindex = false, bg = '#111316', jsonld = false } = Astro.props;
+const all = meta(page === '' ? '' : page);
+const { title, description } = all[lang];
+const path = page ? page.replace(/\/?$/, '/') : '';
+const canonical = urlFor(lang, page === '404' ? '' : path);
+const titles = Object.fromEntries(Object.entries(all).map(([l, m]) => [l, m.title]));
+const ogLocale = { fr: 'fr_FR', en: 'en_US', ja: 'ja_JP' }[lang];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Allan Chapuis',
+  url: SITE + basePath(lang),
+  image: SITE + '/img/allan-portrait.webp',
+  sameAs: SAME_AS,
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {IS_COM && !noindex && page !== '404' && LANGS.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l, path)} />)}
+    {IS_COM && !noindex && page !== '404' && <link rel="alternate" hreflang="x-default" href={urlFor(DEFAULT_LANG, path)} />}
+    <meta name="theme-color" content={bg} />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Allan Chapuis" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={SITE + '/img/og.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <script is:inline define:vars={{ titles }}>window.__AC_TITLES = titles;</script>
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body style={`background-color:${bg}`}>
+    <slot />
+  </body>
+</html>

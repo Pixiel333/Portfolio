@@ -1,0 +1,7 @@
+/* Hand-written: CapyOS windows are placed for a 1280 px screen, so tablets and
+   small laptops get the stacked layout that the mockup gives to phones. */
+@media (max-width: 1180px) {
+  .d-root { height: auto; min-height: 100vh; }
+  .d-win, .d-term { position: relative !important; left: auto !important; top: auto !important; width: auto !important; margin: 12px; }
+  .dock, .dicons, .d-toast { display: none !important; }
+}

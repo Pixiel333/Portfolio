@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>04 · Wireshark (capture)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B57D0}a:hover{color:#083C91}
+.w-row{font:inherit;cursor:pointer;border:0;width:100%;text-align:left}
+.w-row:focus-visible,.w-chip:focus-visible,.w-tg:focus-visible,.w-in:focus-visible,.w-lg:focus-visible{outline:2px solid #0B57D0;outline-offset:-2px}
+.w-chip{font:inherit;cursor:pointer}.w-chip:hover{background:#E3E7ED !important}
+.w-tg{font:inherit;cursor:pointer;background:transparent;border:0;text-align:left;color:inherit}
+.w-tg:hover{background:#EEF1F5 !important}
+.w-cell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-ic{width:34px;height:34px;display:grid;place-items:center;border-radius:4px}.w-ic:hover{background:#E3E7ED}
+.w-lg{font:inherit;cursor:pointer;border:1px solid #C8CDD4}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="height: max(900px, 100vh); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #1F2328; font-family: 'Noto Sans', 'Noto Sans JP', system-ui, sans-serif; font-size: 13px">
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; background: #E9EBEF; border-bottom: 1px solid #D5D8DD; font-size: 13px; color: #3D444D">
+    <a href="Desktop.dc.html" style="position: absolute; left: 8px; top: 4px; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 4px; background: #FFFFFF; border: 1px solid #C8CDD4; color: #1F2328; text-decoration: none; font-size: 12px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-6h6v6"></path></svg>{{ t.home }}</a>
+    allanchapuis.pcapng
+    <div role="group" aria-label="{{ t.langGroup }}" style="position: absolute; right: 8px; top: 4px; display: flex; gap: 4px">
+      <sc-for list="{{ langs }}" as="g" hint-placeholder-count="3"><button class="w-lg" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 32px; min-width: 40px; padding: 0 8px; border-radius: 4px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 12px; font-weight: 600">{{ g.label }}</button></sc-for>
+    </div>
+  </div>
+  <div aria-hidden="true" style="display: flex; align-items: center; gap: 2px; padding: 4px 10px; background: #F2F3F5; border-bottom: 1px solid #D5D8DD">
+    <span class="w-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1D63C9"><path d="M3 17c4-1 7-5 8-13 2 5 5 9 10 11-6 0-12 1-18 2z"></path></svg></span>
+    <span class="w-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C62828"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg></span>
+    <span class="w-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg></span>
+    <span style="width: 1px; height: 22px; background: #D5D8DD; margin: 0 6px"></span>
+    <span class="w-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D444D" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+    <span class="w-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D444D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg></span>
+    <span class="w-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D444D" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid #D5D8DD; background: #FAFBFC">
+    <input id="w-filter" class="w-in" aria-label="{{ t.filterLabel }}" value="{{ filter }}" onChange="{{ onFilter }}" placeholder="{{ t.ph }}" autoComplete="off" spellCheck="false" style="flex: 1 1 360px; min-width: 0; min-height: 32px; padding: 0 10px; border: 1px solid #B9BFC7; border-radius: 3px; background: {{ filterBg }}; font-family: 'Noto Sans Mono', monospace; font-size: 13px; color: #1F2328">
+    <button class="w-chip" onClick="{{ clear }}" aria-label="{{ t.clear }}" title="{{ t.clear }}" style="width: 32px; min-height: 32px; border: 1px solid #C8CDD4; border-radius: 3px; background: #FFFFFF; color: #3D444D; font-size: 14px">×</button>
+    <sc-for list="{{ quick }}" as="q" hint-placeholder-count="5">
+      <button class="w-chip" onClick="{{ q.apply }}" aria-pressed="{{ q.on }}" style="min-height: 32px; padding: 0 10px; border: 1px solid #C8CDD4; border-radius: 3px; background: {{ q.bg }}; font-family: 'Noto Sans Mono', monospace; font-size: 12px; color: #1F2328">{{ q.label }}</button>
+    </sc-for>
+  </div>
+  <div aria-label="{{ t.listLabel }}" style="height: 400px; flex: none; overflow: auto; border-bottom: 4px solid #D5D8DD">
+    <div style="display: grid; grid-template-columns: 44px 58px 150px 170px 72px 64px minmax(0, 1fr); position: sticky; top: 0; background: #F2F3F5; border-bottom: 1px solid #D5D8DD; font-weight: 600; font-size: 12px; z-index: 1">
+      <span style="padding: 6px 8px">No.</span><span style="padding: 6px 8px">Year</span><span style="padding: 6px 8px">Source</span><span style="padding: 6px 8px">Destination</span><span style="padding: 6px 8px">Protocol</span><span style="padding: 6px 8px">Length</span><span style="padding: 6px 8px">Info</span>
+    </div>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="13">
+      <button class="w-row" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="display: grid; grid-template-columns: 44px 58px 150px 170px 72px 64px minmax(0, 1fr); min-height: 26px; align-items: center; background: {{ r.bg }}; color: {{ r.fg }}; font-family: 'Noto Sans Mono', 'Noto Sans JP', monospace; font-size: 12px; border-bottom: 1px solid rgba(0,0,0,0.04)">
+        <span class="w-cell" style="padding: 0 8px">{{ r.no }}</span><span class="w-cell" style="padding: 0 8px">{{ r.year }}</span><span class="w-cell" style="padding: 0 8px">{{ r.src }}</span><span class="w-cell" style="padding: 0 8px">{{ r.dst }}</span><span class="w-cell" style="padding: 0 8px">ACP</span><span class="w-cell" style="padding: 0 8px">{{ r.len }}</span><span class="w-cell" style="padding: 0 8px">{{ r.info }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap">
+    <div aria-label="{{ t.treeLabel }}" style="flex: 1.3 1 460px; min-width: 0; height: 100%; box-sizing: border-box; overflow: auto; padding: 6px 4px; border-right: 4px solid #D5D8DD; font-family: 'Noto Sans Mono', 'Noto Sans JP', monospace; font-size: 12px; line-height: 1.7">
+      <sc-for list="{{ tree }}" as="n" hint-placeholder-count="5">
+        <div>
+          <button class="w-tg" onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="display: flex; gap: 6px; min-height: 24px; align-items: center; padding: 0 6px; width: 100%; font-weight: {{ n.weight }}; background: {{ n.bg }}"><span style="width: 12px; flex: none; color: #59636E">{{ n.arrow }}</span><span class="w-cell">{{ n.label }}</span></button>
+          <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ n.kids }}" as="k" hint-placeholder-count="3">
+              <div style="padding: 0 6px 0 36px; color: #3D444D; white-space: pre-wrap">{{ k }}</div>
+            </sc-for>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div aria-label="{{ t.bytesLabel }}" style="flex: 1 1 380px; min-width: 0; height: 100%; box-sizing: border-box; overflow: auto; padding: 8px 12px; font-family: 'Noto Sans Mono', monospace; font-size: 12px; line-height: 1.7; color: #3D444D; background: #FCFCFD">
+      <sc-for list="{{ hex }}" as="h" hint-placeholder-count="6">
+        <div style="white-space: pre"><span style="color: #59636E">{{ h.off }}</span>   {{ h.bytes }}   <span style="color: #0B57D0">{{ h.ascii }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; min-height: 30px; padding: 0 10px; background: #F2F3F5; border-top: 1px solid #D5D8DD; font-size: 12px; color: {{ statusColor }}">
+    <span>{{ statusLeft }}</span>
+    <span style="color: #3D444D">{{ t.profile }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+// A real capture: every frame is Ethernet II / IPv4 / UDP with correct lengths and checksums.
+// Peers answer on UDP 31337; Allan's side uses one ephemeral port per peer, so each peer is one UDP stream.
+// The payload is plain ASCII; "ACP" (Allan Chapuis Protocol) is a custom dissector that turns it into text.
+const ALLAN = { name: 'allan', ip: [10, 13, 37, 2], mac: [0x02, 0x13, 0x37, 0x00, 0x00, 0x02] };
+const GW_MAC = [0x02, 0x13, 0x37, 0x00, 0x00, 0x01];
+const PORT = 31337;
+// names come from the profile's hosts file; public peers use documentation addresses (RFC 5737)
+const HOSTS = { 'ctf': [198, 51, 100, 7], 'lycee-ella': [198, 51, 100, 19], 'comandco': [198, 51, 100, 20], 'vienne-condrieu': [198, 51, 100, 38], 'stormshield.com': [203, 0, 113, 22], 'offsec.com': [203, 0, 113, 23], 'clients': [203, 0, 113, 24], 'consort-edf': [203, 0, 113, 25], 'github.com': [203, 0, 113, 26], 'tryhackme.com': [203, 0, 113, 27], 'elj': [198, 51, 100, 41], 'votre-entreprise': [203, 0, 113, 100] };
+const TTL_IN = { 'lycee-ella': 57, 'stormshield.com': 54, 'offsec.com': 51 };
+const ROWS = [
+  { dir: 'out', host: 'ctf', type: 'ctf', pl: 'ACP/1;type=ctf;id=premiers-ctf',
+    info: { fr: 'Premiers CTF, dès le lycée', en: 'First CTFs, back in high school', ja: '高校時代に初めてのCTF' },
+    period: { fr: 'depuis le lycée', en: 'since high school', ja: '高校時代から' } },
+  { dir: 'in', host: 'lycee-ella', type: 'edu', year: 2019, pl: 'ACP/1;type=edu;year=2019;org=Lycee Ella Fitzgerald;id=bac-s',
+    info: { fr: 'Bac S, spécialité maths, après dix ans au Sénégal', en: 'Science baccalaureate (maths), after ten years in Senegal', ja: 'セネガルで10年過ごした後、理系バカロレア（数学）を取得' },
+    org: { fr: 'Lycée Ella Fitzgerald, après le lycée Jean Mermoz de Dakar', en: 'Lycée Ella Fitzgerald, after Lycée Jean Mermoz in Dakar', ja: 'Ella Fitzgerald高校（ダカールのジャン・メルモーズ高校の後）' } },
+  { dir: 'out', host: 'comandco', type: 'exp', year: 2020, pl: 'ACP/1;type=exp;year=2020;org=Com & Company;id=stage-devops',
+    info: { fr: 'Stage DevOps de 2 mois : Packer, Vagrant, AD, scans Nessus', en: '2-month DevOps internship: Packer, Vagrant, AD, Nessus scans', ja: '2か月のDevOpsインターン：Packer、Vagrant、AD、Nessusスキャン' },
+    org: 'Com & Company · Lyon', period: { fr: '2020, 2 mois', en: '2020, 2 months', ja: '2020年・2か月' }, tools: 'Packer · Vagrant · Active Directory · Nessus' },
+  { dir: 'in', host: 'lycee-ella', type: 'edu', year: 2021, pl: 'ACP/1;type=edu;year=2021;org=Lycee Ella Fitzgerald;id=bts-sio',
+    info: { fr: 'BTS SIO, option SLAM : diplôme obtenu', en: 'BTS SIO, software development track: degree earned', ja: 'BTS SIO（開発専攻）を取得' },
+    org: 'Lycée Ella Fitzgerald · Saint-Romain-en-Gal', period: { fr: '2019 à 2021', en: '2019 to 2021', ja: '2019年〜2021年' }, tools: 'PHP · Java · C# · SQL' },
+  { dir: 'out', host: 'vienne-condrieu', type: 'exp', year: 2021, pl: 'ACP/1;type=exp;year=2021;org=Vienne Condrieu Agglomeration;id=admin-sys',
+    info: { fr: 'Admin systèmes et réseaux : siège de l’agglo et communes adhérentes', en: 'Systems & network admin: authority head office and member towns', ja: 'システム・ネットワーク管理者：共同体本部と加盟自治体' },
+    org: 'Vienne Condrieu Agglomération', period: { fr: 'oct. 2021 à oct. 2022', en: 'Oct 2021 to Oct 2022', ja: '2021年10月〜2022年10月' }, tools: 'pfSense · Stormshield · 3CX · PowerShell · Active Directory' },
+  { dir: 'in', host: 'stormshield.com', type: 'cert', year: 2022, pl: 'ACP/1;type=cert;year=2022;org=Stormshield;id=csna',
+    info: { fr: 'Certifié CSNA (Stormshield) de 2022 à 2025', en: 'CSNA certified (Stormshield) from 2022 to 2025', ja: 'CSNA認定（Stormshield）2022年〜2025年' },
+    org: 'Stormshield', period: { fr: '2022 à 2025', en: '2022 to 2025', ja: '2022年〜2025年' }, tools: { fr: 'pare-feux Stormshield', en: 'Stormshield firewalls', ja: 'Stormshieldファイアウォール' } },
+  { dir: 'in', host: 'offsec.com', type: 'cert', year: 2023, pl: 'ACP/1;type=cert;year=2023;org=OffSec;id=oscp',
+    info: { fr: 'Certification OSCP : 24 h d’examen pratique, puis 24 h pour le rapport', en: 'OSCP certified: 24-hour hands-on exam, then 24 hours for the report', ja: 'OSCP取得：24時間の実技試験と、24時間の報告書作成' },
+    org: { fr: 'OffSec, après 280 h de formation chez Ambient IT', en: 'OffSec, after 280 hours of training at Ambient IT', ja: 'OffSec（Ambient ITで280時間の研修後）' }, tools: 'Nmap · Burp Suite · BloodHound · Kali Linux' },
+  { dir: 'out', host: 'clients', type: 'exp', year: 2024, pl: 'ACP/1;type=exp;year=2024;org=independant;id=consultant-pentester',
+    info: { fr: 'À son compte : pentest e-commerce d’un grand groupe du sport, ateliers cyber en BTS SIO', en: 'Freelance: e-commerce pentest for a large sports group, security workshops for IT students', ja: 'フリーランス：大手スポーツ企業のECサイトのペンテスト、IT系学生向けの講座' },
+    org: { fr: 'indépendant (auto-entrepreneur)', en: 'self-employed (freelance)', ja: 'フリーランス（個人事業主）' }, period: { fr: 'janv. 2024 à juil. 2025', en: 'Jan 2024 to Jul 2025', ja: '2024年1月〜2025年7月' }, tools: 'Burp Suite · Nessus · Kali Linux · Python',
+    extra: [[{ fr: 'Poste', en: 'Role', ja: '職種' }, { fr: 'consultant cybersécurité et pentester', en: 'cybersecurity consultant and pentester', ja: 'サイバーセキュリティコンサルタント（ペンテスター）' }]] },
+  { dir: 'out', host: 'tryhackme.com', type: 'proj', year: 2025, pl: 'ACP/1;type=proj;year=2025;org=TryHackMe;id=capyweb',
+    info: { fr: 'Capyweb : room CTF conçue de A à Z et publiée sur TryHackMe', en: 'Capyweb: CTF room built from scratch and published on TryHackMe', ja: 'Capyweb：ゼロから作ってTryHackMeで公開したCTFルーム' },
+    org: 'TryHackMe', tools: { fr: 'web · réseau · stéganographie · CVE', en: 'web · network · steganography · CVE', ja: 'Web・ネットワーク・ステガノグラフィー・CVE' } },
+  { dir: 'out', host: 'consort-edf', type: 'exp', year: 2025, pl: 'ACP/1;type=exp;year=2025;org=Consort Group/EDF;id=expert-cyber',
+    info: { fr: 'Expert cybersécurité chez Consort Group pour EDF', en: 'Cybersecurity expert at Consort Group for EDF', ja: 'Consort GroupでEDF案件のサイバーセキュリティエキスパート' },
+    org: { fr: 'Consort Group, centre de services EDF', en: 'Consort Group, EDF service centre', ja: 'Consort Group（EDFサービスセンター）' }, period: { fr: 'juil. 2025 à avr. 2026', en: 'Jul 2025 to Apr 2026', ja: '2025年7月〜2026年4月' }, tools: 'Python · YARA · Detect It Easy · Burp Suite · ISO 27005 · Jira' },
+  { dir: 'out', host: 'github.com', type: 'proj', year: 2025, pl: 'ACP/1;type=proj;year=2025;org=GitHub;id=analysestatique',
+    info: { fr: 'AnalyseStatique : outil Python qui analyse les logiciels avant installation', en: 'AnalyseStatique: Python tool that checks software before it is installed', ja: 'AnalyseStatique：導入前のソフトウェアを解析するPythonツール' },
+    org: 'github.com/Pixiel333', period: { fr: 'août 2025 à janv. 2026', en: 'Aug 2025 to Jan 2026', ja: '2025年8月〜2026年1月' }, tools: 'Python · YARA · Detect It Easy' },
+  { dir: 'out', host: 'elj', type: 'lang', pl: 'ACP/1;type=lang;org=ELJ;id=japonais;level=N4',
+    info: { fr: 'Japonais : cours intensifs à l’ELJ, niveau N4', en: 'Japanese: intensive classes at ELJ, N4 level', ja: '日本語：ELJの集中講座、N4レベル' },
+    org: 'ELJ', extra: [[{ fr: 'Niveau', en: 'Level', ja: 'レベル' }, 'N4'], [{ fr: 'Rythme', en: 'Pace', ja: 'ペース' }, { fr: 'cours intensifs et pratique très régulière', en: 'intensive classes and very regular practice', ja: '集中講座と継続的な学習' }]] },
+  { dir: 'out', host: 'votre-entreprise', type: 'next', year: 2026, pl: 'ACP/1;type=next;year=2026;id=prochain-poste',
+    info: { fr: 'Recherche d’un poste : en attente de votre réponse', en: 'Looking for a role in France, Japan or worldwide: awaiting your reply', ja: '日本で求職中：ご連絡をお待ちしています' } }
+];
+const TYPES = {
+  ctf: { fr: 'CTF', en: 'CTF', ja: 'CTF' }, edu: { fr: 'Diplôme', en: 'Degree', ja: '学位' }, exp: { fr: 'Expérience', en: 'Experience', ja: '職歴' },
+  cert: { fr: 'Certification', en: 'Certification', ja: '資格' }, proj: { fr: 'Projet', en: 'Project', ja: 'プロジェクト' }, lang: { fr: 'Langue', en: 'Language', ja: '言語' }, next: { fr: 'Prochain poste', en: 'Next role', ja: '次の仕事' }
+};
+// custom colouring rules on top of Wireshark's defaults (UDP stays light blue)
+const RULES = [['cert', 'ACP cert', '#FFF4CC'], ['edu', 'ACP edu', '#E4FFC7'], ['exp', 'ACP exp', '#E7E6FF'], ['proj', 'ACP proj', '#FCE0FF']];
+const TXT = {
+  fr: { home: 'Bureau', langGroup: 'Langue', filterLabel: 'Filtre d’affichage', ph: 'Appliquer un filtre d’affichage… <Ctrl-/>', clear: 'Effacer le filtre', listLabel: 'Liste des paquets', treeLabel: 'Détails du paquet', bytesLabel: 'Octets du paquet',
+    packets: 'Paquets', shown: 'Affichés', profile: 'Profil : Default', c: ' : ', acp: { type: 'Type', year: 'Année', period: 'Période', org: 'Organisation', event: 'Événement', tools: 'Outils' } },
+  en: { home: 'Desktop', langGroup: 'Language', filterLabel: 'Display filter', ph: 'Apply a display filter … <Ctrl-/>', clear: 'Clear the filter', listLabel: 'Packet list', treeLabel: 'Packet details', bytesLabel: 'Packet bytes',
+    packets: 'Packets', shown: 'Displayed', profile: 'Profile: Default', c: ': ', acp: { type: 'Type', year: 'Year', period: 'Period', org: 'Organization', event: 'Event', tools: 'Tools' } },
+  ja: { home: 'デスクトップ', langGroup: '言語', filterLabel: '表示フィルタ', ph: '表示フィルタを適用… <Ctrl-/>', clear: 'フィルタを消去', listLabel: 'パケット一覧', treeLabel: 'パケット詳細', bytesLabel: 'パケットバイト',
+    packets: 'パケット数', shown: '表示', profile: 'プロファイル: Default', c: ': ', acp: { type: '種類', year: '年', period: '期間', org: '組織', event: '内容', tools: 'ツール' } }
+};
+const val = (v, L) => (v === undefined ? undefined : (typeof v === 'string' ? v : v[L]));
+const h2 = (n) => ('0' + n.toString(16)).slice(-2), h4 = (n) => ('000' + n.toString(16)).slice(-4);
+const cks = (a) => { let s = 0; for (let i = 0; i < a.length; i += 2) s += (a[i] << 8) + (i + 1 < a.length ? a[i + 1] : 0); while (s >> 16) s = (s & 0xffff) + (s >> 16); return (~s) & 0xffff; };
+const mac = (m) => m.map(h2).join(':'), ipStr = (a) => a.join('.');
+// build every frame once: the bytes, and the field values used by the tree and by display filters
+const streams = {};
+const FRAMES = ROWS.map((r, i) => {
+  const out = r.dir === 'out', peer = HOSTS[r.host], src = out ? ALLAN.ip : peer, dst = out ? peer : ALLAN.ip;
+  const pay = Array.from(r.pl).map((c) => c.charCodeAt(0));
+  const udpLen = 8 + pay.length, ipLen = 20 + udpLen, ttl = out ? 64 : TTL_IN[r.host], id = r.year || 0x1337;
+  const ip = [0x45, 0x00, ipLen >> 8, ipLen & 255, id >> 8, id & 255, 0x40, 0x00, ttl, 17, 0, 0].concat(src, dst);
+  const ipc = cks(ip); ip[10] = ipc >> 8; ip[11] = ipc & 255;
+  if (streams[r.host] === undefined) streams[r.host] = Object.keys(streams).length;
+  const eph = 49152 + 211 * (streams[r.host] + 1), sport = out ? eph : PORT, dport = out ? PORT : eph;
+  const udp = [sport >> 8, sport & 255, dport >> 8, dport & 255, udpLen >> 8, udpLen & 255, 0, 0];
+  let uc = cks(src.concat(dst, [0, 17, udpLen >> 8, udpLen & 255], udp, pay)); if (uc === 0) uc = 0xffff;
+  udp[6] = uc >> 8; udp[7] = uc & 255;
+  const eth = (out ? GW_MAC.concat(ALLAN.mac) : ALLAN.mac.concat(GW_MAC)).concat([0x08, 0x00]);
+  const rule = RULES.find((x) => x[0] === r.type);
+  return { r: r, n: i + 1, bytes: eth.concat(ip, udp, pay), len: 14 + ipLen, ipLen: ipLen, udpLen: udpLen, sport: sport, dport: dport, ipc: ipc, uc: uc, ttl: ttl, id: id, stream: streams[r.host],
+    srcName: out ? ALLAN.name : r.host, dstName: out ? r.host : ALLAN.name, src: ipStr(src), dst: ipStr(dst), esrc: mac(out ? ALLAN.mac : GW_MAC), edst: mac(out ? GW_MAC : ALLAN.mac),
+    payload: r.pl, rule: rule ? [rule[1], 'acp.type == "' + r.type + '"', rule[2]] : ['UDP', 'udp', '#DAEEFF'] };
+});
+// ---------------------------------------------------------------- display filters (a small subset of Wireshark's language)
+const PROTOS = { frame: 1, eth: 1, ip: 1, udp: 1, acp: 1, tcp: 0, http: 0, dns: 0, tls: 0, sip: 0, arp: 0, icmp: 0, ipv6: 0, smb: 0, ssh: 0, ftp: 0, quic: 0 };
+const NUM = { 'frame.number': (f) => [f.n], 'frame.len': (f) => [f.len], 'ip.ttl': (f) => [f.ttl], 'ip.id': (f) => [f.id], 'ip.len': (f) => [f.ipLen], 'udp.port': (f) => [f.sport, f.dport], 'udp.srcport': (f) => [f.sport], 'udp.dstport': (f) => [f.dport], 'udp.length': (f) => [f.udpLen], 'acp.year': (f) => (f.r.year ? [f.r.year] : []) };
+const STR = { 'acp.type': (f) => [f.r.type], 'acp.id': (f) => [(f.payload.match(/id=([^;]*)/) || [])[1]].filter(Boolean), 'acp.org': (f) => [(f.payload.match(/org=([^;]*)/) || [])[1]].filter(Boolean), 'ip.src_host': (f) => [f.srcName], 'ip.dst_host': (f) => [f.dstName], 'ip.host': (f) => [f.srcName, f.dstName], 'eth.src': (f) => [f.esrc], 'eth.dst': (f) => [f.edst], 'eth.addr': (f) => [f.esrc, f.edst] };
+const ADDR = { 'ip.src': (f) => [f.src], 'ip.dst': (f) => [f.dst], 'ip.addr': (f) => [f.src, f.dst] };
+const OPS = { '==': 'eq', 'eq': 'eq', '!=': 'ne', 'ne': 'ne', '>': 'gt', 'gt': 'gt', '<': 'lt', 'lt': 'lt', '>=': 'ge', 'ge': 'ge', '<=': 'le', 'le': 'le', 'contains': 'contains', 'matches': 'matches', '~': 'matches' };
+const lex = (s) => {
+  const out = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '"') { let j = i + 1, v = ''; while (j < s.length && s[j] !== '"') { if (s[j] === '\\' && j + 1 < s.length) j++; v += s[j]; j++; } if (j >= s.length) throw 'Unterminated string.'; out.push({ k: 'str', v: v }); i = j + 1; continue; }
+    const two = s.slice(i, i + 2);
+    if (['==', '!=', '>=', '<=', '&&', '||'].indexOf(two) >= 0) { out.push({ k: 'op', v: two }); i += 2; continue; }
+    if ('<>~!()'.indexOf(c) >= 0) { out.push({ k: 'op', v: c }); i++; continue; }
+    const m = s.slice(i).match(/^[A-Za-z0-9_.:\-\/]+/);
+    if (!m) throw '"' + c + '" was unexpected in this context.';
+    out.push({ k: 'word', v: m[0] }); i += m[0].length;
+  }
+  return out;
+};
+const compile = (s) => {
+  const tk = lex(s); let p = 0;
+  const peek = () => tk[p], next = () => tk[p++];
+  const isW = (t, w) => t && ((t.k === 'word' && t.v.toLowerCase() === w) || (t.k === 'op' && t.v === w));
+  const orE = () => { let a = andE(); while (isW(peek(), 'or') || isW(peek(), '||')) { next(); const b = andE(), x = a; a = (f) => x(f) || b(f); } return a; };
+  const andE = () => { let a = notE(); while (isW(peek(), 'and') || isW(peek(), '&&')) { next(); const b = notE(), x = a; a = (f) => x(f) && b(f); } return a; };
+  const notE = () => { if (isW(peek(), 'not') || isW(peek(), '!')) { next(); const a = notE(); return (f) => !a(f); } return prim(); };
+  const prim = () => {
+    const t = next();
+    if (!t) throw 'Unexpected end of filter expression.';
+    if (t.k === 'op' && t.v === '(') { const a = orE(); const c = next(); if (!c || c.v !== ')') throw 'Missing closing parenthesis.'; return a; }
+    if (t.k !== 'word') throw '"' + t.v + '" was unexpected in this context.';
+    const name = t.v;
+    const known = PROTOS[name] !== undefined || NUM[name] || STR[name] || ADDR[name];
+    if (!known) throw '"' + name + '" is neither a field nor a protocol name.';
+    const o = peek();
+    const op = o && (o.k === 'op' || o.k === 'word') ? OPS[o.v.toLowerCase()] : undefined;
+    if (!op) { if (PROTOS[name] !== undefined) return () => PROTOS[name] === 1; const get = NUM[name] || STR[name] || ADDR[name]; return (f) => get(f).length > 0; }
+    next();
+    const v = next();
+    if (!v || (v.k !== 'str' && v.k !== 'word')) throw 'Missing value after "' + o.v + '".';
+    const any = (arr, fn) => (op === 'ne' ? arr.length > 0 && arr.every(fn) : arr.some(fn));
+    if (op === 'contains' || op === 'matches') {
+      if (NUM[name]) throw name + ' is a number, "' + op + '" only works on strings and bytes.';
+      let re = null; if (op === 'matches') { try { re = new RegExp(v.v, 'i'); } catch (err) { throw 'Invalid regular expression.'; } }
+      const test = (x) => (re ? re.test(x) : x.indexOf(v.v) >= 0);
+      if (name === 'frame' || name === 'udp' || name === 'acp') return (f) => test(f.payload);
+      if (PROTOS[name] !== undefined) return () => false;
+      const get = STR[name] || ADDR[name]; return (f) => get(f).some(test);
+    }
+    if (PROTOS[name] !== undefined) throw 'Protocol ' + name + ' cannot be compared with "' + o.v + '".';
+    const cmp = (a, b) => ({ eq: a === b, ne: a !== b, gt: a > b, lt: a < b, ge: a >= b, le: a <= b })[op];
+    if (NUM[name]) { const n = /^0x[0-9a-f]+$/i.test(v.v) ? parseInt(v.v, 16) : (/^\d+$/.test(v.v) ? +v.v : NaN); if (isNaN(n)) throw '"' + v.v + '" is not a valid number.'; return (f) => any(NUM[name](f), (x) => cmp(x, n)); }
+    if (ADDR[name]) { const ip = HOSTS[v.v] ? ipStr(HOSTS[v.v]) : (v.v === ALLAN.name ? ipStr(ALLAN.ip) : v.v); if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) throw '"' + v.v + '" is not a valid hostname or IPv4 address.'; if (op !== 'eq' && op !== 'ne') throw 'Use == or != to compare addresses here.'; return (f) => any(ADDR[name](f), (x) => cmp(x, ip)); }
+    return (f) => any(STR[name](f), (x) => cmp(x, v.v));
+  };
+  const fn = orE();
+  if (p < tk.length) throw '"' + tk[p].v + '" was unexpected in this context.';
+  return fn;
+};
+class Component extends DCLogic {
+  state = { filter: '', lang: 'fr', sel: 6, open: { acp: true, frame: false, eth: false, ip: false, udp: false } };
+  renderVals() {
+    const L = this.state.lang, t = TXT[L], f = this.state.filter.trim();
+    let test = null, err = '';
+    if (f) { try { test = compile(f); } catch (e) { err = typeof e === 'string' ? e : 'Invalid filter expression.'; } }
+    const list = FRAMES.filter((fr) => !test || test(fr));
+    const picked = FRAMES[this.state.sel], cur = list.indexOf(picked) >= 0 ? picked : list[0];
+    if (!cur) return this.emptyVals(L, t, f, err, list);
+    const r = cur.r, A = t.acp, c = t.c;
+    const hex = [];
+    for (let o = 0; o < cur.bytes.length; o += 16) {
+      const ch = cur.bytes.slice(o, o + 16), hx = ch.map(h2), as = ch.map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : '.'));
+      hex.push({ off: h4(o), bytes: (hx.slice(0, 8).join(' ') + (hx.length > 8 ? '  ' + hx.slice(8).join(' ') : '')).padEnd(48, ' '), ascii: as.slice(0, 8).join('') + (as.length > 8 ? ' ' + as.slice(8).join('') : '') });
+    }
+    const op = this.state.open;
+    const tg = (k) => () => this.setState((s) => ({ open: Object.assign({}, s.open, { [k]: !s.open[k] }) }));
+    const bits = cur.len * 8;
+    const acpKids = [A.type + c + val(TYPES[r.type], L) + ' (' + r.type + ')']
+      .concat(r.year ? [A.year + c + r.year] : [], r.period ? [A.period + c + val(r.period, L)] : [], r.org ? [A.org + c + val(r.org, L)] : [], [A.event + c + r.info[L]], r.tools ? [A.tools + c + val(r.tools, L)] : [], (r.extra || []).map((x) => val(x[0], L) + c + val(x[1], L)));
+    const tree = [
+      { k: 'frame', label: 'Frame ' + cur.n + ': ' + cur.len + ' bytes on wire (' + bits + ' bits), ' + cur.len + ' bytes captured (' + bits + ' bits) on interface eth0, id 0',
+        kids: ['Interface id: 0 (eth0)', 'Encapsulation type: Ethernet (1)', 'Frame Number: ' + cur.n, 'Frame Length: ' + cur.len + ' bytes (' + bits + ' bits)', 'Capture Length: ' + cur.len + ' bytes (' + bits + ' bits)', '[Protocols in frame: eth:ethertype:ip:udp:acp]', '[Coloring Rule Name: ' + cur.rule[0] + ']', '[Coloring Rule String: ' + cur.rule[1] + ']'] },
+      { k: 'eth', label: 'Ethernet II, Src: ' + cur.esrc + ', Dst: ' + cur.edst, kids: ['Destination: ' + cur.edst, 'Source: ' + cur.esrc, 'Type: IPv4 (0x0800)'] },
+      { k: 'ip', label: 'Internet Protocol Version 4, Src: ' + cur.srcName + ' (' + cur.src + '), Dst: ' + cur.dstName + ' (' + cur.dst + ')',
+        kids: ['0100 .... = Version: 4', '.... 0101 = Header Length: 20 bytes (5)', 'Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)', 'Total Length: ' + cur.ipLen, 'Identification: 0x' + h4(cur.id) + ' (' + cur.id + ')', '010. .... = Flags: 0x2, Don\'t fragment', '...0 0000 0000 0000 = Fragment Offset: 0', 'Time to Live: ' + cur.ttl, 'Protocol: UDP (17)', 'Header Checksum: 0x' + h4(cur.ipc) + ' [validation disabled]', '[Header checksum status: Unverified]', 'Source Address: ' + cur.srcName + ' (' + cur.src + ')', 'Destination Address: ' + cur.dstName + ' (' + cur.dst + ')'] },
+      { k: 'udp', label: 'User Datagram Protocol, Src Port: ' + cur.sport + ', Dst Port: ' + cur.dport,
+        kids: ['Source Port: ' + cur.sport, 'Destination Port: ' + cur.dport, 'Length: ' + cur.udpLen, 'Checksum: 0x' + h4(cur.uc) + ' [unverified]', '[Checksum Status: Unverified]', '[Stream index: ' + cur.stream + ']', 'UDP payload (' + (cur.udpLen - 8) + ' bytes)'] },
+      { k: 'acp', label: 'Allan Chapuis Protocol', kids: acpKids }
+    ].map((n) => ({ label: n.label, kids: n.kids, open: !!op[n.k], arrow: op[n.k] ? '▾' : '▸', weight: n.k === 'acp' ? 700 : 400, bg: n.k === 'acp' ? '#EEF3FD' : 'transparent', toggle: tg(n.k) }));
+    return Object.assign(this.chrome(L, t, f, err, list), { tree: tree, hex: hex,
+      rows: list.map((fr) => { const on = fr === cur;
+        return { no: fr.n, year: fr.r.year ? String(fr.r.year) : '', src: fr.srcName, dst: fr.dstName, len: fr.len, info: fr.r.info[L], on: on,
+          bg: on ? '#1F6FEB' : fr.rule[2], fg: on ? '#FFFFFF' : '#1F2328', pick: () => this.setState({ sel: fr.n - 1 }) }; })
+    });
+  }
+  chrome(L, t, f, err, list) {
+    const c = t.c, pct = (list.length / FRAMES.length * 100).toFixed(1);
+    const quick = ['acp.type == "cert"', 'acp.type == "exp"', 'acp.type == "proj"', 'acp.year >= 2023', 'frame contains "EDF"'];
+    return {
+      t: t, lang: L, filter: this.state.filter,
+      filterBg: !f ? '#FFFFFF' : (err ? '#FFC9C9' : '#C9F7C9'),
+      statusLeft: err || (t.packets + c + FRAMES.length + ' · ' + t.shown + c + list.length + ' (' + pct + '%)'), statusColor: err ? '#B42318' : '#3D444D',
+      onFilter: (e) => this.setState({ filter: e.target.value }),
+      clear: () => this.setState({ filter: '' }),
+      quick: quick.map((q) => ({ label: q, on: f === q, bg: f === q ? '#DCE8FB' : '#FFFFFF', apply: () => this.setState({ filter: q }) })),
+      langs: [['fr', 'FR'], ['en', 'EN'], ['ja', '日本語']].map((p) => ({ label: p[1], on: L === p[0], bg: L === p[0] ? '#1F6FEB' : '#FFFFFF', fg: L === p[0] ? '#FFFFFF' : '#1F2328', pick: () => this.setState({ lang: p[0] }) }))
+    };
+  }
+  emptyVals(L, t, f, err, list) {
+    return Object.assign(this.chrome(L, t, f, err, list), { tree: [], hex: [], rows: [] });
+  }
+}
+</script>
+</body>
+</html>

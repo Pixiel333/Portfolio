@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../dc/Report.jsx';
+import '../styles/report-fixes.css';
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="ordi/rapport" bg="#F4F1EA" ><Board client:load lang={lang} /></Base>

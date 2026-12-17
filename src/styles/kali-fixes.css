@@ -1,0 +1,7 @@
+/* Hand-written: same as CapyOS, the Kali windows stack below 1180 px. */
+@media (max-width: 1180px) {
+  .d-root { height: auto; min-height: 100vh; }
+  .k-win, .d-term { position: relative !important; left: auto !important; top: auto !important; width: auto !important; margin: 12px; }
+  .d-term { height: 460px !important; }
+  .k-icons, .k-note, .k-tasks, .k-ws, .k-menu { display: none !important; }
+}
