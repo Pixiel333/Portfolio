@@ -47,7 +47,7 @@ a{color:inherit}
 .o-pv-pro{position:absolute;left:50%;top:50%;width:320px;height:420px;margin:-226px 0 0 -168px}
 .o-pro-frame{position:absolute;inset:0;transform:translate(16px,16px);border:1.5px solid rgba(242,169,59,.75);border-radius:22px}
 .o-pro-card{position:absolute;inset:0;overflow:hidden;border:1px solid #2C3138;border-radius:22px;background-color:#1C2025;background-image:linear-gradient(165deg,#272C33 0%,#181B1F 72%);box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.o-pro-card .o-pimg{left:50%;width:118%;margin-left:-59%}
+.o-pro-card .o-pimg{top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .o-pills{position:absolute;left:-74px;top:268px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .o-pill{display:inline-flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border:1px solid #3A3F47;border-radius:999px;background-color:rgba(24,27,31,.94);box-shadow:0 14px 34px rgba(0,0,0,.42);font-size:14.5px;font-weight:600;line-height:1.2;color:#FAF6EF;white-space:nowrap;animation:o-float 7s ease-in-out infinite}
 .o-pill svg{flex:0 0 auto;color:#F2A93B}
@@ -59,7 +59,7 @@ a{color:inherit}
 .o-proof-area{position:absolute;left:34px;right:34px;top:52px;bottom:80px;overflow:hidden;background-color:#F2E8D3}
 .o-proof-dots{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#24406B 1.3px,transparent 1.7px);background-size:9px 9px;-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 58%);mask-image:linear-gradient(160deg,#000 0%,transparent 58%)}
 .o-proof-block{position:absolute;left:0;right:0;bottom:0;height:54%;background-color:#C23B22}
-.o-proof-area .o-pimg{left:50%;width:112%;margin-left:-56%;filter:drop-shadow(6px 4px 0 rgba(36,64,107,.3))}
+.o-proof-area .o-pimg{top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .o-swatch{position:absolute;left:34px;bottom:38px;display:flex;gap:4px}
 .o-swatch i{display:block;width:17px;height:17px;border:1px solid #1C1A17}
 .o-pencil{position:absolute;right:92px;bottom:34px;font-family:'Klee One',cursive;font-weight:600;font-size:17px;color:#6B6153;transform:rotate(-4deg)}

@@ -1,10 +1,12 @@
 /* Hand-written adjustments of the main site and 404 page (not generated). */
 
 /* Phones: the header wraps on three rows, so it scrolls away instead of staying on top. */
+/* .o-root in front: Astro loads this file before the board's own CSS, so the
+   rules need more weight than the board's single-class rules to apply. */
 @media (max-width: 640px) {
-  .o-nav { position: relative; }
-  .o-nav > .o-wrap { padding: 8px 0 10px; }
+  .o-root .o-nav { position: relative; }
+  .o-root .o-nav > .o-wrap { padding: 8px 0 10px; }
   /* the three pills of the portrait stay inside the screen */
-  .o-pills { left: 12px; top: auto; bottom: 16px; }
-  .o-pill { font-size: 13.5px; }
+  .o-root .o-pills { left: 12px; top: auto; bottom: 16px; }
+  .o-root .o-pill { font-size: 13.5px; }
 }

@@ -31,7 +31,7 @@ const BLOBS = {
   '4db0e1914ece72edea5002f09932227b': '/img/washi.png',
   '958937d731d1d757ee1983e745dd3fb0': '/img/logo-ac-dark.png',
   c67f7a4483470b2df97150d4a5b75ab2: '/img/logo-ac-light.png',
-  e1eb4613b4048fe5f3451d24920f5ed4: '/img/allan-portrait.webp',
+  e1eb4613b4048fe5f3451d24920f5ed4: '/img/allan-photo.webp',
   d0cae6c9813fded11c5817563febfb71: '/img/kali-wallpaper.jpg',
 };
 
