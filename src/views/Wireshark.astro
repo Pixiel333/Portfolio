@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import PhoneNotice from '../components/PhoneNotice.astro';
 import Board from '../dc/Capture.jsx';
 const { lang } = Astro.props;
 ---
-<Base lang={lang} page="ordi/wireshark" bg="#FFFFFF" ><Board client:load lang={lang} /></Base>
+<Base lang={lang} page="ordi/wireshark" bg="#FFFFFF" ><div class="ac-big"><Board client:load lang={lang} /></div><PhoneNotice lang={lang} /></Base>

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import PhoneNotice from '../components/PhoneNotice.astro';
 import Board from '../dc/AttackPath.jsx';
 import '../styles/bloodhound-fixes.css';
 const { lang } = Astro.props;
 ---
-<Base lang={lang} page="ordi/bloodhound" bg="#1B1E23" ><Board client:load lang={lang} /></Base>
+<Base lang={lang} page="ordi/bloodhound" bg="#1B1E23" ><div class="ac-big"><Board client:load lang={lang} /></div><PhoneNotice lang={lang} /></Base>

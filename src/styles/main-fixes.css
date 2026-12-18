@@ -1,11 +1,25 @@
-/* Hand-written adjustments of the main site and 404 page (not generated). */
-
-/* Phones: the header wraps on three rows, so it scrolls away instead of staying on top. */
 /* .o-root in front: Astro loads this file before the board's own CSS, so the
    rules need more weight than the board's single-class rules to apply. */
+
 @media (max-width: 640px) {
+  /* a short top bar: logo, one theme button, languages on .com */
   .o-root .o-nav { position: relative; }
-  .o-root .o-nav > .o-wrap { padding: 8px 0 10px; }
+  .o-root .o-nav > .o-wrap { min-height: 60px !important; padding: 8px 0; flex-wrap: nowrap !important; gap: 10px !important; }
+  .o-root .o-nav > .o-wrap > div { flex-wrap: nowrap !important; gap: 8px !important; }
+  .o-root .o-logo { height: 32px; }
+  .o-root .o-nav .o-seg { padding: 2px; }
+  .o-root .o-nav .o-segb { min-width: 40px; min-height: 40px; padding: 0 10px; font-size: 13px; }
+  .o-root .o-nav .o-seg:first-child .o-segb[aria-pressed="true"] { display: none; }
+
+  /* top of the page: less above the photo */
+  .o-root .o-g-hero { padding-top: 22px !important; }
+  .o-root .o-eyex { display: none; }
+  .o-root .o-h1 { font-size: 46px !important; }
+  .o-root .o-tag { font-size: 22px !important; }
+  .o-root .o-typed { min-height: 46px !important; font-size: 15px !important; }
+  .o-root .o-perch { height: 150px !important; }
+  .o-root .o-visual { height: 470px !important; }
+
   /* the three pills of the portrait stay inside the screen */
   .o-root .o-pills { left: 12px; top: auto; bottom: 16px; }
   .o-root .o-pill { font-size: 13.5px; }

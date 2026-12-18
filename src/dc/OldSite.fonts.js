@@ -16,4 +16,3 @@ import '@fontsource/shippori-mincho-b1/800.css';
 import '@fontsource/zen-kaku-gothic-new/400.css';
 import '@fontsource/zen-kaku-gothic-new/500.css';
 import '@fontsource/zen-kaku-gothic-new/700.css';
-import '@fontsource/klee-one/600.css';

@@ -1,0 +1,24 @@
+---
+/* Shown instead of the computer version on phones (see .ac-phone in site.css). */
+import { basePath } from '../lib/site.js';
+const { lang = 'fr' } = Astro.props;
+const T = {
+  fr: { title: 'Le mode ordi demande un plus grand écran', text: 'Ouvrez cette page sur un ordinateur ou une tablette pour voir le bureau, BloodHound et Wireshark.', back: 'Retour au site' },
+  en: { title: 'The computer version needs a bigger screen', text: 'Open this page on a computer or a tablet to see the desktop, BloodHound and Wireshark.', back: 'Back to the site' },
+  ja: { title: 'パソコン版は大きな画面向けです', text: 'デスクトップ、BloodHound、Wiresharkを見るには、パソコンかタブレットでこのページを開いてください。', back: 'サイトに戻る' },
+};
+const t = T[lang] || T.fr;
+---
+<main class="ac-phone" lang={lang}>
+  <img src="/img/capy-happy.png" alt="" width="120" height="120" />
+  <h1>{t.title}</h1>
+  <p>{t.text}</p>
+  <a href={basePath(lang)}>{t.back}</a>
+</main>
+<style>
+  .ac-phone { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px 24px; text-align: center; background-color: #111316; color: #ECE8E1; font-family: 'Inter Variable', 'Inter', 'Noto Sans JP', system-ui, sans-serif; }
+  img { width: 120px; height: auto; }
+  h1 { margin: 0; max-width: 340px; font-size: 24px; line-height: 1.3; font-weight: 600; color: #FAF6EF; }
+  p { margin: 0; max-width: 340px; font-size: 16px; line-height: 1.6; color: #B5AFA6; }
+  a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 0 22px; border-radius: 10px; background-color: #F2A93B; color: #1B1305; font-weight: 600; text-decoration: none; }
+</style>
