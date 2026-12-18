@@ -80,8 +80,37 @@ function onLangChange(lang) {
   } catch (e) { /* cookies can be blocked */ }
 }
 
+/*
+ * BloodHound, Wireshark and the report can be opened from CapyOS or from the
+ * Kali desktop. The desktop last shown is kept for the tab, and the apps'
+ * "Bureau" links (to /ordi/) lead back to Kali when that is where the visitor came from.
+ */
+const DESK_KEY = 'ac_desk';
+function rememberDesk(kind) {
+  try { sessionStorage.setItem(DESK_KEY, kind); } catch (e) { /* storage can be unavailable */ }
+}
+let deskLinksOn = false;
+function deskLinks() {
+  if (deskLinksOn) return;
+  deskLinksOn = true;
+  const fix = (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    let kali = false;
+    try { kali = sessionStorage.getItem(DESK_KEY) === 'kali'; } catch (err) { /* ignore */ }
+    if (!kali) return;
+    const u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin === location.origin && /\/ordi\/$/.test(u.pathname)) a.setAttribute('href', u.pathname.replace(/ordi\/$/, 'kalilinux/') + u.search + u.hash);
+  };
+  document.addEventListener('click', fix, true);
+  document.addEventListener('auxclick', fix, true);
+}
+
 function boot(c) {
   const st = c.state || {};
+  const o = c.__opts || {};
+  if (o.desk) rememberDesk(o.desk);
+  if (o.deskLinks) deskLinks();
   if ('theme' in st) {
     try {
       const t = localStorage.getItem(THEME_KEY);

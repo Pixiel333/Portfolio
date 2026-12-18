@@ -4,6 +4,10 @@
 body{margin:0;background:#0D1117}
 a{color:#58A6FF}a:hover{color:#9CCBFF}
 .d-ib{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit;text-decoration:none}
+.d-mwrap{position:relative}
+.d-menu{display:inline-flex;align-items:center;min-height:30px;padding:0 8px;border-radius:5px}.d-menu:hover,.d-menu[aria-expanded="true"]{background-color:#1C2430;color:#FFFFFF}
+.d-drop{position:absolute;left:0;top:calc(100% + 6px);z-index:5000;display:flex;flex-direction:column;min-width:200px;padding:6px;background:#121821;border:1px solid #2B3440;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.d-mi{display:flex;align-items:center;min-height:34px;padding:0 10px;border-radius:6px;font-size:13px;color:#D7DEE6;text-align:left}.d-mi:hover{background-color:#1F2935;color:#FFFFFF}
 .d-ib:focus-visible{outline:2px solid #58A6FF;outline-offset:2px}.d-tin:focus-visible{outline:none}
 .d-dk{position:relative}
 .d-dk:hover{background:#1F2833 !important}
