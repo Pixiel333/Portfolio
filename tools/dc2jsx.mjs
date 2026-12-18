@@ -174,8 +174,10 @@ function genNode(n, scope, ctx) {
     const inner = new Set(scope); inner.add(as); inner.add('$index');
     const body = genChildren(n.children, inner, ctx);
     const listExpr = pathExpr(list[0].path, scope);
-    const loop = `{$$L(${listExpr}).map((${as}, $index) => (<Fragment key={$index}>${body}</Fragment>))}`;
-    return loop;
+    const map = `$$L(${listExpr}).map((${as}, $index) => (<Fragment key={$index}>${body}</Fragment>))`;
+    // a language switcher with a single language (allanchapuis.fr) is not shown
+    if (listExpr === 'v.langs') return `{$$L(v.langs).length > 1 ? ${map} : null}`;
+    return `{${map}}`;
   }
   if (n.name === 'sc-if') {
     const val = splitHoles(get('value') || '');
@@ -187,10 +189,12 @@ function genNode(n, scope, ctx) {
   const inner = { ...ctx, raw: ctx.raw || RAW_TEXT.has(n.name) };
   let kids = genChildren(n.children, scope, inner);
   if (n.isRoot && ctx.themeBoot) kids = '<script dangerouslySetInnerHTML={THEME_BOOT} />' + kids;
-  // a language switcher with a single language (allanchapuis.fr) is not shown
-  const langLoop = n.children.some((c) => c.type === 'el' && c.name === 'sc-for' && /\{\{\s*langs\s*\}\}/.test((c.attrs.find((a) => a.name === 'list') || {}).value || ''));
+  // the box around a language switcher goes away with it when it holds nothing
+  // else (the clock and buttons next to a switcher stay on allanchapuis.fr)
+  const isLangLoop = (c) => c.type === 'el' && c.name === 'sc-for' && /\{\{\s*langs\s*\}\}/.test((c.attrs.find((a) => a.name === 'list') || {}).value || '');
+  const langOnly = n.children.some(isLangLoop) && n.children.every((c) => isLangLoop(c) || (c.type === 'text' && !c.data.trim()));
   const el = kids ? `<${n.name}${attrs}>${kids}</${n.name}>` : `<${n.name}${attrs} />`;
-  return langLoop ? `{$$L(v.langs).length > 1 ? (${el}) : null}` : el;
+  return langOnly ? `{$$L(v.langs).length > 1 ? (${el}) : null}` : el;
 }
 
 /* ---------- logic class ---------- */

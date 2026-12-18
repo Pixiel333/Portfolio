@@ -29,6 +29,20 @@ function nested404() {
   };
 }
 
+// allanchapuis.fr only offers the French CV: the English and Japanese ones stay on .com.
+function frenchCvOnly() {
+  return {
+    name: 'french-cv-only',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        if (VARIANT !== 'fr') return;
+        const out = dir instanceof URL ? dir.pathname : dir;
+        for (const f of ['CV_Allan_Chapuis_EN.pdf', 'CV_Allan_Chapuis_JP.pdf']) fs.rmSync(path.join(out, 'cv', f), { force: true });
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
@@ -37,6 +51,7 @@ export default defineConfig({
     preact(),
     sitemap({ filter: (page) => !/\/404\/?$/.test(page) && !/\/kalilinux\/?$/.test(page) }),
     nested404(),
+    frenchCvOnly(),
   ],
   vite: {
     define: {
