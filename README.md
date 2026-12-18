@@ -6,7 +6,7 @@ Le même code produit deux sites :
 
 | Site | Langues | Commande |
 | --- | --- | --- |
-| allanchapuis.fr | français seulement (aucune mention du Japon) | `npm run build:fr` |
+| allanchapuis.fr | français seulement | `npm run build:fr` |
 | allanchapuis.com | anglais à la racine, `/fr/` et `/ja/` | `npm run build:com` |
 
 ## Travailler en local
@@ -28,12 +28,10 @@ npm run preview    # sert dist/
 | `/` | site principal (thème sombre ou estampe, bouton de thème) |
 | `/ordi/` | mode ordi (CapyOS) |
 | `/ordi/bloodhound/`, `/ordi/wireshark/`, `/ordi/rapport/` | les applis du mode ordi |
-| `/kalilinux/` | l'easter egg Kali (taper « kalilinux » sur le site) |
+| `/kalilinux/` | l'easter egg Kali |
 | `404.html` | page 404 (et `/fr/404.html`, `/ja/404.html` sur le .com) |
 
 Sur le .com, les mêmes pages existent sous `/fr/` et `/ja/`.
-
-Les fichiers du CTF sont dans `public/` et sont copiés tels quels : `robots.txt`, `hidden/`, `hidden.html`, `hidden.js`, `megaSuperHidden/`, `ThisIsAnAdminFolderThatNoOneCanFind/`, le terrier `y/o/u/.../t/i/m/e/`, `icons/` et `assets/img/ctf/`.
 
 ## D'où viennent les pages
 
